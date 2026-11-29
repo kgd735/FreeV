@@ -1042,6 +1042,27 @@ entries:
     change_log: "2026-11-28: added — free VPN promoted 2026-11-26 (official Instagram/Facebook ad); official page sparkproxy.io/free-vpn/ verified; bandwidth-sharing model (free access pauses if sharing off); NOT a full VPN in the strict sense (proxy-based, UDP not routed); connection logging explicitly stated in Terms of Use; no iOS/macOS yet; not the unrelated 'Spark VPN' app on Google Play (Megabus/Gravity Global)"
     sources: ["https://www.sparkproxy.io/free-vpn/", "https://www.sparkproxy.io/terms-of-use/", "https://www.instagram.com/p/DgNJrIGhjIX/", "https://www.facebook.com/sparkproxy.io/posts/pfbid02HPttFqw4PRdzYDaUFQMvuvdAtjp2A4wL1GFVbopnHJ1HJJWXwaQajcNVe8VZc6EMl"]
 
+  - id: hiro-vpn
+    name: Hiro VPN
+    official_url: https://gethirovpn.com
+    status: active
+    free_tier:
+      data_cap: "3 GB/month after a 7-day unlimited trial (free plan has no expiry)"
+      devices: "undisclosed (Premium: up to 10 devices)"
+      countries: "100+ servers in 80+ countries on the full network (Softonic iPhone listing); free-tier location count undisclosed"
+      signup: "no registration, no card"
+      card_required: false
+    residential_ip:
+      has: false
+      note: "No residential/P2P feature; datacenter IPs presumed"
+    ip_type: "datacenter (VLESS)"
+    protocols: ["VLESS (+ Reality)", "multi-hop", "Tor support", "kill switch", "split tunnelling"]
+    logging: "Strict no-logs claim; NO independent audit, no transparency report/warrant canary (Techwrix 2026; blok-encrith 2026-11-08); operator Wolle Development Limited; Play Data safety: no data shared with third parties; App Store: 'Data Not Collected'"
+    platforms: ["Windows", "Android", "iOS", "macOS", "Linux", "router firmware"]
+    last_verified: "2026-11-29"
+    change_log: "2026-11-29: added — official site verified (7 days unlimited, then 3 GB/month free forever, no card/registration); Google Play 10M+ downloads, 4.3 stars (455k ratings); app launched 2024; free-tier location count and device count undisclosed"
+    sources: ["https://gethirovpn.com/en", "https://play.google.com/store/apps/details?id=com.hiro.vpn&hl=en-us&gl=us", "https://apps.apple.com/us/app/hirovpn-fast-vpn-proxy/id6746091465", "https://www.techwrix.com/hirovpn-review-2026-is-vlessreality-worth-the-trust-gap/"]
+
 # removed: 墓碑记录 — 经每周复核确认无效后从 entries 删除的条目（勿直接丢弃）。
 # 每日检索入库前必须先比对本列表：仅当新信息的可信证据日期晚于 removed_date
 # 且证明服务恢复有效时，才允许重新加入 entries。

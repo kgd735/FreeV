@@ -1063,6 +1063,27 @@ entries:
     change_log: "2026-11-29: added — official site verified (7 days unlimited, then 3 GB/month free forever, no card/registration); Google Play 10M+ downloads, 4.3 stars (455k ratings); app launched 2024; free-tier location count and device count undisclosed"
     sources: ["https://gethirovpn.com/en", "https://play.google.com/store/apps/details?id=com.hiro.vpn&hl=en-us&gl=us", "https://apps.apple.com/us/app/hirovpn-fast-vpn-proxy/id6746091465", "https://www.techwrix.com/hirovpn-review-2026-is-vlessreality-worth-the-trust-gap/"]
 
+  - id: aquila-vpn
+    name: Aquila VPN
+    official_url: https://aquilavpn.com
+    status: active
+    free_tier:
+      data_cap: "daily traffic allowance, amount undisclosed"
+      devices: "undisclosed (paid plan: up to 10 simultaneous devices)"
+      countries: "300+ servers worldwide (full network); free-tier location count undisclosed"
+      signup: "Aquila account required (sign-in)"
+      card_required: false
+    residential_ip:
+      has: false
+      note: "No residential/P2P feature; datacenter IPs presumed"
+    ip_type: "datacenter (WireGuard / proprietary obfuscated UDP; browser extension is HTTP CONNECT proxy only)"
+    protocols: ["WireGuard", "proprietary UDP encrypted & obfuscated protocol", "split tunneling", "kill switch", "Threat Protection (ads/trackers/malware filter)", "encrypted DNS"]
+    logging: "Strict no-logs claim on official site; NO independent audit found; operator Tachyon Networks"
+    platforms: ["Windows", "macOS", "Linux", "iOS", "Android", "Chrome extension", "Edge extension", "Firefox extension"]
+    last_verified: "2026-11-30"
+    change_log: "2026-11-30: added — launched on Product Hunt 2026-11-26 (missed by 11-27~29 runs); free plan with recurring daily traffic allowance confirmed by official site + Mozilla/Edge extension listings (amount undisclosed); monthly $6.99 / yearly $49.99; free-tier country/device counts undisclosed; no independent audit"
+    sources: ["https://aquilavpn.com/", "https://addons.mozilla.org/en-US/firefox/addon/aquila-vpn/", "https://topbusinesssoftware.com/products/Aquila-VPN/reviews/", "https://www.nicheloom.com/launches/118664/"]
+
 # removed: 墓碑记录 — 经每周复核确认无效后从 entries 删除的条目（勿直接丢弃）。
 # 每日检索入库前必须先比对本列表：仅当新信息的可信证据日期晚于 removed_date
 # 且证明服务恢复有效时，才允许重新加入 entries。

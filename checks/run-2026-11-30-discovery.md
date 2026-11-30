@@ -46,8 +46,8 @@
 ## 同步
 
 - YAML：校验通过（`node scripts/build.js`：52 entries，52 active，8 residential）。
-- Git：`bash sync.sh` 已提交并推送到 origin main（提交待填）。
-- Artifact 网页（slug: mian-fei-vpn-shu-ju-ku）：artifact.edit 同步构建待填。注意：公开链接仍显示上一共享版本，新构建需用户重新批准分享后才会更新公开链接。
+- Git：`bash sync.sh` 已提交并推送到 origin main（提交 5e395e4「更新数据库：新增 Aquila VPN（2026-11-30，51→52 条）」，远程 HEAD 已核对一致）。
+- Artifact 网页（slug: mian-fei-vpn-shu-ju-ku）：artifact.edit 同步构建已完成并校验通过——页面内嵌数据 52 条，末条为 Aquila VPN，页首总数/统计卡/结果计数/页脚均已改为 52；家宽 true 5 家、partial 3 家、unknown 1 家，停服 6 条、移除 1 条未变。注意：公开链接仍显示上一共享版本，新构建需用户重新批准分享后才会更新公开链接。
 
 ## 周检候选（累计）
 

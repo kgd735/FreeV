@@ -16,3 +16,4 @@
 - YAML 变更：last_full_review 2026-11-23 → 2026-11-30；全部 51 条 last_verified → 2026-11-30；上述 7 条 change_log / 字段更新。
 - 校验：`node scripts/build.js` 通过（51 entries，51 active，8 residential）。
 - 同步：artifact 页面已同步（export-page-sync.js + artifact.edit）；git 已推送（sync.sh，提交 3208e40，远程 HEAD 已核对一致）。
+- 页面修正：首轮同步后构建方自查发现页首与卡片日期自相矛盾（多张卡片仍显示 11-09 至 11-24 的旧核验日期）；已派发第二轮修正构建，逐张核对全部 51 张卡片统一为"最后核验 2026 年 11 月 30 日"（更新旧日期 20 条、补标 27 条、原已正确 4 条），与数据库一致。注意：构建尚未发布到公开链接，公开链接仍显示上一版，需用户明确要求才重新分享。

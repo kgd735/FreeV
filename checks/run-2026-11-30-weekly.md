@@ -15,4 +15,4 @@
 - 新增：无。
 - YAML 变更：last_full_review 2026-11-23 → 2026-11-30；全部 51 条 last_verified → 2026-11-30；上述 7 条 change_log / 字段更新。
 - 校验：`node scripts/build.js` 通过（51 entries，51 active，8 residential）。
-- 同步：artifact 页面已同步（export-page-sync.js + artifact.edit）；git 已推送（sync.sh）。
+- 同步：artifact 页面已同步（export-page-sync.js + artifact.edit）；git 已推送（sync.sh，提交 3208e40，远程 HEAD 已核对一致）。

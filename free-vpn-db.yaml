@@ -1084,6 +1084,27 @@ entries:
     change_log: "2026-11-30: added — launched on Product Hunt 2026-11-26 (missed by 11-27~29 runs); free plan with recurring daily traffic allowance confirmed by official site + Mozilla/Edge extension listings (amount undisclosed); monthly $6.99 / yearly $49.99; free-tier country/device counts undisclosed; no independent audit"
     sources: ["https://aquilavpn.com/", "https://addons.mozilla.org/en-US/firefox/addon/aquila-vpn/", "https://topbusinesssoftware.com/products/Aquila-VPN/reviews/", "https://www.nicheloom.com/launches/118664/"]
 
+  - id: cumulusvpn
+    name: CumulusVPN
+    official_url: https://cumulusvpn.com
+    status: active
+    free_tier:
+      data_cap: "unlimited data, throttled to 100 KB/s"
+      devices: "undisclosed (key-based, no account)"
+      countries: "30+ countries (official site); 135 gateways in 23 countries per Flux blog 2026-08"
+      signup: "no account, no email — WireGuard keypair is the identity"
+      card_required: false
+    residential_ip:
+      has: false
+      note: "Exits run as apps on Flux nodes with static datacenter IPs, operated by independent third parties — explicitly not residential"
+    ip_type: "datacenter (decentralized Flux nodes, WireGuard)"
+    protocols: ["WireGuard", "kill switch", "auto-reconnect", "gateway failover", "multi-hop", "Stealth"]
+    logging: "No-logs by architecture (no accounts, no user database, nothing stored); NO independent audit found; apps and gateway open source (MIT)"
+    platforms: ["Windows", "macOS", "Linux", "iOS", "Android", "Web (WireGuard config import)"]
+    last_verified: "2026-12-01"
+    change_log: "2026-12-01: added — permanent free tier ($0/forever, 100 KB/s, unlimited data, no account/email/card) confirmed on official site; signed desktop apps for Mac/Windows/Linux launched 2026-11-30; 30+ countries, 6,500+ Flux nodes; open source MIT (github.com/RunOnFlux/cumulusvpn); no independent audit"
+    sources: ["https://cumulusvpn.com/", "https://runonflux.com/cumulusvpn-200-mbits-and-a-kill-switch-that-holds/", "https://coinmarketcal.com/event/vpn-desktop-launch-24606169-1"]
+
 # removed: 墓碑记录 — 经每周复核确认无效后从 entries 删除的条目（勿直接丢弃）。
 # 每日检索入库前必须先比对本列表：仅当新信息的可信证据日期晚于 removed_date
 # 且证明服务恢复有效时，才允许重新加入 entries。

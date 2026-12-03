@@ -1105,6 +1105,27 @@ entries:
     change_log: "2026-12-01: added — permanent free tier ($0/forever, 100 KB/s, unlimited data, no account/email/card) confirmed on official site; signed desktop apps for Mac/Windows/Linux launched 2026-11-30; 30+ countries, 6,500+ Flux nodes; open source MIT (github.com/RunOnFlux/cumulusvpn); no independent audit"
     sources: ["https://cumulusvpn.com/", "https://runonflux.com/cumulusvpn-200-mbits-and-a-kill-switch-that-holds/", "https://coinmarketcal.com/event/vpn-desktop-launch-24606169-1"]
 
+  - id: pryvpn
+    name: PryVPN
+    official_url: https://pryvpn.com/
+    status: active
+    free_tier:
+      data_cap: "unlimited (no data limits, no speed caps, no locked features)"
+      devices: "undisclosed (account required; no device limit stated)"
+      countries: "7 (DE, PL, ES, UK, AU, SG, US; 8 server locations)"
+      signup: "email or Google account required (email + password, code confirmation); no name, phone or card"
+      card_required: false
+    residential_ip:
+      has: false
+      note: "Own servers in 8 locations; no residential IP claim"
+    ip_type: "datacenter"
+    protocols: ["WireGuard", "Stealth mode (TLS on TCP 443)", "kill switch", "split tunneling", "private DNS"]
+    logging: "Claims zero activity logs; publishes a data receipt (email encrypted, password hash, device public keys, active-session server/bytes until disconnect, service logs with truncated IP hash kept 14 days, daily totals aggregated); no independent audit"
+    platforms: ["Android 8+"]
+    last_verified: "2026-12-03"
+    change_log: "2026-12-03: added — launched 2026-11-26 (PeerPush listing), first discovered by daily discovery 2026-12-03; permanent free tier (unlimited data, no speed caps, no card, no expiring trial) confirmed on official site; 7 countries / 8 locations; WireGuard + Stealth; closed beta on Google Play but direct APK download available from official site; no independent audit"
+    sources: ["https://pryvpn.com/", "https://peerpush.com/p/pryvpn-ef77bdcd"]
+
 # removed: 墓碑记录 — 经每周复核确认无效后从 entries 删除的条目（勿直接丢弃）。
 # 每日检索入库前必须先比对本列表：仅当新信息的可信证据日期晚于 removed_date
 # 且证明服务恢复有效时，才允许重新加入 entries。

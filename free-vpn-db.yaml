@@ -20,10 +20,11 @@ entries:
       note: "Residential exits via members' real devices; you -> extender -> operator -> provider -> website"
     ip_type: "residential / P2P"
     protocols: ["native app", "X25519MLKEM768 post-quantum session (opt-in)", "WireGuard/SOCKS are Pro-only"]
-    logging: "Claims no-logs, 100% open source; no independent audit of protocol/connect engine/operator code (stated in own docs)"
+    logging: "Claims no-logs, 100% open source; Cure53 audit (Nov 2026) of connect protocol, data plane, session encryption and peer identity (URN-01: 9 findings — 8 High, 1 Medium — all fixed and verified by Cure53); Android app: Leviathan MASA AL2 assessment (May 2025, passed); no no-logs audit"
     platforms: ["Android", "iOS", "Windows", "macOS", "Linux", "browser extension"]
-    last_verified: "2026-11-30"
-    sources: ["https://ur.io/products", "https://ur.io/docs/faq"]
+    last_verified: "2026-12-04"
+    change_log: "2026-12-04: Cure53 审计已核实——2026 年 11 月对连接协议/数据平面/会话加密/对端身份审计（URN-01，9 项发现：8 高危 1 中危，全部修复并经 Cure53 验证复核；tao.media 2026-12-01、ur.io 官方文档）；此前记为'无独立审计'已订正。另 Android 应用获 Leviathan MASA AL2 评估（2025-05，通过）"
+    sources: ["https://ur.io/products", "https://ur.io/docs/faq", "https://www.tao.media/urnetwork-fixes-nine-security-flaws-after-cure53-audit-including-eight-rated-high/", "https://ur.io/docs/overview"]
 
   - id: protonvpn
     name: Proton VPN Free
@@ -1125,6 +1126,27 @@ entries:
     last_verified: "2026-12-03"
     change_log: "2026-12-03: added — launched 2026-11-26 (PeerPush listing), first discovered by daily discovery 2026-12-03; permanent free tier (unlimited data, no speed caps, no card, no expiring trial) confirmed on official site; 7 countries / 8 locations; WireGuard + Stealth; closed beta on Google Play but direct APK download available from official site; no independent audit"
     sources: ["https://pryvpn.com/", "https://peerpush.com/p/pryvpn-ef77bdcd"]
+
+  - id: citadelvpn
+    name: CitadelVPN
+    official_url: https://www.citadelvpn.io/free-vpn/
+    status: active
+    free_tier:
+      data_cap: "undisclosed (free-plan terms shown in account only; separate 5-day free trial: 5 GB, up to 2 devices, no card)"
+      devices: "undisclosed (free-plan terms shown in account only)"
+      countries: "undisclosed (network: 1000+ servers in 40+ countries; free-plan access undisclosed)"
+      signup: "account required (email only; no phone/documents)"
+      card_required: false
+    residential_ip:
+      has: false
+      note: "No residential/P2P feature; datacenter IPs presumed"
+    ip_type: "datacenter (presumed)"
+    protocols: ["VLESS (default)", "Hysteria2", "Shadowsocks", "Trojan", "AmneziaWG", "WireGuard", "OpenVPN", "split tunneling"]
+    logging: "No-logs claim: RAM-only servers with encrypted memory, no connection history stored; NO independent audit found; registered in Panama"
+    platforms: ["phones", "tablets", "PCs", "Smart TVs", "routers (per official site; OS list not itemized)"]
+    last_verified: "2026-12-04"
+    change_log: "2026-12-04: added — 2026-12-01 曾核查官网域名已出售、无免费档；本次核实 citadelvpn.io 已恢复上线（页面 2026-12 更新），官网明确永久免费档（无广告、无期限、无需信用卡），与 5 天免费试用（5 GB、2 台设备）为两个独立 offer；免费档额度/设备数/国家数官网未公开、仅账户内显示，需后续复核"
+    sources: ["https://www.citadelvpn.io/free-vpn/", "https://www.citadelvpn.io/free-trial/", "https://www.citadelvpn.io/pricing/", "https://citadelvpn.io/"]
 
 # removed: 墓碑记录 — 经每周复核确认无效后从 entries 删除的条目（勿直接丢弃）。
 # 每日检索入库前必须先比对本列表：仅当新信息的可信证据日期晚于 removed_date

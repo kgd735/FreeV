@@ -1148,6 +1148,27 @@ entries:
     change_log: "2026-12-04: added — 2026-12-01 曾核查官网域名已出售、无免费档；本次核实 citadelvpn.io 已恢复上线（页面 2026-12 更新），官网明确永久免费档（无广告、无期限、无需信用卡），与 5 天免费试用（5 GB、2 台设备）为两个独立 offer；免费档额度/设备数/国家数官网未公开、仅账户内显示，需后续复核"
     sources: ["https://www.citadelvpn.io/free-vpn/", "https://www.citadelvpn.io/free-trial/", "https://www.citadelvpn.io/pricing/", "https://citadelvpn.io/"]
 
+  - id: capvpn
+    name: Cap VPN
+    official_url: https://capvpn.net/
+    status: active
+    free_tier:
+      data_cap: "unlimited (no data/time limit on standard servers; ad-supported)"
+      devices: "1 active connection"
+      countries: "undisclosed (network: 19 countries total; free-plan servers marked in app)"
+      signup: "no registration required (per Google Play listing); no credit card"
+      card_required: false
+    residential_ip:
+      has: false
+      note: "No residential/P2P feature; datacenter IPs presumed"
+    ip_type: "datacenter (presumed)"
+    protocols: ["Hysteria2", "WireGuard", "VLESS Reality", "TUIC v5 (per Google Play listing)", "kill switch (Premium)", "split tunneling"]
+    logging: "Claims no activity logs (no browsing history, traffic content or destination IPs stored); ads on free plan may use advertising ID; NO independent audit — official site states 'No audit yet'; operator Tazlio Networks LLP (India)"
+    platforms: ["Android", "iOS", "iPad", "Windows", "macOS"]
+    last_verified: "2026-12-05"
+    change_log: "2026-12-05: added — launched on Product Hunt 2026-12-02, first discovered by daily discovery 2026-12-05; permanent free tier (unlimited time/data on standard servers, 1 device, ad-supported, no registration, no card) confirmed on official site; 19 countries total, free-server count undisclosed; Hysteria2/WireGuard/VLESS Reality; operator Tazlio Networks LLP (India); no-logs claim with no independent audit (site: 'No audit yet')"
+    sources: ["https://capvpn.net/", "https://www.nicheloom.com/launches/127202/", "https://play.google.com/store/apps/details?id=com.capproject.capvpn&hl=en-us&gl=us"]
+
 # removed: 墓碑记录 — 经每周复核确认无效后从 entries 删除的条目（勿直接丢弃）。
 # 每日检索入库前必须先比对本列表：仅当新信息的可信证据日期晚于 removed_date
 # 且证明服务恢复有效时，才允许重新加入 entries。

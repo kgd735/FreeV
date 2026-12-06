@@ -502,8 +502,8 @@ entries:
     official_url: https://freevpnplanet.com
     status: active
     free_tier:
-      data_cap: "unlimited"
-      devices: "up to 10"
+      data_cap: "unlimited (mobile sessions capped at 2 hours, reconnect unlimited; not full speed)"
+      devices: "not stated for free tier (10 devices is Premium)"
       countries: "5-6 (US, UK, FR, DE, NL; ~11 servers)"
       signup: "no registration"
       card_required: false
@@ -512,11 +512,11 @@ entries:
       note: "Datacenter IPs"
     ip_type: "datacenter"
     protocols: ["StarGuard (proprietary)", "OpenVPN", "IKEv2", "PlanetX"]
-    logging: "No-logs claim NOT audited; PrivacySavvy says connection logs retained despite claim; Romania (outside 5/9/14 Eyes)"
+    logging: "No-logs claim NOT audited; PrivacySavvy says connection logs retained despite claim; Android app MASA Level 2 certified 2026-10-28 (Leviathan, v8.5.7, valid to Oct 2027; app-level assessment only, not a no-logs audit); Romania (outside 5/9/14 Eyes)"
     platforms: ["Windows", "macOS", "Linux", "Android", "iOS", "browser extensions"]
-    last_verified: "2026-11-30"
-    change_log: "2026-01-26: free users are assigned a location (no manual server choice)"
-    sources: ["http://security.review42.com/planet-vpn/", "https://freevpnplanet.com/blog/top-5-best-free-vpn-in-2025-pros-and-cons-of-each/", "https://toolradar.com/blog/best-free-vpns"]
+    last_verified: "2026-12-06"
+    change_log: "2026-01-26: free users are assigned a location (no manual server choice). 2026-12-06: 免费档设备数订正——官网免费/付费对比表未注明免费档设备数，'10 台设备'为 Premium 档（ip-trackers 2026-12-02 复核）；手机端单次会话上限 2 小时（可无限重连）、免费档含 kill switch；Android 应用获 MASA Level 2 认证（Leviathan，2026-10-28，v8.5.7，有效期至 2027-10，仅应用层评估、非无日志审计）"
+    sources: ["http://security.review42.com/planet-vpn/", "https://freevpnplanet.com/blog/top-5-best-free-vpn-in-2025-pros-and-cons-of-each/", "https://toolradar.com/blog/best-free-vpns", "https://www.ip-trackers.com/blog/planet-vpn-review"]
 
   - id: riseup-vpn
     name: Riseup VPN
@@ -1168,6 +1168,48 @@ entries:
     last_verified: "2026-12-05"
     change_log: "2026-12-05: added — launched on Product Hunt 2026-12-02, first discovered by daily discovery 2026-12-05; permanent free tier (unlimited time/data on standard servers, 1 device, ad-supported, no registration, no card) confirmed on official site; 19 countries total, free-server count undisclosed; Hysteria2/WireGuard/VLESS Reality; operator Tazlio Networks LLP (India); no-logs claim with no independent audit (site: 'No audit yet')"
     sources: ["https://capvpn.net/", "https://www.nicheloom.com/launches/127202/", "https://play.google.com/store/apps/details?id=com.capproject.capvpn&hl=en-us&gl=us"]
+
+  - id: vpnmine
+    name: VPNmine
+    official_url: https://vpnmine.com/
+    status: active
+    free_tier:
+      data_cap: "unlimited (no session cap)"
+      devices: "small number simultaneous (exact figure undisclosed; Premium allows more)"
+      countries: "undisclosed (network: 69 countries total; free-plan locations not listed)"
+      signup: "no account needed to connect (optional account via email/Google/Apple); no credit card"
+      card_required: false
+    residential_ip:
+      has: false
+      note: "Own rented WireGuard servers; no residential/P2P feature"
+    ip_type: "datacenter"
+    protocols: ["WireGuard (ChaCha20-Poly1305)", "browser extension via HTTPS/SOCKS5 proxy"]
+    logging: "No browsing/DNS/traffic-content logs; stores email (if account created), random device id, server connected + time, coarse app events; NO independent audit found; operator SpaGreen, LLC (Newark, Delaware, USA); Android app reports installs/sign-ups/purchases to Meta for its own ads"
+    platforms: ["Windows", "macOS", "Linux", "Android", "iOS", "Android TV", "Apple TV", "browser extensions (Chrome/Edge/Opera/Firefox)"]
+    last_verified: "2026-12-06"
+    change_log: "2026-12-06: added — permanent free tier (unlimited data, no session cap, no ads, no card) confirmed on official site; free-server count and free device limit undisclosed; WireGuard; operator SpaGreen, LLC (Delaware, USA); no independent audit"
+    sources: ["https://vpnmine.com/", "https://vpnmine.com/pricing"]
+
+  - id: vynvpn
+    name: VynVPN
+    official_url: https://www.vynvpn.com/
+    status: active
+    free_tier:
+      data_cap: "1 GB/day"
+      devices: "up to 5 simultaneous"
+      countries: "7 (USA, UK, Germany, Australia, Singapore, Iran, Canada — full access on free tier)"
+      signup: "email verification required"
+      card_required: false
+    residential_ip:
+      has: false
+      note: "No residential/P2P feature; datacenter IPs presumed"
+    ip_type: "datacenter (presumed)"
+    protocols: ["VLESS + Reality/TLS", "VMess", "Trojan", "AES-256", "kill switch", "SOCKS5", "DNS leak protection"]
+    logging: "Claims zero-log by architecture (RAM-only nodes, no activity/connection logs); NO independent audit found; operator Vyntech (Surry Hills NSW, Australia); privacy policy page not reachable (404 on 2026-12-06)"
+    platforms: ["Windows", "macOS", "Linux", "Android", "iOS"]
+    last_verified: "2026-12-06"
+    change_log: "2026-12-06: added — free tier (1 GB/day, all 7 locations, email verification only) confirmed on official pricing page; VLESS/Reality, kill switch; operator Vyntech (Australia); no-logs claim with no independent audit; privacy policy page 404 on 2026-12-06"
+    sources: ["https://www.vynvpn.com/pricing", "https://www.vynvpn.com/", "https://www.vyntech.com.au/products/vynvpn"]
 
 # removed: 墓碑记录 — 经每周复核确认无效后从 entries 删除的条目（勿直接丢弃）。
 # 每日检索入库前必须先比对本列表：仅当新信息的可信证据日期晚于 removed_date

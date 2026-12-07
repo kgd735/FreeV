@@ -14,4 +14,4 @@
 - 新增：无（本次为复核任务；12-04 至 12-06 每日检索新增的 CitadelVPN、Cap VPN、VPNmine、VynVPN 已在库中）。
 - YAML 变更：last_full_review 2026-11-30 → 2026-12-07；全部 58 条 last_verified → 2026-12-07；上述 6 条 change_log 更新（protonvpn 新增 change_log 字段）。
 - 校验：`node scripts/build.js` 通过（58 entries，58 active，8 residential）。
-- 同步：artifact 页面已同步（export-page-sync.js + artifact.edit）；git 已推送（sync.sh，提交待填，远程 HEAD 已核对一致）。
+- 同步：artifact 页面已同步（export-page-sync.js + artifact.edit，构建进行中）；git 已推送（sync.sh，提交 16c5b8e，远程 HEAD 已核对一致）。

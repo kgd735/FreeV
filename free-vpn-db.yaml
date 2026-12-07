@@ -474,8 +474,8 @@ entries:
     logging: "Zero-log claim; ISAE 3000 no-logs audit by Deloitte Singapore completed 2026-02-28 (published Jun 2026); operated by LightningLink Networks Pte. Ltd., Singapore"
     platforms: ["Windows", "macOS", "iOS", "Android", "Chromebook", "Chrome extension"]
     last_verified: "2026-12-07"
-    change_log: "2026-02-28: ISAE 3000 no-logs audit (Deloitte Singapore) completed; operator entity moved to Singapore (LightningLink Networks Pte. Ltd.). 2026-11: Talaria in-house protocol launched for Free and Premium users (Win/macOS/iOS/Android)"
-    sources: ["https://xvpn.io/free-vpn", "https://vpnguide.nz/x-vpn-a-2026-new-zealand-guide/", "https://mspoweruser.com/x-vpn-review/"]
+    change_log: "2026-02-28: ISAE 3000 no-logs audit (Deloitte Singapore) completed; operator entity moved to Singapore (LightningLink Networks Pte. Ltd.). 2026-11: Talaria in-house protocol launched for Free and Premium users (Win/macOS/iOS/Android). 2026-12-04: Post-quantum encryption (X25519 + ML-KEM-768 hybrid key exchange, TLS 1.3) opened to free users and guests on Win/macOS/iOS/Android (Talaria/Everest-TLS only)"
+    sources: ["https://xvpn.io/free-vpn", "https://vpnguide.nz/x-vpn-a-2026-new-zealand-guide/", "https://mspoweruser.com/x-vpn-review/", "https://www.pcworld.com/article/3306540/x-vpn-adds-free-post-quantum-encryption-what-it-is-and-why-it-matters.html"]
 
   - id: turbo-vpn
     name: Turbo VPN Free
@@ -1211,6 +1211,27 @@ entries:
     last_verified: "2026-12-07"
     change_log: "2026-12-06: added — free tier (1 GB/day, all 7 locations, email verification only) confirmed on official pricing page; VLESS/Reality, kill switch; operator Vyntech (Australia); no-logs claim with no independent audit; privacy policy page 404 on 2026-12-06"
     sources: ["https://www.vynvpn.com/pricing", "https://www.vynvpn.com/", "https://www.vyntech.com.au/products/vynvpn"]
+
+  - id: venture-vpn
+    name: Venture VPN
+    official_url: https://venturevpn.org
+    status: active
+    free_tier:
+      data_cap: "not stated (no published data cap; sessions time-limited, ~1 hour per user reports, extendable by watching ads)"
+      devices: "not stated for free tier"
+      countries: "standard locations (count undisclosed; 45 locations total incl. premium)"
+      signup: "no registration required"
+      card_required: false
+    residential_ip:
+      has: false
+      note: "No residential/P2P feature claimed; datacenter IPs presumed"
+    ip_type: "datacenter (presumed)"
+    protocols: ["OpenVPN", "AES-256"]
+    logging: "Claims strict no-logs for VPN browsing activity; free tier ad-supported — ad SDKs (AdMob, ironSource, Unity, Meta, etc.) collect device/ad identifiers and IP for ad personalization; no independent audit; operator Apps Wing Org (developer@appswing.org); privacy policy hosted on Google Sites"
+    platforms: ["Android", "Chrome extension", "Firefox extension", "Edge extension"]
+    last_verified: "2026-12-07"
+    change_log: "2026-12-07: added — permanent free tier confirmed on official site (limited speed/sessions, standard locations, ads; no registration); OpenVPN/AES-256; Android + browser extensions (Windows/Linux/iOS coming soon); 45 locations total; no independent audit; operator Apps Wing Org; Product Hunt launch 2026-12-03"
+    sources: ["https://venturevpn.org", "https://play.google.com/store/apps/details?id=fast.free.vpn.proxy&hl=en-us&gl=us", "https://sites.google.com/view/venture-vpn/home"]
 
 # removed: 墓碑记录 — 经每周复核确认无效后从 entries 删除的条目（勿直接丢弃）。
 # 每日检索入库前必须先比对本列表：仅当新信息的可信证据日期晚于 removed_date

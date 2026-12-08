@@ -39,7 +39,7 @@
 ## 同步
 
 - YAML 已改动（59 → 62 条）：校验通过（build ok: 62 entries, 62 active, 8 residential）。
-- Muse artifact 网页：同步快照已生成（62 条），artifact.edit 已触发（构建进行中，待 handoff 核对；muse.ai 旧链接已于 2026-12-02 作废，不重新分享）。
+- Muse artifact 网页：同步快照已生成（62 条），artifact.edit 构建已完成并通过核对（页面 DATA 共 62 条，res:true 5 条、partial:true 3 条与数据库一致；新增 A VPN / VPN Super / AIVPN 三张卡片在列表末尾，停服 6 条、removed 1 条、last_full_review 2026-12-07 均一致；另修复手机宽度下长名称卡片徽章行溢出）。注：构建未重新发布到公开链接——muse.ai 旧链接已于 2026-12-02 作废、由 GitHub Pages 取代，故不重新分享；GitHub Pages 随本次推送自动更新。
 - Git 仓库：sync.sh 已提交并推送（7a4c4ab，“更新数据库：新增 A VPN（免费不限量、TLS 1.3 隐身、Google 登录）、VPN Super Unlimited Proxy（免费不限量、25+ 免费节点、免注册）、AIVPN（免费每天 120 分钟、免账号）”，origin main；已核对远程 HEAD 7a4c4ab8544afb401dd69cd209c51f6e293f8a44 与本地一致）。GitHub Pages https://kgd735.github.io/FreeV/ 随推送自动更新为 62 条。
 
 ## 周检候选（累计）

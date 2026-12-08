@@ -1233,6 +1233,69 @@ entries:
     change_log: "2026-12-07: added — permanent free tier confirmed on official site (limited speed/sessions, standard locations, ads; no registration); OpenVPN/AES-256; Android + browser extensions (Windows/Linux/iOS coming soon); 45 locations total; no independent audit; operator Apps Wing Org; Product Hunt launch 2026-12-03"
     sources: ["https://venturevpn.org", "https://play.google.com/store/apps/details?id=fast.free.vpn.proxy&hl=en-us&gl=us", "https://sites.google.com/view/venture-vpn/home"]
 
+  - id: a-vpn
+    name: A VPN
+    official_url: https://avpn.my.id/
+    status: active
+    free_tier:
+      data_cap: "unlimited bandwidth & data (free)"
+      devices: "1"
+      countries: "UK, DE, US standard relays (London, Frankfurt, Dallas shown online; New York is PRO)"
+      signup: "Google Sign-In required (mandatory; 6-digit Quick PIN for device linking)"
+      card_required: false
+    residential_ip:
+      has: false
+      note: "Free tier uses datacenter relays; dedicated residential IPs (73 countries, static clean IP) are a separate paid add-on, not part of the free tier"
+    ip_type: "datacenter"
+    protocols: ["sing-box core", "TLS 1.3 Reality / VLESS", "Shadowsocks-2022", "WireGuard", "Hysteria 2 / QUIC", "kill switch"]
+    logging: "Strict zero-logs claim (100% RAM-only relays; no browsing history, destination IPs, DNS queries, session timestamps or client IPs stored per site); NO independent audit; NO standalone privacy policy page found on site as of 2026-12-08; operator identity/jurisdiction not disclosed"
+    platforms: ["Windows 10/11", "Android 8.0-15", "Chrome/Edge/Brave/Opera extension", "macOS & Linux (CLI daemon)"]
+    last_verified: "2026-12-08"
+    change_log: "2026-12-08: added — permanent Free Forever plan (unlimited bandwidth/data, standard UK/DE/US relays, TLS 1.3 Reality/VLESS DPI camouflage, 1 device, Google Sign-In required, sponsor ads) confirmed on official site avpn.my.id (crawled 2026-12-08); Product Hunt launch 2026-11-26, page updated 2026-12-02; no independent audit; no privacy policy page found; monitored candidate since 2026-11"
+    sources: ["https://avpn.my.id/", "https://www.producthunt.com/products/a-vpn"]
+
+  - id: vpn-super
+    name: VPN Super Unlimited Proxy
+    official_url: https://vpnsuper.com/
+    status: active
+    free_tier:
+      data_cap: "unlimited (no time or usage caps on free)"
+      devices: "1 (free; 10 devices is the paid account limit)"
+      countries: "25+ free locations incl. 10+ US cities (Android; 40+ free on iOS); full network 55+ countries / 210+ cities is paid"
+      signup: "no registration or credit card required"
+      card_required: false
+    residential_ip:
+      has: false
+      note: "Datacenter IPs; no residential/P2P feature"
+    ip_type: "datacenter"
+    protocols: ["OpenVPN", "IKEv2", "V2Ray", "Super (proprietary)"]
+    logging: "Strict no-activity-logs claim (official site FAQ + Play listing); NO independent audit; US-based (per official FAQ)"
+    platforms: ["Android", "iOS", "Windows"]
+    last_verified: "2026-12-08"
+    change_log: "2026-12-08: added — permanent free tier (unlimited data/bandwidth, 25+ free locations, no registration, no card) confirmed on official site vpnsuper.com + Google Play listing (v2.36.0, 2026-12-04); free limited to 1 device, ad-supported (itechguides, facts checked 2026-09-22); 1B+ downloads claimed; no independent audit; monitored candidate since 2026-11"
+    sources: ["https://vpnsuper.com/", "https://play.google.com/store/apps/details?id=com.free.vpn.super.hotspot.open", "https://www.itechguides.com/products/vpn-super-unlimited-proxy/", "https://www.apkmirror.com/apk/vpn-super-inc-2/vpn-super-unlimited-proxy/vpn-super-unlimited-proxy-2-36-0-release"]
+
+  - id: aivpn
+    name: AIVPN
+    official_url: https://aivpn.space/
+    status: active
+    free_tier:
+      data_cap: "120 minutes/day (time-based; no data cap stated; streaming counts against free minutes)"
+      devices: "undisclosed"
+      countries: "undisclosed for free (network claims 167+ locations; location pages confirm free 120 min/day applies, e.g. UK/FR/IE/KR)"
+      signup: "no account needed (guest account auto-created)"
+      card_required: false
+    residential_ip:
+      has: false
+      note: "No residential/P2P feature; datacenter IPs presumed"
+    ip_type: "datacenter (presumed)"
+    protocols: ["undisclosed (post-quantum encryption claimed; obfuscated 'hidden server' mode)"]
+    logging: "No-logs claim: no websites/DNS/traffic logged (privacy policy, Dec 2026); collects IP + approximate location, connection location/protocol/app version, keys; hosting AWS (Germany); no data sale, no ad profiling; NO independent audit; operator SYNTERA GROUP LTD (England & Wales, Co. No. 17412945)"
+    platforms: ["browser extensions (6 browsers)", "apps (per privacy policy; OS list not itemized)"]
+    last_verified: "2026-12-08"
+    change_log: "2026-12-08: added — permanent free tier (120 min/day, no account) confirmed on official site (About + location pages, Dec 2026); Premium removes time limit + adds high speed; operator SYNTERA GROUP LTD (UK); privacy policy Dec 2026; no independent audit; homepage server counts inconsistent (167+ vs 225+ locations), free location count undisclosed"
+    sources: ["https://aivpn.space/", "https://aivpn.space/about-us", "https://aivpn.space/legal/privacy", "https://aivpn.space/locations/united-kingdom"]
+
 # removed: 墓碑记录 — 经每周复核确认无效后从 entries 删除的条目（勿直接丢弃）。
 # 每日检索入库前必须先比对本列表：仅当新信息的可信证据日期晚于 removed_date
 # 且证明服务恢复有效时，才允许重新加入 entries。

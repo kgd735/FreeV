@@ -34,3 +34,5 @@
 
 - YAML 已改动（62 → 63 条）：校验通过（build ok: 63 entries, 63 active, 8 residential）。
 - Muse artifact 网页与 Git 仓库同步结果见下方补充。
+- Muse artifact 网页：同步快照已生成（63 条），artifact.edit 构建完成并核对通过（页面 DATA 63 张、末尾 AdGuard 卡片、Firefox iOS 更新、res:true 5 / partial:true 3、停服 6 条、removed 1 条均与数据库一致）。注：构建未重新发布到公开链接——muse.ai 旧链接已于 2026-12-02 作废、由 GitHub Pages 取代，故不重新分享；GitHub Pages 随推送自动更新。
+- Git 仓库：sync.sh 已提交并推送（1e6649f，“更新数据库：新增 AdGuard VPN Free（3GB/月、10地点、2设备）；Firefox 内置 VPN 上线 iOS（5GB/月、免账号）”，origin main；已核对远程 HEAD 1e6649fda86e58b2f10d9a62a15b1386d0f65997 与本地一致）。GitHub Pages https://kgd735.github.io/FreeV/ 随推送自动更新为 63 条。

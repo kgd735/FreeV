@@ -650,10 +650,10 @@ entries:
     official_url: https://blog.mozilla.org/en/firefox/built-in-vpn/
     status: active
     free_tier:
-      data_cap: "unlimited 2026-11-10 to 2027-01-31 (holiday offer; normally 50 GB/month, pauses at limit until next cycle)"
-      devices: "1 (Mozilla account; desktop + Android)"
+      data_cap: "desktop/Android: unlimited 2026-11-10 to 2027-01-31 (holiday offer; normally 50 GB/month); iOS: 5 GB/month from 2026-12-08 rollout (separate allowance, resets monthly)"
+      devices: "1 (desktop/Android via Mozilla account; iOS no account)"
       countries: "29 rollout countries; location selection across launched countries (per Mozilla May 2026 update)"
-      signup: "free Mozilla account required"
+      signup: "free Mozilla account required on desktop/Android; no account/sign-in on iOS (optional sign-in for more data planned)"
       card_required: false
     residential_ip:
       has: false
@@ -661,10 +661,10 @@ entries:
     ip_type: "datacenter (browser proxy)"
     protocols: ["TLS proxy via Fastly (browser-only, not full-device VPN)"]
     logging: "Mozilla: does not sell browsing data, no ads injected; aggregate usage shared by proxy provider for usage display; no independent audit found for this feature"
-    platforms: ["Windows", "macOS", "Linux", "Android (Firefox browser only; no iOS yet)"]
-    last_verified: "2026-12-07"
-    change_log: "2026-03-24: launched in Firefox 149 (US/UK/DE/FR beta); location selection added 2026-05-19; Android rollout from 2026-07-28; 29 countries as of Jul 2026. 2026-11-10: Mozilla lifted the data cap — unlimited data through 2027-01-31 (holiday offer). 2026-11-12: Mozilla confirmed the 50 GB/month cap returns 2027-02-01 00:00 UTC, with a reminder before the offer ends (betanews). 2026-11-30: 假期限流确认进行中；Firefox 161 新增按站点自动开关 VPN 规则 2026-12-07: 假期限流确认进行中（至 2027-01-31）；Firefox 161（2026-11-24）按站点自动开关 VPN 规则已上线"
-    sources: ["https://blog.mozilla.org/en/firefox/built-in-vpn/", "https://connect.mozilla.org/t5/discussions/introducing-firefox-s-built-in-vpn-ip-protection-now-in-the/m-p/120550#M47219", "https://gizmodo.com/best-vpn/mozilla-vpn/firefox-vpn", "https://www.ghacks.net/2026/11/10/firefoxs-free-built-in-vpn-gets-unlimited-data-from-november-10-through-january-31-2027/", "https://betanews.com/article/firefox-free-vpn-50gb-cap-removed/"]
+    platforms: ["Windows", "macOS", "Linux", "Android", "iOS/iPadOS (from 2026-12-08, gradual rollout in supported regions; Firefox browser only)"]
+    last_verified: "2026-12-09"
+    change_log: "2026-03-24: launched in Firefox 149 (US/UK/DE/FR beta); location selection added 2026-05-19; Android rollout from 2026-07-28; 29 countries as of Jul 2026. 2026-11-10: Mozilla lifted the data cap — unlimited data through 2027-01-31 (holiday offer). 2026-11-12: Mozilla confirmed the 50 GB/month cap returns 2027-02-01 00:00 UTC, with a reminder before the offer ends (betanews). 2026-11-30: 假期限流确认进行中；Firefox 161 新增按站点自动开关 VPN 规则 2026-12-07: 假期限流确认进行中（至 2027-01-31）；Firefox 161（2026-11-24）按站点自动开关 VPN 规则已上线 2026-12-08: iOS rollout began — 5 GB/month, no account required, gradual in supported regions; WebRTC/WebTransport/DNS prefetch/cross-site passkey blocked while on (WebKit limits); optional sign-in for higher allowance planned (9to5Mac/MacRumors 2026-12-08)"
+    sources: ["https://blog.mozilla.org/en/firefox/built-in-vpn/", "https://connect.mozilla.org/t5/discussions/introducing-firefox-s-built-in-vpn-ip-protection-now-in-the/m-p/120550#M47219", "https://gizmodo.com/best-vpn/mozilla-vpn/firefox-vpn", "https://www.ghacks.net/2026/11/10/firefoxs-free-built-in-vpn-gets-unlimited-data-from-november-10-through-january-31-2027/", "https://betanews.com/article/firefox-free-vpn-50gb-cap-removed/", "https://9to5mac.com/2026/12/08/firefox-expands-its-free-built-in-vpn-to-ios-no-account-required/", "https://www.macrumors.com/2026/12/08/firefox-iphone-vpn/"]
 
   - id: teal-vpn
     name: Teal VPN
@@ -1295,6 +1295,27 @@ entries:
     last_verified: "2026-12-08"
     change_log: "2026-12-08: added — permanent free tier (120 min/day, no account) confirmed on official site (About + location pages, Dec 2026); Premium removes time limit + adds high speed; operator SYNTERA GROUP LTD (UK); privacy policy Dec 2026; no independent audit; homepage server counts inconsistent (167+ vs 225+ locations), free location count undisclosed"
     sources: ["https://aivpn.space/", "https://aivpn.space/about-us", "https://aivpn.space/legal/privacy", "https://aivpn.space/locations/united-kingdom"]
+
+  - id: adguard-vpn-free
+    name: AdGuard VPN Free
+    official_url: https://adguard-vpn.com/en/free-vpn.html
+    status: active
+    free_tier:
+      data_cap: "3 GB/month (speed reduced after cap; some servers locked, streaming unavailable on free)"
+      devices: "2 simultaneous"
+      countries: "10 server locations (free; paid 70+ locations)"
+      signup: "AdGuard account required (email)"
+      card_required: false
+    residential_ip:
+      has: false
+      note: "No residential IP feature; datacenter IPs"
+    ip_type: "datacenter"
+    protocols: ["TrustTunnel (proprietary, open-sourced Jan 2026, Apache 2.0)"]
+    logging: "No activity/connection logs claim (privacy policy updated 2024-12-23); stores per-account byte counts ~90 days to enforce free cap, email/account data in own Frankfurt DC; NO independent no-logs audit; operator Adguard Software Limited (Cyprus, founded Moscow 2009)"
+    platforms: ["Windows", "macOS", "Android", "iOS", "Linux", "Android TV", "Chrome/Firefox/Edge/Opera extensions"]
+    last_verified: "2026-12-09"
+    change_log: "2026-12-09: added — long-standing free tier verified on official site (3 GB/month, 10 locations, 2 devices, no card); previously tracked as weekly-check candidate since 2026-11-24; TrustTunnel open-sourced 2026-01; no independent audit"
+    sources: ["https://adguard-vpn.com/en/free-vpn.html", "https://adguard-vpn.com/en/welcome.html", "https://vpnscorecard.com/vpn/adguard-vpn"]
 
 # removed: 墓碑记录 — 经每周复核确认无效后从 entries 删除的条目（勿直接丢弃）。
 # 每日检索入库前必须先比对本列表：仅当新信息的可信证据日期晚于 removed_date

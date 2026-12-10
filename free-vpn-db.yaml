@@ -1317,6 +1317,48 @@ entries:
     change_log: "2026-12-09: added — long-standing free tier verified on official site (3 GB/month, 10 locations, 2 devices, no card); previously tracked as weekly-check candidate since 2026-11-24; TrustTunnel open-sourced 2026-01; no independent audit"
     sources: ["https://adguard-vpn.com/en/free-vpn.html", "https://adguard-vpn.com/en/welcome.html", "https://vpnscorecard.com/vpn/adguard-vpn"]
 
+  - id: krot-vpn
+    name: Krot VPN
+    official_url: https://krot.work/
+    status: active
+    free_tier:
+      data_cap: "time-based, no data cap stated: 2 hours first session of the day after a short ad, then 1 hour per ad (add hours any time)"
+      devices: "1 phone (one plan covers one phone at a time)"
+      countries: "undisclosed; free connects to fastest server picked for you (server choice is Premium)"
+      signup: "no account / no sign-up (random device key; restore code for Premium)"
+      card_required: false
+    residential_ip:
+      has: false
+      note: "No residential/P2P feature; datacenter IPs presumed"
+    ip_type: "datacenter (presumed)"
+    protocols: ["proprietary disguised tunnel (traffic reshaped to read as ordinary internet traffic; backup route included on free)"]
+    logging: "No activity logs claim (privacy policy, Dec 2026): no sites/DNS/IP/connection times logged; stores device public key + tunnel address, invite/Premium records, hashed Android ID for trial anti-abuse, anonymous app stats (14 days), AdMob/Yandex ads on free; NO independent audit; operator Ismo Solutions (Individual Entrepreneur, Jizzax, Uzbekistan)"
+    platforms: ["Android 8+ (phones/tablets)"]
+    last_verified: "2026-12-10"
+    change_log: "2026-12-10: added — new service, Product Hunt launch 2026-12-08; permanent free tier (ad-supported, 2h first session then 1h/ad, fastest server auto-picked, no account, no card) confirmed on official site krot.work (homepage/pricing/privacy, crawled 2026-12-10); Premium from $4.99/mo removes ads/time limits; iPhone/Android TV/Windows coming soon; no independent audit"
+    sources: ["https://krot.work/", "https://krot.work/pricing", "https://krot.work/privacy", "https://www.nicheloom.com/launches/137901/"]
+
+  - id: singlinkvpn
+    name: SingLinkVPN
+    official_url: https://singlinkvpn.com/en/faq/free-plan/
+    status: active
+    free_tier:
+      data_cap: "200 MB/day per mobile device, 500 MB/day per desktop device (per-device allowance, resets daily at 00:00; up to 1 GB/day during campaigns)"
+      devices: "unlimited (each device gets its own daily allowance)"
+      countries: "10 countries (free Beta-protocol nodes, assigned at random; countries change with capacity)"
+      signup: "account required (virtual email address, no verification / no real mailbox needed)"
+      card_required: false
+    residential_ip:
+      has: false
+      note: "No residential/P2P feature; datacenter IPs presumed"
+    ip_type: "datacenter (presumed)"
+    protocols: ["SingLink Beta (free tier restricted to Beta protocol nodes)"]
+    logging: "Zero-log claim (privacy policy effective 2026-11-13; privacy FAQ updated 2026-12-08): no browsing/DNS/source IP/connection records created; holds virtual email + order status + device identifier (real-time security/free-quota use, not logged); crash reports on by default, deleted within 7 days; provider-published third-party no-logs audit Jul 2026 (VPNTestor/Openscore, 100/100, read-only scope); operator SingLink Corporation (BVI), apps/billing via SingLink LLC (US)"
+    platforms: ["iOS/iPadOS", "Android", "Windows", "macOS", "Linux", "Apple TV"]
+    last_verified: "2026-12-10"
+    change_log: "2026-12-10: added — standing free tier verified on official site (200MB/day mobile, 500MB/day desktop per device, unlimited devices, 10 free countries, no card, no ads); official free-plan field test published 2026-12-09 and privacy FAQ updated 2026-12-08; previously tracked as candidate since 2026-11-06; audit is provider-published (Jul 2026), store data-safety labels not fully explained by policy per freevpn2026 review"
+    sources: ["https://singlinkvpn.com/en/faq/free-plan/", "https://singlinkvpn.com/en/vpn-tests/iphone-free-plan-x-gemini-chatgpt-test-2026-12/", "https://singlinkvpn.com/en/faq/privacy-and-security/", "https://singlinkvpn.com/en/privacy/", "https://freevpn2026.com/reviews/singlinkvpn/"]
+
 # removed: 墓碑记录 — 经每周复核确认无效后从 entries 删除的条目（勿直接丢弃）。
 # 每日检索入库前必须先比对本列表：仅当新信息的可信证据日期晚于 removed_date
 # 且证明服务恢复有效时，才允许重新加入 entries。

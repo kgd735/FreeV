@@ -30,3 +30,5 @@
 
 - YAML 已改动（63 → 65 条）：校验通过（build ok: 65 entries, 65 active, 8 residential）。
 - Muse artifact 网页与 Git 仓库同步结果见下方补充。
+- Muse artifact 网页：同步快照已生成（65 条），artifact.edit 构建完成并核对通过（页面 DATA 65 张、末尾 AdGuard/Krot/SingLinkVPN 卡片、家宽确认 5 家·部分 3 家、停服 6 条、removed 1 条均与数据库一致）。注：构建未重新发布到公开链接——muse.ai 旧链接已于 2026-12-02 作废、由 GitHub Pages 取代，故不重新分享；GitHub Pages 随推送自动更新。
+- Git 仓库：sync.sh 已提交并推送（b5c2019，“更新数据库：新增 Krot VPN（免费看广告、2小时首会话、免账号）、SingLinkVPN（免费200/500MB每天每台、10国、无限设备）”，origin main；已核对远程 HEAD b5c2019e5d85e135d84e0f912a563aa944aeffad 与本地一致）。GitHub Pages https://kgd735.github.io/FreeV/ 随推送自动更新为 65 条。

@@ -1359,6 +1359,48 @@ entries:
     change_log: "2026-12-10: added — standing free tier verified on official site (200MB/day mobile, 500MB/day desktop per device, unlimited devices, 10 free countries, no card, no ads); official free-plan field test published 2026-12-09 and privacy FAQ updated 2026-12-08; previously tracked as candidate since 2026-11-06; audit is provider-published (Jul 2026), store data-safety labels not fully explained by policy per freevpn2026 review"
     sources: ["https://singlinkvpn.com/en/faq/free-plan/", "https://singlinkvpn.com/en/vpn-tests/iphone-free-plan-x-gemini-chatgpt-test-2026-12/", "https://singlinkvpn.com/en/faq/privacy-and-security/", "https://singlinkvpn.com/en/privacy/", "https://freevpn2026.com/reviews/singlinkvpn/"]
 
+  - id: internxt-vpn
+    name: Internxt VPN
+    official_url: https://internxt.com/vpn
+    status: active
+    free_tier:
+      data_cap: "unlimited (no session, speed or bandwidth limits per Chrome Web Store listing)"
+      devices: "1 (Chrome extension, one desktop browser at a time)"
+      countries: "1 (France) on free; 5 total on paid (FR, DE, PL, CA, UK)"
+      signup: "free Internxt account required (email)"
+      card_required: false
+    residential_ip:
+      has: false
+      note: "No residential/P2P feature; datacenter IPs presumed"
+    ip_type: "datacenter (presumed)"
+    protocols: ["post-quantum encryption (per provider); industry-standard protocols, specifics not disclosed"]
+    logging: "No-logs claim, zero-knowledge architecture, open-source client (GitHub); independent security audit in progress, none published yet; Spain (EU/GDPR)"
+    platforms: ["Chrome extension (Chromium browsers on Windows/macOS desktop)"]
+    last_verified: "2026-12-11"
+    change_log: "2026-12-11: added — standing free tier (1 country FR, unlimited, no card) confirmed on official site internxt.com/vpn and help center (updated 2026-12-08); Chrome Web Store v1.5.1 (scanned 2026-11-30); service launched 2024-06, surfaced via Product Hunt best-privacy Dec 2026 list; audit in progress, not published"
+    sources: ["https://internxt.com/vpn", "https://help.internxt.com/en/articles/6538028-what-services-are-included-with-an-internxt-plan", "https://chromewebstore.google.com/detail/internxt-vpn-free-encrypt/dpggmcodlahmljkhlmpgpdcffdaoccni", "https://blog.internxt.com/best-free-vpn-extensions-for-chrome/"]
+
+  - id: veepn
+    name: VeePN Free
+    official_url: https://veepn.com/free-vpn/windows/
+    status: active
+    free_tier:
+      data_cap: "unlimited (Windows app; no session timer, no monthly cap)"
+      devices: "1 (free tier; no account, per device)"
+      countries: "6 free locations on Windows app and Chrome extension (FR, US, NL, RU, SG, UK per Oct 2026 support reply); Android/iOS free mode: 1 location, 2h sessions"
+      signup: "no account required (Windows app)"
+      card_required: false
+    residential_ip:
+      has: false
+      note: "No residential/P2P feature; datacenter IPs presumed"
+    ip_type: "datacenter (presumed)"
+    protocols: ["AES-256 encryption; protocol list not disclosed for free tier"]
+    logging: "No-logs claim (Panama jurisdiction, VeePN Corp.); free tier needs no registration so no email collected; no independent audit found"
+    platforms: ["Windows 10/11 (64-bit, via Microsoft Store)", "Chrome extension", "Android/iOS (limited: 1 location, 2h sessions)"]
+    last_verified: "2026-12-11"
+    change_log: "2026-12-11: added — free Windows app (6 locations, unlimited, no account/card/session timer) confirmed on official site veepn.com/free-vpn/windows/ and Microsoft Store listing; Chrome extension also 6 free locations; Android/iOS free mode limited to 1 location and 2h sessions (Bessy, Oct 2026); some third-party comparisons list a 2 Mbps cap for the free tier, official Windows page states unlimited bandwidth — discrepancy noted"
+    sources: ["https://veepn.com/free-vpn/windows/", "https://apps.microsoft.com/detail/9nr8h45cnlds?hl=en-US&gl=US", "https://bessy.my/en/blog/reviews/veepn"]
+
 # removed: 墓碑记录 — 经每周复核确认无效后从 entries 删除的条目（勿直接丢弃）。
 # 每日检索入库前必须先比对本列表：仅当新信息的可信证据日期晚于 removed_date
 # 且证明服务恢复有效时，才允许重新加入 entries。

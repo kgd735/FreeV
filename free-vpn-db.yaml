@@ -1401,6 +1401,27 @@ entries:
     change_log: "2026-12-11: added — free Windows app (6 locations, unlimited, no account/card/session timer) confirmed on official site veepn.com/free-vpn/windows/ and Microsoft Store listing; Chrome extension also 6 free locations; Android/iOS free mode limited to 1 location and 2h sessions (Bessy, Oct 2026); some third-party comparisons list a 2 Mbps cap for the free tier, official Windows page states unlimited bandwidth — discrepancy noted"
     sources: ["https://veepn.com/free-vpn/windows/", "https://apps.microsoft.com/detail/9nr8h45cnlds?hl=en-US&gl=US", "https://bessy.my/en/blog/reviews/veepn"]
 
+  - id: vpnhood-connect
+    name: VpnHood! CONNECT
+    official_url: https://www.vpnhood.com/free-vpn/
+    status: active
+    free_tier:
+      data_cap: "unlimited (no data cap, no speed cap, no time limit; ad-funded)"
+      devices: "not stated for free tier (Premium: 5 simultaneous devices)"
+      countries: "6 free locations (DE, FR, UK, PL, US, CA); Premium 15+"
+      signup: "no registration / no account required"
+      card_required: false
+    residential_ip:
+      has: false
+      note: "No residential/P2P feature; datacenter IPs presumed"
+    ip_type: "datacenter (presumed)"
+    protocols: ["VpnHood! ENGINE (proprietary open-source protocol, traffic shaped to resemble ordinary HTTPS; Cloak Mode)"]
+    logging: "Claims CONNECT servers do not record sites visited; server logs store only irreversible codes in place of IP addresses (operator can optionally enable connection records for abuse handling, also coded); fully open source (client, server, engine on GitHub), audited by Include Security for Open Technology Fund Red Team Lab (audit date not stated on official FAQ); operator OmegaHood LLC"
+    platforms: ["Android (free servers)", "Android TV (free servers)", "iOS/Apple TV/Windows/Linux (no free servers; premium code required)"]
+    last_verified: "2026-12-12"
+    change_log: "2026-12-12: added — long-standing free tier (weekly-check candidate since 2026-11-28) verified on official site 2026-12-12: free Android plan unlimited data/speed/time, 6 free countries (DE/FR/UK/PL/US/CA), no account/card, ad-funded (not available in China/Russia or other countries where ads are not served); iOS/Apple TV/Windows/Linux have no free servers and need a premium code"
+    sources: ["https://www.vpnhood.com/free-vpn/", "https://www.vpnhood.com/faq/", "https://www.vpnhood.com/"]
+
 # removed: 墓碑记录 — 经每周复核确认无效后从 entries 删除的条目（勿直接丢弃）。
 # 每日检索入库前必须先比对本列表：仅当新信息的可信证据日期晚于 removed_date
 # 且证明服务恢复有效时，才允许重新加入 entries。

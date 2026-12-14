@@ -1426,6 +1426,27 @@ entries:
     change_log: "2026-12-12: added — long-standing free tier (weekly-check candidate since 2026-11-28) verified on official site 2026-12-12: free Android plan unlimited data/speed/time, 6 free countries (DE/FR/UK/PL/US/CA), no account/card, ad-funded (not available in China/Russia or other countries where ads are not served); iOS/Apple TV/Windows/Linux have no free servers and need a premium code"
     sources: ["https://www.vpnhood.com/free-vpn/", "https://www.vpnhood.com/faq/", "https://www.vpnhood.com/"]
 
+  - id: popvpn
+    name: PopVPN
+    official_url: https://popvpn.app/
+    status: active
+    free_tier:
+      data_cap: "unlimited (Free Starter $0/forever, no expiry, no GB cap or throttling claimed; contextual ad-supported)"
+      devices: "1 (mobile only)"
+      countries: "undisclosed subset (server selection limited on free; Premium: all 60+ countries, 2,400+ servers)"
+      signup: "account required (email)"
+      card_required: false
+    residential_ip:
+      has: false
+      note: "No residential/P2P feature mentioned; RAM-only servers, datacenter IPs presumed"
+    ip_type: "datacenter (presumed)"
+    protocols: ["AES-256-GCM / ChaCha20-Poly1305; Stealth HTTPS obfuscation"]
+    logging: "Strict zero-logs claim, RAM-only servers (browsing/DNS/real IP never written to disk); warrant canary Nov 2026 (0 court orders/NSLs/gag orders); NO independent audit found; operator undisclosed (self-described new independent VPN)"
+    platforms: ["Android (free)", "iOS (free)", "macOS 14+ / Windows 10/11 (Premium only)"]
+    last_verified: "2026-12-14"
+    change_log: "2026-12-14: added — new independent service surfaced 2026-12-10/13 via Early Adopters promo (FREE6M, 6 months Premium through 2026-12-28, not the basis for inclusion); permanent Free Starter tier confirmed on official site popvpn.app (crawled 2026-12-14): $0/forever, unlimited data, 1 mobile device, email signup, no card, contextual ads, limited server selection; free country count undisclosed; no independent audit"
+    sources: ["https://popvpn.app/", "https://onehack.st/t/popvpn-premium-6-months-for-0-5-devices-no-card/327883", "https://babia.to/threads/giveaway-popvpn-premium-6-months-free-5-devices-60-countries-no-card.129910/"]
+
 # removed: 墓碑记录 — 经每周复核确认无效后从 entries 删除的条目（勿直接丢弃）。
 # 每日检索入库前必须先比对本列表：仅当新信息的可信证据日期晚于 removed_date
 # 且证明服务恢复有效时，才允许重新加入 entries。

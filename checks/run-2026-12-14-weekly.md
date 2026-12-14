@@ -17,3 +17,4 @@
   - Calyx VPN：运行状态存疑（provider API 404、有源称 2026-01 消失未证实），status 改 uncertain，待实测，未删除。
 - YAML 变更：last_full_review 2026-12-07 → 2026-12-14；全部 68 条 last_verified → 2026-12-14；上述条目字段与 change_log 更新。
 - 校验：`node scripts/build.js` 通过（68 entries，67 active + 1 uncertain，8 residential）。
+- 同步：git 已推送（3968e04，远程 HEAD 核对一致，GitHub Pages 自动更新）；artifact 页面已同步构建成功（68 卡，67 确认 + Calyx uncertain，家宽 5+3，停服 6、removed 1），未重新发布公开链接（muse.ai 旧链接已作废，由 GitHub Pages 取代）。

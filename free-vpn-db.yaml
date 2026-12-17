@@ -1447,6 +1447,27 @@ entries:
     change_log: "2026-12-14: added — new independent service surfaced 2026-12-10/13 via Early Adopters promo (FREE6M, 6 months Premium through 2026-12-28, not the basis for inclusion); permanent Free Starter tier confirmed on official site popvpn.app (crawled 2026-12-14): $0/forever, unlimited data, 1 mobile device, email signup, no card, contextual ads, limited server selection; free country count undisclosed; no independent audit"
     sources: ["https://popvpn.app/", "https://onehack.st/t/popvpn-premium-6-months-for-0-5-devices-no-card/327883", "https://babia.to/threads/giveaway-popvpn-premium-6-months-free-5-devices-60-countries-no-card.129910/"]
 
+  - id: yivpn
+    name: YiVPN
+    official_url: https://yivpn.net/en/
+    status: active
+    free_tier:
+      data_cap: "90 active minutes/day (timer pauses on disconnect; resets 16:00 UTC / 00:00 UTC+8; no GB cap stated)"
+      devices: "1"
+      countries: "relays in US, Japan, Singapore and Europe (free-tier country subset not separately disclosed; YiPro: all routes)"
+      signup: "no registration / no email required"
+      card_required: false
+    residential_ip:
+      has: false
+      note: "No residential exit on free tier; dedicated residential IP is a paid add-on (from $4.29/month per official comparison, 2026-12-15); free relays presumed datacenter"
+    ip_type: "datacenter (presumed)"
+    protocols: ["Hysteria2 (QUIC/UDP 443)", "VLESS+REALITY (TCP 443)", "bundled offline sing-box 1.14.3"]
+    logging: "Zero-logs claim, RAM-only relays (no browsing/DNS/traffic logs); NO independent audit found; operator undisclosed (self-described independent brand)"
+    platforms: ["Windows 10/11", "macOS 11+", "Android 7.0+", "iOS (coming soon)"]
+    last_verified: "2026-12-17"
+    change_log: "2026-12-17: added — permanent daily free tier confirmed on official site yivpn.net (specs last updated 2026-12-15, crawled 2026-12-17): 90 active minutes/day, 1 device, no signup/email/card, resets 16:00 UTC; YiPro $2.99/month for 3 devices; no independent audit"
+    sources: ["https://yivpn.net/en/", "https://yivpn.net/en/vs/mullvad-vpn/"]
+
 # removed: 墓碑记录 — 经每周复核确认无效后从 entries 删除的条目（勿直接丢弃）。
 # 每日检索入库前必须先比对本列表：仅当新信息的可信证据日期晚于 removed_date
 # 且证明服务恢复有效时，才允许重新加入 entries。

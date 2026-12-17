@@ -30,5 +30,5 @@
 ## 同步
 
 - YAML 已改动（69→70 条），校验 `node scripts/build.js` 通过（70 entries，69 active + 1 uncertain，8 residential），同步快照已生成（70 条）。
-- Muse artifact 网页（mian-fei-vpn-shu-ju-ku）：已触发 artifact.edit，构建结果待确认。
-- Git：运行 sync.sh 提交并推送，远程 HEAD 核对见下。
+- Muse artifact 网页（mian-fei-vpn-shu-ju-ku）：artifact.edit 构建成功（70 卡，与 YAML 一一对应；公开链接仍为旧版，未重新发布，由 GitHub Pages 取代）。
+- Git：sync.sh 已推送（ec27a54，远程 HEAD 核对一致），GitHub Pages 自动更新。

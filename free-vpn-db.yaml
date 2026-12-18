@@ -1468,6 +1468,27 @@ entries:
     change_log: "2026-12-17: added — permanent daily free tier confirmed on official site yivpn.net (specs last updated 2026-12-15, crawled 2026-12-17): 90 active minutes/day, 1 device, no signup/email/card, resets 16:00 UTC; YiPro $2.99/month for 3 devices; no independent audit"
     sources: ["https://yivpn.net/en/", "https://yivpn.net/en/vs/mullvad-vpn/"]
 
+  - id: vpn-free
+    name: VPN.free
+    official_url: https://vpn.free/
+    status: active
+    free_tier:
+      data_cap: "unlimited browsing, no time limit stated (ad-supported; ads on start page and in bar above opened sites)"
+      devices: "browser tab only (no app install needed; Android app wraps the same site)"
+      countries: "a few free server locations selectable plus Auto (exact free country list/count undisclosed; Premium unlocks all locations)"
+      signup: "no registration / no account / no email required"
+      card_required: false
+    residential_ip:
+      has: false
+      note: "No residential/P2P feature mentioned; server IPs presumed datacenter"
+    ip_type: "datacenter (presumed); web proxy, not a VPN tunnel"
+    protocols: ["web proxy over HTTPS (service worker in browser tab; TLS to target site terminates at VPN.free server, page readable there — operator explicitly warns against banking/sensitive use)"]
+    logging: "NOT no-logs: servers record addresses opened plus user network address and device/browser details for operations/abuse/analytics; detailed records deleted on rolling basis (retention period unspecified); visitor/session cookies; ads via third-party provider (ExoClick/Google Ads conversion codes kept max 30 days); operator cloudinfrastack, s.r.o. (Prague, Czech Republic); no independent audit found; privacy notice last updated 2026-12-15"
+    platforms: ["any modern browser (Chrome/Safari/Firefox/Edge; one tab only, other tabs/apps unaffected)", "Android app (wraps website)"]
+    last_verified: "2026-12-18"
+    change_log: "2026-12-18: added — permanent free web-proxy tier confirmed on official site vpn.free (blog posts 2026-12-17, privacy notice updated 2026-12-15, crawled 2026-12-18): no account/email/card, no time limit, ad-funded, few free locations + Auto; Premium $3.99/month or $24.90/year in crypto removes ads and unlocks all locations; explicitly a browser-tab web proxy, not a device-wide VPN — TLS terminates at their server and visited addresses + user IP are recorded"
+    sources: ["https://vpn.free/blog/free-vpn-no-sign-up", "https://vpn.free/blog/free-web-proxy", "https://vpn.free/blog/how-a-browser-vpn-works", "https://vpn.free/privacy"]
+
 # removed: 墓碑记录 — 经每周复核确认无效后从 entries 删除的条目（勿直接丢弃）。
 # 每日检索入库前必须先比对本列表：仅当新信息的可信证据日期晚于 removed_date
 # 且证明服务恢复有效时，才允许重新加入 entries。

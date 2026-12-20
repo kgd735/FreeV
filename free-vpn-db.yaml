@@ -1510,6 +1510,27 @@ entries:
     change_log: "2026-12-19: added (backlog candidate since 2026-11-29, re-verified) — standing free plan confirmed on official site (crawled 2026-12-09; guides/trust pages reviewed 2026-09-25): 10 GB/month up to 50 Mbit/s, 1 device, no card, all 7 protocols; only 2 nodes online incl. Amsterdam, HK/Tokyo/Singapore planned; paid Basic 159 RUB/month, Pro 299, Family 449"
     sources: ["https://dxvpn.sechb.com/", "https://dxvpn.sechb.com/guides/choose-vpn-protocol/", "https://dxvpn.sechb.com/trust/", "https://dxvpn.sechb.com/guides/vpn-logging-explained/"]
 
+  - id: bright-vpn
+    name: Bright VPN
+    official_url: https://brightvpn.com/
+    status: active
+    free_tier:
+      data_cap: "no data cap stated on official homepage/FAQ (checked 2026-12-20; third-party listing updated 2026-12-13 describes no data caps or time limits and no paid tier)"
+      devices: "unlimited devices (official homepage)"
+      countries: "over 150 countries claimed (official homepage; country list not shown on checked pages)"
+      signup: "no sign-up, email or personal details required"
+      card_required: false
+    residential_ip:
+      has: unknown
+      note: "Exit IP type not stated on official homepage/FAQ ('optimized VPN proxy servers'); users must share their own residential connection/IP for Bright Data public-web-data collection as a condition of free use — that requirement is about the user's IP, not proof of residential exits"
+    ip_type: "unknown (proxy servers; bandwidth-sharing model)"
+    protocols: ["IKEv2 AES-256 (Protect PC)", "HTTPS/TLS (Protect Browser)", "DNSCrypt / DNS over HTTPS (Protect DNS)"]
+    logging: "Claims no logs of browsing activity, traffic destination, data content or DNS queries and no personal-data collection; funded by Bright Data using the user's idle connection/IP to collect public web data (prices, flights, reviews etc.), background service required — stopping it ends free use, full stop requires uninstall; AppEsteem certified per FAQ (no date); NO independent no-logs audit found on checked pages; operator Bright Data Ltd"
+    platforms: ["Windows", "macOS", "Android", "LG TV", "Chrome/Edge/Firefox/Opera extensions (desktop-app remote control)"]
+    last_verified: "2026-12-20"
+    change_log: "2026-12-20: added (missing standing free service surfaced in 2026-12-19/20 free-VPN roundups; official homepage/FAQ verified live 2026-12-20) — no signup/email/card, unlimited devices, 150+ countries claimed, no paid tier without Bright Data sharing; sharing your residential connection is mandatory"
+    sources: ["https://brightvpn.com/", "https://brightvpn.com/faq", "https://kotaku.com/download/bright-bpn"]
+
 # removed: 墓碑记录 — 经每周复核确认无效后从 entries 删除的条目（勿直接丢弃）。
 # 每日检索入库前必须先比对本列表：仅当新信息的可信证据日期晚于 removed_date
 # 且证明服务恢复有效时，才允许重新加入 entries。

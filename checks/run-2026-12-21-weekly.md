@@ -16,3 +16,4 @@
 - YAML 变更：last_full_review 2026-12-14 → 2026-12-21；全部 73 条 last_verified → 2026-12-21；上述 32 条字段与 change_log 更新。
 - 校验：`node scripts/build.js` 通过（73 entries，72 active + 1 uncertain，8 residential）。
 - 同步：见下方追加记录。
+- 同步完成：git 已推送（5fd1166，远程 HEAD 核对一致，GitHub Pages 自动更新）；artifact 页面已同步构建成功（73 卡，72 确认 + Calyx uncertain，家宽 5+3，停服 6、removed 1），未重新发布公开链接（muse.ai 旧链接已作废，由 GitHub Pages 取代）。

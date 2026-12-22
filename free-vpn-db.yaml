@@ -1536,6 +1536,49 @@ entries:
     change_log: "2026-12-20: added (missing standing free service surfaced in 2026-12-19/20 free-VPN roundups; official homepage/FAQ verified live 2026-12-20) — no signup/email/card, unlimited devices, 150+ countries claimed, no paid tier without Bright Data sharing; sharing your residential connection is mandatory"
     sources: ["https://brightvpn.com/", "https://brightvpn.com/faq", "https://kotaku.com/download/bright-bpn"]
 
+
+  - id: 4u-vpn
+    name: 4U VPN
+    official_url: https://4uvpn.net/en
+    status: active
+    free_tier:
+      data_cap: "no data cap stated; up to 10 hours per free session with ads (session can be restarted when it ends; checked 2026-12-22)"
+      devices: "1 mobile device per session (iPhone/Android app; simultaneous-device limit not stated)"
+      countries: "free locations subset (count/list not stated on official homepage; Premium unlocks all locations)"
+      signup: "no account, email or password required"
+      card_required: false
+    residential_ip:
+      has: unknown
+      note: "Exit IP type not stated on official homepage/privacy policy; no residential/P2P claim found"
+    ip_type: "unknown (VPN proxy servers)"
+    protocols: ["not stated on checked official pages"]
+    logging: "Claims no history of websites visited and no stored connection logs/personal information; free tier uses Google AdMob ads and GA4 analytics (privacy policy last updated 2026-12-18); operator 4U VPN Free Inc. (Canada, per app-store listings); NO independent no-logs audit found"
+    platforms: ["iOS (iPhone)", "Android"]
+    last_verified: "2026-12-22"
+    change_log: "2026-12-22: added (surfaced in 2026-12-21 launch listings; app itself predates that — Google Play listing updated 2026-03-16 / 2026-12-19 — official homepage and privacy policy verified live 2026-12-22) — free with ads, 10h/session restartable, no account/card; Premium via App Store/Google Play removes ads/session limit"
+    sources: ["https://4uvpn.net/en", "https://4uvpn.net/en/policy", "https://nowfound.app/launch/4u-vpn"]
+
+  - id: zippa-vpn
+    name: Zippa VPN
+    official_url: https://www.zippavpn.com/
+    status: active
+    free_tier:
+      data_cap: "no data cap or time limit stated (free forever; standard/shared speed; checked 2026-12-22)"
+      devices: "1"
+      countries: "Chrome extension: 4 free countries (US, UK, Netherlands, Singapore); iOS app: US free server (more as they come online); Premium 10+ countries"
+      signup: "no account, email or password required for free tier"
+      card_required: false
+    residential_ip:
+      has: false
+      note: "Own operated servers listed in transparency report; no residential/P2P feature claimed"
+    ip_type: "datacenter (own servers)"
+    protocols: ["WireGuard (iOS full-device VPN, launched 2026-12-21)", "TLS proxy hops on port 443 (Chrome extension)"]
+    logging: "Strict no-logs claim: no visited sites, real IP, DNS queries or traffic content; processes per-account daily bandwidth byte counts, minimal connect/disconnect/country event log and persistent device ID (privacy policy); free tier funded by Premium; operator Massive Ventures, Inc. (California); NO independent no-logs audit found"
+    platforms: ["iOS (iPhone/iPad, full-device VPN since 2026-12-21)", "Chrome extension (browser proxy)"]
+    last_verified: "2026-12-22"
+    change_log: "2026-12-22: added (iOS full-device app launched 2026-12-21 per official blog; Chrome extension free tier predates it, updated 2026-08-10) — free forever, no account/card/ads, 1 device; extension 4 free countries, iOS US only; Premium $7.99/mo or $39.99/yr, 7-day trial"
+    sources: ["https://www.zippavpn.com/", "https://www.zippavpn.com/blog/zippa-vpn-ios-app-launch", "https://www.zippavpn.com/privacy", "https://www.zippavpn.com/free-vpn-for-chrome"]
+
 # removed: 墓碑记录 — 经每周复核确认无效后从 entries 删除的条目（勿直接丢弃）。
 # 每日检索入库前必须先比对本列表：仅当新信息的可信证据日期晚于 removed_date
 # 且证明服务恢复有效时，才允许重新加入 entries。

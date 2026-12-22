@@ -1579,6 +1579,90 @@ entries:
     change_log: "2026-12-22: added (iOS full-device app launched 2026-12-21 per official blog; Chrome extension free tier predates it, updated 2026-08-10) — free forever, no account/card/ads, 1 device; extension 4 free countries, iOS US only; Premium $7.99/mo or $39.99/yr, 7-day trial"
     sources: ["https://www.zippavpn.com/", "https://www.zippavpn.com/blog/zippa-vpn-ios-app-launch", "https://www.zippavpn.com/privacy", "https://www.zippavpn.com/free-vpn-for-chrome"]
 
+  - id: getip
+    name: GetIP
+    official_url: https://getip.online
+    status: active
+    free_tier:
+      data_cap: "100 GB per tunnel per month (up+down counted, resets 1st of month Taiwan time; transfers pause when exhausted); daily fair use: over 10 GB/day account-wide throttled to 10 Mbps up/down until midnight; streaming platforms (YouTube/Netflix/TikTok/Disney+/Twitch/Prime Video) capped 5 Mbps each on free, 1 Mbps after 10 GB/day"
+      devices: "up to 5 free tunnels per account (3-month term each, free renewal in last 30 days)"
+      countries: "all server locations on free tier (2+ servers; Taiwan Taipei/Changhua nodes reported Dec 2026)"
+      signup: "account required (email; one account per user)"
+      card_required: false
+    residential_ip:
+      has: false
+      note: "Datacenter IPv6 tunnel exit (/128 per peer); no residential/P2P feature"
+    ip_type: "datacenter IPv6 tunnel exit (IPv6-only; DNS64/NAT64 needed for IPv4-only sites)"
+    protocols: ["WireGuard"]
+    logging: "No-logs marketing claim, but connection records kept 180 days (homepage free-tier list); privacy policy: minimal connection logs, no packet contents or browsing history; streaming limiter inspects unencrypted DNS responses and matches tunnel to media destinations for up to 5 minutes; operator Taiwan Telecom, Inc. (Taiwan law); NO independent audit found"
+    platforms: ["any WireGuard client (QR code / .conf download)", "routers (OpenWrt setup guide)"]
+    last_verified: "2026-12-22"
+    change_log: "2026-12-22: added — standing free core service verified on official site and terms (terms updated 2026-12-19): $0/month, 100 GB per tunnel monthly, up to 5 free tunnels, 3-month terms with free renewal, all locations, no card; optional paid add-ons (firewall US$1-2, extra traffic, auto-renewal); surfaced via 2026-12-21 blog roundup of free IPv6 tunnel platforms"
+    sources: ["https://getip.online", "https://getip.online/terms", "https://getip.online/privacy"]
+
+  - id: route64
+    name: Route64
+    official_url: https://route64.org
+    status: active
+    free_tier:
+      data_cap: "unmetered (no byte quota published; designed up to 200M throughput, best-effort, may throttle at any time; donations/sponsor tokens raise limits)"
+      devices: "1 tunnelbroker tunnel on free account (sponsor tokens raise limits)"
+      countries: "21 PoPs incl. Tokyo, Singapore, Sydney, Auckland, US (Fremont/Kansas City/Ashburn/Newark/Toronto) and Europe (Frankfurt/Amsterdam/London/Paris etc.); Dublin not open yet"
+      signup: "account required (manager.route64.org, email)"
+      card_required: false
+    residential_ip:
+      has: false
+      note: "Datacenter IPv6 tunnel exit (routed /56 per tunnel); no residential/P2P feature"
+    ip_type: "datacenter IPv6 tunnel exit (IPv6-only tunnelbroker; static/anycast IPv4 is supporter-only)"
+    protocols: ["WireGuard", "GRE", "SIT (6in4)", "VXLAN", "L2TPv3", "EoIP"]
+    logging: "No no-logs claim found; traffic graphs from 5-minute samples kept 7 days in full and 90 days hourly (homepage); flow-spec analysis for DDoS prevention (terms); BitTorrent/filesharing and multiple accounts prohibited; non-profit AS212895, donation-funded; NO independent audit found"
+    platforms: ["Linux / RouterOS / OpenWrt configs", "any WireGuard client (QR code)"]
+    last_verified: "2026-12-22"
+    change_log: "2026-12-22: added — standing free IPv6 tunnelbroker verified on official site and terms (checked 2026-12-22): free best-effort service, routed /56, unmetered, 200M design throughput, 21 PoPs, no card; static/anycast IPs are supporter-only; surfaced via 2026-12-21 blog roundup of free IPv6 tunnel platforms"
+    sources: ["https://route64.org", "https://www.route64.org/terms/"]
+
+  - id: uniohost
+    name: UnioHost
+    official_url: https://uniohost.net/en/ipv6-gratuit/
+    status: active
+    free_tier:
+      data_cap: "no data cap stated (200 Mbps fair use; no DDoS filtering on free plan)"
+      devices: "1 free plan per account (routed IPv6 /56 = 256 /64 networks)"
+      countries: "France/Europe exit (single network, AS218268)"
+      signup: "account required (customer portal, order Transit IPv6 Free)"
+      card_required: false
+    residential_ip:
+      has: false
+      note: "Datacenter IPv6 tunnel exit (routed /56); no residential/P2P feature"
+    ip_type: "datacenter IPv6 tunnel exit (IPv6-only)"
+    protocols: ["WireGuard", "GRE"]
+    logging: "Logging policy not stated on free-plan page (checked 2026-12-22); French non-profit operating AS218268; NO independent audit found"
+    platforms: ["Linux / router / firewall with WireGuard or GRE"]
+    last_verified: "2026-12-22"
+    change_log: "2026-12-22: added — standing free plan verified on official guide (updated 2026-12-07, checked 2026-12-22): EUR 0 forever, no card, no trial, routed /56 over WireGuard/GRE, 200 Mbps fair use, one per account; BGP sessions allowed on free plan; Pro upgrade EUR 5/month; surfaced via 2026-12-21 blog roundup of free IPv6 tunnel platforms"
+    sources: ["https://uniohost.net/en/ipv6-gratuit/"]
+
+  - id: tahio
+    name: tahio TunnelBroker
+    official_url: https://tb.tahio.eu/
+    status: active
+    free_tier:
+      data_cap: "no data cap stated (50 Mbit/s up+down per tunnel, kernel-shaped)"
+      devices: "2 tunnels per account"
+      countries: "1 (Oslo, Norway; endpoint tb.tahio.eu:51820)"
+      signup: "account required (dashboard)"
+      card_required: false
+    residential_ip:
+      has: false
+      note: "Datacenter IPv6 tunnel exit (BGP-routed prefixes, AS198889); no residential/P2P feature"
+    ip_type: "datacenter IPv6 tunnel exit (IPv6-only)"
+    protocols: ["WireGuard", "SIT", "GRE"]
+    logging: "Logging policy not stated on homepage (checked 2026-12-22); mail ports blocked (SMTP/POP3/IMAP), spam/scanning/DDoS reflection = instant termination, no SLA; operator kiAntrieb.de; NO independent audit found"
+    platforms: ["routers (Fritz!Box, MikroTik, OpenWrt, ASUS Merlin, OPNsense, pfSense)", "any WireGuard client"]
+    last_verified: "2026-12-22"
+    change_log: "2026-12-22: added — standing free tunnelbroker verified on official site (checked 2026-12-22): free SIT/GRE/WireGuard tunnels, 50 Mbit/s per tunnel, 2 tunnels per account, Oslo exit, dyndns2 endpoint updates; surfaced via 2026-12-21 blog roundup of free IPv6 tunnel platforms"
+    sources: ["https://tb.tahio.eu/"]
+
 # removed: 墓碑记录 — 经每周复核确认无效后从 entries 删除的条目（勿直接丢弃）。
 # 每日检索入库前必须先比对本列表：仅当新信息的可信证据日期晚于 removed_date
 # 且证明服务恢复有效时，才允许重新加入 entries。

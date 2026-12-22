@@ -16,7 +16,10 @@ node scripts/build.js
 # 2. 生成 Muse artifact 页面同步快照（定时任务用它重建 artifact 页面）
 node scripts/export-page-sync.js
 
-# 3. 有变更才提交并推送
+# 3. 生成 data.json（机器可读全量数据）+ feed.xml（Atom 新增/移除订阅），随推送发布
+python3 scripts/generate-feed.py
+
+# 4. 有变更才提交并推送
 git add -A
 if git diff --cached --quiet; then
   echo "no changes, nothing to commit"

@@ -1663,6 +1663,27 @@ entries:
     change_log: "2026-12-22: added — standing free tunnelbroker verified on official site (checked 2026-12-22): free SIT/GRE/WireGuard tunnels, 50 Mbit/s per tunnel, 2 tunnels per account, Oslo exit, dyndns2 endpoint updates; surfaced via 2026-12-21 blog roundup of free IPv6 tunnel platforms"
     sources: ["https://tb.tahio.eu/"]
 
+  - id: vpn-proxy-master
+    name: VPN Proxy Master
+    official_url: https://vpnproxymaster.com/
+    status: active
+    free_tier:
+      data_cap: "not stated by operator (free Basic is ad-supported per privacy policy; third-party app reviews report no data cap/time limit on free tier, checked 2026-12-23)"
+      devices: "1 (free Basic plan, per operator press release 2026-12-17; Ultra 15, Apex 50)"
+      countries: "free server list is a subset, count not stated by operator (paid network claims vary by page)"
+      signup: "not stated on official pricing/privacy pages (third-party reviews report no registration required to start free tier)"
+      card_required: false
+    residential_ip:
+      has: unknown
+      note: "No residential/home-broadband IP mentioned on homepage/pricing/privacy pages (checked 2026-12-23); dynamic/static/shared VPN IPs only"
+    ip_type: "datacenter/shared VPN IPs (residential not claimed)"
+    protocols: ["IPsec", "OpenVPN", "SSR (per third-party app review)"]
+    logging: "No-logs claim: no browsing activity, IP addresses, connection timestamps, session durations or bandwidth usage logged (homepage); privacy policy discloses account/payment info, cookies/analytics, diagnostics and aggregated device-usage data (app version, connection success/date, country/region), AdMob ads + advertising identifiers for free users; operator SECUREGUARD GROUP PTE. LTD. (Singapore); NO independent no-logs audit claimed/found"
+    platforms: ["Windows", "macOS", "iOS", "Android", "Fire TV", "Apple TV", "Smart TVs (Samsung/LG)", "Chrome", "routers"]
+    last_verified: "2026-12-23"
+    change_log: "2026-12-23: added — operator press release 2026-12-17 confirms Q3 2026 three-tier structure with free Basic (1 device; Ultra 15, Apex 50); official homepage/pricing checked 2026-12-23 do NOT display the free tier (paid plans only: $12.99/mo, $79.99/12mo, $99.99/27mo), free Basic appears app-based and ad-supported per privacy policy; data cap/free countries not stated by operator"
+    sources: ["https://www.prnewswire.com/news-releases/vpn-proxy-master-upgrades-membership-plans-with-support-for-up-to-50-devices-302972244.html", "https://vpnproxymaster.com/", "https://vpnproxymaster.com/pricing", "https://vpnproxymaster.com/privacy-policy"]
+
 # removed: 墓碑记录 — 经每周复核确认无效后从 entries 删除的条目（勿直接丢弃）。
 # 每日检索入库前必须先比对本列表：仅当新信息的可信证据日期晚于 removed_date
 # 且证明服务恢复有效时，才允许重新加入 entries。

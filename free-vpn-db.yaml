@@ -1683,6 +1683,26 @@ entries:
     last_verified: "2026-12-23"
     change_log: "2026-12-23: added — operator press release 2026-12-17 confirms Q3 2026 three-tier structure with free Basic (1 device; Ultra 15, Apex 50); official homepage/pricing checked 2026-12-23 do NOT display the free tier (paid plans only: $12.99/mo, $79.99/12mo, $99.99/27mo), free Basic appears app-based and ad-supported per privacy policy; data cap/free countries not stated by operator"
     sources: ["https://www.prnewswire.com/news-releases/vpn-proxy-master-upgrades-membership-plans-with-support-for-up-to-50-devices-302972244.html", "https://vpnproxymaster.com/", "https://vpnproxymaster.com/pricing", "https://vpnproxymaster.com/privacy-policy"]
+  - id: 9f-vpn
+    name: 9F VPN
+    official_url: https://9fvpn.com/
+    status: active
+    free_tier:
+      data_cap: "150 MB/day high-speed, then Slow Mode 0.256 Mbps per connection until 00:00 UTC+6:30 reset"
+      devices: "per device (no account sync on free plan; VIP up to 5 devices)"
+      countries: "2 free locations (Germany/Nuremberg, United States/Los Angeles)"
+      signup: "no account required (optional sign-in for VIP multi-device)"
+      card_required: false
+    residential_ip:
+      has: false
+      note: "No residential/home-broadband IP claimed on official guide/privacy pages (checked 2026-12-24); free servers in Nuremberg/Los Angeles, presumed datacenter"
+    ip_type: "datacenter (presumed; residential not claimed)"
+    protocols: ["VLESS + REALITY", "Hysteria2 (VIP only)", "sing-box 1.14.3 core"]
+    logging: "Privacy policy (updated 2026-11-20): no logging of visited sites/DNS queries/traffic content, no IP storage, no data sales, no advertising/tracking SDKs; daily usage totals kept 40 days, IP hashes expire after 48 hours, server system logs in memory only; operator 9F Technologies LLC (United States); NO independent audit claimed/found"
+    platforms: ["iOS", "Android (official APK, not on Google Play)", "macOS", "Windows"]
+    last_verified: "2026-12-24"
+    change_log: "2026-12-24: added — missed candidate from Product Hunt launch 2026-12-15, verified on official guide (published 2026-12-14, updated 2026-12-21, checked 2026-12-24): standing free plan, 150 MB/day high-speed then Slow Mode 0.256 Mbps until 00:00 UTC+6:30, 2 free locations (Nuremberg/Los Angeles), no account/ads/card; VIP $2.99/mo or $19.99/yr unlocks 5 locations + Hysteria2"
+    sources: ["https://9fvpn.com/guides/9f-vpn/", "https://9fvpn.com/privacy/", "https://www.producthunt.com/products/9f-vpn/launches/9f-vpn"]
 
 # removed: 墓碑记录 — 经每周复核确认无效后从 entries 删除的条目（勿直接丢弃）。
 # 每日检索入库前必须先比对本列表：仅当新信息的可信证据日期晚于 removed_date

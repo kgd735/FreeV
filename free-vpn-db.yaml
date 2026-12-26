@@ -1704,6 +1704,27 @@ entries:
     change_log: "2026-12-24: added — missed candidate from Product Hunt launch 2026-12-15, verified on official guide (published 2026-12-14, updated 2026-12-21, checked 2026-12-24): standing free plan, 150 MB/day high-speed then Slow Mode 0.256 Mbps until 00:00 UTC+6:30, 2 free locations (Nuremberg/Los Angeles), no account/ads/card; VIP $2.99/mo or $19.99/yr unlocks 5 locations + Hysteria2"
     sources: ["https://9fvpn.com/guides/9f-vpn/", "https://9fvpn.com/privacy/", "https://www.producthunt.com/products/9f-vpn/launches/9f-vpn"]
 
+  - id: deepvpn
+    name: DeepVPN
+    official_url: https://deepvpn.app/
+    status: active
+    free_tier:
+      data_cap: "500 MB trial without sign-in (once per device); 3 GB on first sign-in, then claim 1 GB/day + 2 x 250 MB extra claims/day; account holds up to 10 GB"
+      devices: "not stated (one active account per device per terms)"
+      countries: "servers in many countries/regions; free tier gets all servers (count not published)"
+      signup: "email code or Google account (Google Play version); 500 MB trial needs no sign-up"
+      card_required: false
+    residential_ip:
+      has: unknown
+      note: "No residential/home-broadband IP claimed on official site/privacy pages (checked 2026-12-26); infrastructure spans multiple cloud providers, presumed datacenter"
+    ip_type: "datacenter (presumed; residential not claimed)"
+    protocols: ["VLESS + REALITY (direct routes)", "VLESS + WebSocket + TLS (relay routes)", "sing-box core"]
+    logging: "Privacy policy (updated 2026-12-25): no recording of visited sites/DNS queries/traffic content; connection records (times, data usage, server, country/region + ISP name derived from IP, IP itself not kept) retained 30 days; account email/Google ID and device identifier kept for account lifetime; Google Firebase crash/usage stats; operator DEEPROOT AI PTE. LTD. (Singapore); no independent audit claimed/found"
+    platforms: ["Android 8.0+ (Google Play + direct APK)", "iOS/iPadOS/macOS (Apple silicon) public beta via TestFlight"]
+    last_verified: "2026-12-26"
+    change_log: "2026-12-26: added — surfaced via 2026-12-25 promotion and direct APK v2.3.9 release (2026-12-25); verified on official site/terms (updated 2026-12-16)/privacy (updated 2026-12-25): standing free tier with daily data claims, all servers, no card; Pro (unlimited, no daily claims) optional via Google Play"
+    sources: ["https://deepvpn.app/", "https://www.deepvpn.app/terms", "https://www.deepvpn.app/privacy", "https://deepvpn.app/download", "https://play.google.com/store/apps/details?id=com.deepvpn.app"]
+
 # removed: 墓碑记录 — 经每周复核确认无效后从 entries 删除的条目（勿直接丢弃）。
 # 每日检索入库前必须先比对本列表：仅当新信息的可信证据日期晚于 removed_date
 # 且证明服务恢复有效时，才允许重新加入 entries。

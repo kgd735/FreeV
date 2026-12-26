@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-24T00:00:00Z",
+  "generated_at": "2026-12-26T00:00:00Z",
   "schema_version": 1,
   "last_full_review": "2026-12-21",
   "counts": {
-    "entries": 81,
-    "active": 80,
+    "entries": 82,
+    "active": 81,
     "uncertain": 1,
     "residential_ip": 8,
     "removed": 1,
@@ -2989,6 +2989,43 @@
         "https://9fvpn.com/guides/9f-vpn/",
         "https://9fvpn.com/privacy/",
         "https://www.producthunt.com/products/9f-vpn/launches/9f-vpn"
+      ]
+    },
+    {
+      "id": "deepvpn",
+      "name": "DeepVPN",
+      "official_url": "https://deepvpn.app/",
+      "status": "active",
+      "free_tier": {
+        "data_cap": "500 MB trial without sign-in (once per device); 3 GB on first sign-in, then claim 1 GB/day + 2 x 250 MB extra claims/day; account holds up to 10 GB",
+        "devices": "not stated (one active account per device per terms)",
+        "countries": "servers in many countries/regions; free tier gets all servers (count not published)",
+        "signup": "email code or Google account (Google Play version); 500 MB trial needs no sign-up",
+        "card_required": false
+      },
+      "residential_ip": {
+        "has": "unknown",
+        "note": "No residential/home-broadband IP claimed on official site/privacy pages (checked 2026-12-26); infrastructure spans multiple cloud providers, presumed datacenter"
+      },
+      "ip_type": "datacenter (presumed; residential not claimed)",
+      "protocols": [
+        "VLESS + REALITY (direct routes)",
+        "VLESS + WebSocket + TLS (relay routes)",
+        "sing-box core"
+      ],
+      "logging": "Privacy policy (updated 2026-12-25): no recording of visited sites/DNS queries/traffic content; connection records (times, data usage, server, country/region + ISP name derived from IP, IP itself not kept) retained 30 days; account email/Google ID and device identifier kept for account lifetime; Google Firebase crash/usage stats; operator DEEPROOT AI PTE. LTD. (Singapore); no independent audit claimed/found",
+      "platforms": [
+        "Android 8.0+ (Google Play + direct APK)",
+        "iOS/iPadOS/macOS (Apple silicon) public beta via TestFlight"
+      ],
+      "last_verified": "2026-12-26",
+      "change_log": "2026-12-26: added — surfaced via 2026-12-25 promotion and direct APK v2.3.9 release (2026-12-25); verified on official site/terms (updated 2026-12-16)/privacy (updated 2026-12-25): standing free tier with daily data claims, all servers, no card; Pro (unlimited, no daily claims) optional via Google Play",
+      "sources": [
+        "https://deepvpn.app/",
+        "https://www.deepvpn.app/terms",
+        "https://www.deepvpn.app/privacy",
+        "https://deepvpn.app/download",
+        "https://play.google.com/store/apps/details?id=com.deepvpn.app"
       ]
     }
   ],

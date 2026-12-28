@@ -3,27 +3,27 @@
 # 维护：每月由定时任务复核更新；每次复核更新 last_full_review 与各条目 last_verified
 # residential_ip.has: true=提供住宅IP出口 / false=机房或代理IP / partial=部分是 / unknown=未知
 schema_version: 1
-last_full_review: "2026-12-21"
+last_full_review: "2026-12-28"
 entries:
   - id: urnetwork
     name: URnetwork
     official_url: https://ur.io
     status: active
     free_tier:
-      data_cap: "30 GiB/day"
+      data_cap: "30 GiB/day; no hosted proxies on free plan since 2026-12-26 (accounts with email/phone bound before the change keep 1 HTTPS hosted proxy until 2027-01-25)"
       devices: "2 concurrent clients"
       countries: "90+ countries (2000+ cities)"
       signup: "no email required (Instant Account)"
       card_required: false
     residential_ip:
-      has: true
-      note: "Residential exits via members' real devices; you -> extender -> operator -> provider -> website"
+      has: partial
+      note: "Community P2P exits via members' devices; most exits are not home connections and residential-only filtering is Pro-only — free exits may occasionally be residential but are not guaranteed (official docs, checked 2026-12-28)"
     ip_type: "residential / P2P"
-    protocols: ["native app", "X25519MLKEM768 post-quantum session (opt-in)", "WireGuard/SOCKS are Pro-only"]
+    protocols: ["native app", "X25519MLKEM768 post-quantum session (opt-in)", "WireGuard/OpenVPN/SOCKS/hosted proxies are Pro-only"]
     logging: "Claims no-logs, 100% open source; Cure53 audit (Nov 2026) of connect protocol, data plane, session encryption and peer identity (URN-01: 9 findings — 8 High, 1 Medium — all fixed and verified by Cure53); Android app: Leviathan MASA AL2 assessment (May 2025, passed); no no-logs audit"
-    platforms: ["Android", "iOS", "Windows", "macOS", "Linux", "browser extension"]
-    last_verified: "2026-12-21"
-    change_log: "2026-12-04: Cure53 审计已核实——2026 年 11 月对连接协议/数据平面/会话加密/对端身份审计（URN-01，9 项发现：8 高危 1 中危，全部修复并经 Cure53 验证复核；tao.media 2026-12-01、ur.io 官方文档）；此前记为'无独立审计'已订正。另 Android 应用获 Leviathan MASA AL2 评估（2025-05，通过）"
+    platforms: ["Android", "iOS", "Windows", "macOS", "Linux", "browser extension (Pro only)"]
+    last_verified: "2026-12-28"
+    change_log: "2026-12-04: Cure53 审计已核实——2026 年 11 月对连接协议/数据平面/会话加密/对端身份审计（URN-01，9 项发现：8 高危 1 中危，全部修复并经 Cure53 验证复核；tao.media 2026-12-01、ur.io 官方文档）；此前记为'无独立审计'已订正。另 Android 应用获 Leviathan MASA AL2 评估（2025-05，通过） 2026-12-28: 免费档 2026-12-26 起取消 hosted proxies（此前绑定邮箱/手机号的免费账号保留 1 个 HTTPS 托管代理至 2027-01-25）；浏览器扩展现为 Pro 专属；家宽标注 true→partial（官网称多数出口非家庭连接、residential-only 为 Pro 功能，免费出口不保证家宽）；国家数官网不再给数字，90+/2000+ 城市暂保留待核"
     sources: ["https://ur.io/products", "https://ur.io/docs/faq", "https://www.tao.media/urnetwork-fixes-nine-security-flaws-after-cure53-audit-including-eight-rated-high/", "https://ur.io/docs/overview"]
 
   - id: protonvpn
@@ -43,7 +43,7 @@ entries:
     protocols: ["WireGuard", "OpenVPN", "IKEv2", "Stealth"]
     logging: "Strict no-logs; Securitum audit annually (5th published Jun 2026); SOC 2 Type II (Jul 2025); Switzerland"
     platforms: ["Windows", "macOS", "Linux", "Android", "iOS", "browser extension"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
     change_log: "2026-12-07: 免费档不变——不限量、1 台设备、10 国随机、无卡（多家评测 2026-12-01/04 核对官方定价页确认）"
     sources: ["https://protonvpn.com/free-vpn"]
 
@@ -52,7 +52,7 @@ entries:
     official_url: https://windscribe.com
     status: active
     free_tier:
-      data_cap: "10 GB/month with confirmed email + staying subscribed to promo emails (1-2/month); 2 GB without email or after unsubscribing (+5 GB one-time for posting on X, +1 GB per referral)"
+      data_cap: "10 GB/month with confirmed email + staying subscribed to promo emails (1-2/month); 2 GB without email or after unsubscribing (+5 GB/month permanently for a one-time X post, X account needs >=3 followers; +1 GB/month per referral)"
       devices: "unlimited personal devices"
       countries: "10 (US, CA, UK, HK, FR, DE, NL, CH, NO, RO)"
       signup: "email optional (10 GB requires confirmed email + promo-email subscription; 2 GB without)"
@@ -64,8 +64,8 @@ entries:
     protocols: ["WireGuard", "OpenVPN", "IKEv2", "Stealth", "WStunnel"]
     logging: "No-logs claim; Packetlabs server-software audit (Jun 2024); no published no-logs audit; Canada (5 Eyes)"
     platforms: ["Windows", "macOS", "Linux", "Android", "iOS", "Chrome/Firefox/Edge extensions"]
-    last_verified: "2026-12-21"
-    change_log: "2026-11-23: 10 GB 条件核实——需确认邮箱且保持订阅推广邮件（每月 1–2 封），退订后降回 2 GB（Windscribe 知识库 2025-11-05 文章；vpnclue 2026-11-12/20、cyberpresso 2026-11-04、vpnonline 核查一致；官网免费页称 'Not to market at you'，与知识库说法冲突，以知识库为准）。免费国家数订正为 10（官网免费页 'Your 10 Free Countries'；Toolradar 2026-11-19） 2026-12-07: 免费档不变——确认邮箱 10 GB/月、未确认 2 GB/月，10 国、设备不限（多家评测 2026-12-02/05 核对官方页确认）"
+    last_verified: "2026-12-28"
+    change_log: "2026-11-23: 10 GB 条件核实——需确认邮箱且保持订阅推广邮件（每月 1–2 封），退订后降回 2 GB（Windscribe 知识库 2025-11-05 文章；vpnclue 2026-11-12/20、cyberpresso 2026-11-04、vpnonline 核查一致；官网免费页称 'Not to market at you'，与知识库说法冲突，以知识库为准）。免费国家数订正为 10（官网免费页 'Your 10 Free Countries'；Toolradar 2026-11-19） 2026-12-07: 免费档不变——确认邮箱 10 GB/月、未确认 2 GB/月，10 国、设备不限（多家评测 2026-12-02/05 核对官方页确认） 2026-12-28: data_cap 口径订正：X 发帖为每月永久 +5 GB（账号需 ≥3 粉丝）、推荐每人 +1 GB/月；核心免费档不变"
     sources: ["https://windscribe.com/features/use-for-free", "https://vpnclue.com/vpn/windscribe/free/", "https://cyberpresso.com/blog/windscribe-pricing", "https://toolradar.com/blog/best-free-vpn-for-pc"]
 
   - id: tunnelbear
@@ -85,7 +85,7 @@ entries:
     protocols: ["WireGuard", "OpenVPN", "IKEv2", "GhostBear obfuscation (Win/Android)"]
     logging: "No-logs claim; Cure53 audits annually since 2016; owned by McAfee; Canada"
     platforms: ["Windows", "macOS", "Android", "iOS", "browser extensions"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
     change_log: "2026-11-16: TunnelBear 免费档手动选服冲突已核实——2026 年 1 月更新后免费档由应用自动选服，2 GB/月不变（Gizmodo 2026-11 评测、TechRadar 2026-01-27）. 2026-11-23: 自动选服起始时间订正为 2025-12-03（operavpn.com 2026-11 榜单；此前记为 2026 年初） 2026-12-21: 额度订正——2 GB/月，tweet 等 bonus 步骤已取消（官网帮助页）"
     sources: ["https://www.vpn.com/vpn/tunnelbear/", "https://www.wizcase.com/reviews/tunnelbear-vpn/", "https://gizmodo.com/best-vpn/tunnelbear", "https://operavpn.com/best-free-vpns/", "https://help.tunnelbear.com/hc/en-us/articles/12898871092507-We-re-increasing-our-free-data-limit"]
 
@@ -106,7 +106,7 @@ entries:
     protocols: ["WireGuard", "IKEv2", "OpenVPN", "SoftEther (desktop obfuscation)"]
     logging: "Certified zero-log claim reviewed by Securitum; transparency reports since 2012; Malaysia"
     platforms: ["Windows", "macOS", "Linux (CLI)", "Android", "iOS"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
     change_log: "2026-11-16: 免费地点冲突已核实——新加坡为付费档，免费为 7 国（Gizmodo 2026-11 多篇评测一致；VPNMentor 称 8 地含新加坡的说法已过时）. 2026-11-23: 免费地点 7 → 8——官网定价页与免费页均已改为 8 locations（具体国家未列出）；此前 7 国口径来自 2026-11 评测，官网口径为准"
     sources: ["https://hide.me/en/pricing", "https://hide.me/en/free-vpn", "https://www.esecurityplanet.com/products/best-free-vpn/", "https://gizmodo.com/best-vpn/free/china"]
 
@@ -127,7 +127,7 @@ entries:
     protocols: ["OpenVPN", "IKEv2", "WireGuard", "Scramble obfuscation (mobile)"]
     logging: "No-logs claim NOT independently audited; operated by Privado Networks ehf. (Iceland) since 2026-05-01 (Swiss entity retained for payment processing only)"
     platforms: ["Windows", "macOS", "Android", "iOS", "Android TV", "Fire TV", "tvOS"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
     change_log: "2026-05: jurisdiction moved Switzerland -> Iceland (confirmed by vpn.com, TechRadar; Gizmodo Oct 2026: free plan requires monthly in-app renewal). 2026-11-16: 免费额度冲突已核实——10 GB/月后降速至 1 Mbps、13 地 10 国、1 台设备、每月手动续期（Gizmodo 2026-11 多篇评测一致） 2026-12-14: 设备数官网自相矛盾：定价页 1 台、免费页宣传不限（findstack 2026-12 核查）；10 GB/30 天、13 地点不变 2026-12-21: 设备数冲突已解——1 个同时连接 + 不限安装设备（官网同表并列）"
     sources: ["https://www.vpn.com/vpn/privadovpn/", "http://safelyo.com/reviews/privadovpn/", "https://gizmodo.com/best-vpn/free", "https://thehightechsociety.com/best-free-vpn/", "https://gizmodo.com/best-vpn/free/school", "https://privadovpn.com/features/internet/track-you-online/"]
 
@@ -148,7 +148,7 @@ entries:
     protocols: ["OpenVPN"]
     logging: "No-logs claim; no published independent audit; Germany (14 Eyes)"
     platforms: ["Windows", "macOS", "Android", "iOS"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
     sources: ["https://gizmodo.com/best-vpn/avira-vpn", "https://www.security.org/vpn/avira-phantom/"]
 
   - id: speedify
@@ -168,7 +168,7 @@ entries:
     protocols: ["proprietary channel-bonding protocol"]
     logging: "No-logs claim; no widely cited independent audit; US"
     platforms: ["Windows", "macOS", "Android", "iOS"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
     change_log: "2026-11-09: registered free account now 5 GB/month (BearVPN audit of official pages, Oct 28 2026); 2 GB/month without registration. One Sep 2026 Play review claimed the free plan was removed — contradicted by official listings and multiple Oct/Nov 2026 reviews. 2026-11-23: 自动化检查 403 为反爬；官网博客 2026-11-18 更新确认免费档 5 GB/月仍在；reviewedbypro（2026-11-11）与 vpncomparison（2026-11-03）核查官网下载页后均称无需账号即可用 5 GB，2 GB 未注册额度说法可能已过时. 2026-11-30: 官网 403 仍为反爬；官方博客 2026-11-18 与 2026-11-26/27 多篇更新再次确认免费档 5 GB/月（Win/macOS/iOS/Android，Linux 需付费档），免费档不变 2026-12-07: 官网 403 仍为反爬；官方博客 2026-11-26 多篇更新再次确认免费档 5 GB/月（Win/macOS/iOS/Android，Linux 需付费档），免费档不变 2026-12-14: 官网 403 为反爬；官方博客 2026-12-10~12 确认免费账号 5 GB/月、无需卡，Win/macOS/iOS/Android 2026-12-21: 官网脚本检查 403 为反爬；官网页 2026-12-19 更新仍确认免费账号 5 GB/月、无卡；免费为较小服务器集合（付费 50+ 地点），非同付费地点"
     sources: ["https://speedify.com/blog/news/introducing-free-tier/", "https://www.wizcase.com/reviews/speedify-vpn/", "https://www.security.org/vpn/speedify-vpn/", "https://bearvpn.com/research/free-vpn-plan-limits/", "https://reviewedbypro.com/speedify", "https://www.vpncomparison.org/provider/speedify/", "http://speedify.com/blog/how-to/changing-virtual-location/"]
 
@@ -177,9 +177,9 @@ entries:
     official_url: https://www.hotspotshield.com
     status: active
     free_tier:
-      data_cap: "desktop 500 MB/day (2 Mbps cap); mobile unlimited with ads (15 min per ad)"
+      data_cap: "500 MB/day, up to 2 Mbps (official plan page; iOS/Android may watch ads to surpass the daily limit; other official copy claims unlimited — conflict)"
       devices: "1"
-      countries: "desktop US only; mobile US/UK/SG (auto)"
+      countries: "1 virtual US location (official plan page)"
       signup: "no"
       card_required: false
     residential_ip:
@@ -189,7 +189,8 @@ entries:
     protocols: ["Catapult Hydra (proprietary)"]
     logging: "NOT no-logs — keeps anonymized domain records + device ID used for marketing; owned by Aura; US"
     platforms: ["Windows", "macOS", "Android", "iOS"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
+    change_log: "2026-12-28: 口径订正：官网套餐页 Basic 为 1 台、500 MB/天、最高 2 Mbps、1 个美国虚拟地点，移动端看广告可超限；官网另有 unlimited 表述，冲突保留"
     sources: ["https://gizmodo.com/best-vpn/free", "https://www.security.org/vpn/hotspot-shield/"]
 
   - id: betternet
@@ -209,7 +210,7 @@ entries:
     protocols: ["Catapult Hydra (proprietary)"]
     logging: "Claims no activity logs but logs IP address; iOS label lists advertising/location/identifiers/usage data; owned by Aura; US"
     platforms: ["Windows", "macOS", "Android", "iOS", "Chrome/Firefox extensions"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
     change_log: "2026-12-14: 免费档未取消（acciyo 2026-12「不再免费」无官方依据）；额度以官方帮助中心 500 MB/天为准，App Store 仍标不限量，官方口径自相矛盾"
     sources: ["https://de.safetydetectives.com/best-vpns/betternet-vpn/post", "https://thebestvpn.com/reviews/betternet/"]
 
@@ -230,7 +231,7 @@ entries:
     protocols: ["OpenVPN (per reviewers)", "no kill switch"]
     logging: "EXTENSIVE logging (IP, browsing history, timestamps, cookies, clicks); affiliated with BIScience; Jul 2025 Koi Security: Chrome extension (8M+ installs) harvested AI chat prompts and sold data — subject of ongoing class-action investigation (openclassactions.com, updated ~Aug 2026; Infosecurity Magazine 2026-11-01); no audit; US (5 Eyes)"
     platforms: ["Windows", "macOS", "Android", "iOS", "Chrome/Firefox extensions"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
     change_log: "2026-12-21: 国家数官网口径自相矛盾（90+/82/350+ 并存），免费档实际可用数未证实"
     sources: ["https://bearvpn.com/blog/urban-vpn-review/", "https://www.wizcase.com/reviews/urban-vpn/", "https://www.security.org/vpn/urban/", "https://bearvpn.com/research/free-vpn-plan-limits/"]
 
@@ -251,7 +252,7 @@ entries:
     protocols: ["SOCKS5-based"]
     logging: "Limited transparency; reviewers question no-logs claim"
     platforms: ["Windows app", "Chrome/Firefox extensions"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
     change_log: "2026-12-21: 官网表述弱化——不再承诺不限带宽/10 次换地/国家数，仅称受套餐与 fair-use 约束、免费地点有限；无证据为本周新增上限"
     sources: ["https://www.vpnmentor.com/reviews/tuxler/", "https://esim.holafly.com/internet/tuxler-vpn-review/"]
 
@@ -272,7 +273,7 @@ entries:
     protocols: ["IKEv2/IPsec AES-256 (desktop)", "browser extension is HTTPS proxy"]
     logging: "Conflicting claims (strict no-logging on promo site vs reports of browsing-data logging); no independent audit; Israel"
     platforms: ["Windows", "macOS", "Android", "iOS", "Chrome/Opera/Edge extensions"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
     change_log: "2026-12-21: 注册订正——需创建免费账号、无需付款资料（2026-11-20/27 核查）"
     sources: ["https://thehightechsociety.com/hola-vpn-review/", "https://www.security.org/vpn/hola/", "https://www.top10vpn.com/reviews/hola-free-vpn/"]
 
@@ -293,7 +294,7 @@ entries:
     protocols: ["OpenVPN", "WireGuard", "AmneziaWG"]
     logging: "No-logs claim; no known independent audit"
     platforms: ["Android", "iOS", "macOS", "Windows"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
     change_log: "2026-08-26: Softonic re-affirmed 90 days/account claim, contradicting official 'free for life' — dispute unresolved. 2026-11-04: vpnmentor 2026 review flags residential IPs as paid-tier feature; free-tier IP type unverified. Duration: Play listing v2.45 (Oct 20 2026) still '100% free for life'; Softonic 90-day claim uncorroborated (may be different app) — leaning free-for-life. 2026-11-30: 官网 starvpn.com 本次检查 fetch 失败；Play 镜像显示 com.starvpn v2.47 于 2026-11-25/26 发布，仍称 '100% free for life'、100 GB/月免注册（apkturbo/uptodown）；vpnish 评测称免费档为 2 GB/天机房 IP，额度口径冲突未解，服务仍在 2026-12-07: 官网 starvpn.com 本次检查仍 fetch 失败；Play 镜像显示 v2.47 于 2026-11-26 发布，仍称 \"100% free for life\"、100 GB/月免注册（apkturbo/uptodown）；acciyo 2026-12 评测确认免费档为机房 IP（住宅 IP 属付费档），与现有标注一致，服务仍在 2026-12-14: 官网直连仍失败但服务正常：v2.49 于 2026-12-07 发布，100 GB/月免注册；补记免费档须加入 network sharing 计划、仅 OpenVPN，注册版 Free VPN+ 2 GB/天（fineprint 2026-12-07） 2026-12-21: 官网脚本检查连接失败；Play 2026-12-04 更新、v2.49（2026-12-07），商店描述仍为 guest 100 GB/月免注册无卡，免费档证据在 90 天内，保留"
     sources: ["https://play.google.com/store/apps/details?id=com.starvpn", "https://residential-vpn.en.softonic.com/mac", "https://www.appbrain.com/app/starvpn-private-secure-vpn/com.starvpn", "https://www.vpnmentor.com/reviews/starvpn/", "https://play.google.com/store/apps/details?id=com.starvpn&hl=en_US"]
 
@@ -314,7 +315,7 @@ entries:
     protocols: ["MASQUE (HTTP/3/QUIC) per Oct 2026 docs"]
     logging: "1.1.1.1 privacy policy audited by KPMG (2019); US"
     platforms: ["Windows", "macOS", "Linux", "iOS", "Android"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
     change_log: "2026-12-21: 设备数订正——免费档上限无官方依据，原记 1 台不成立"
     sources: ["https://windscribe.com/blog/cloudflare-warp-vs-vpn/", "https://www.vpnsmith.com/en/blog/cloudflare-warp-vs-wireguard-self-host-2026", "https://developers.cloudflare.com/warp-client/warp-modes"]
 
@@ -335,7 +336,7 @@ entries:
     protocols: ["HTTPS/SOCKS5 proxy marketed as VPN (AES-256)"]
     logging: "No-logs claim; Deloitte no-log audit (2024); Cure53 code audit; owned by Chinese consortium (Kunlun Tech) since 2016"
     platforms: ["Opera browser on Windows, macOS, Linux, Android, iOS"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
     change_log: "2026-09-24: free VPN adds opt-in auto-on for public Wi-Fi networks (US/FR desktop first)"
     sources: ["https://blogs.opera.com/security/2026/05/opera-vpn-is-safe/", "https://gizmodo.com/best-vpn/free/unlimited-data", "https://press.opera.com/2026/09/24/opera-free-vpn-can-now-automatically-protect-you-on-public-wi-fi-networks/"]
 
@@ -356,8 +357,8 @@ entries:
     protocols: ["SoftEther", "OpenVPN", "L2TP/IPsec", "MS-SSTP"]
     logging: "KNOWN LOGGING: connection logs incl. user IP kept >=3 months; volunteer servers record traffic >=2 weeks; shared with police/courts; operators can see unencrypted traffic; Japan"
     platforms: ["Windows", "macOS", "Android", "iOS (manual config + third-party apps)"]
-    last_verified: "2026-12-21"
-    change_log: "2026-11-23: 自动化检查 fetch failed 为本机网络问题；官网实测正常，3413 台公开中继服务器在列. 2026-11-30: 官网本次检查再次 fetch 失败（本机网络问题）；reviewedbypro 2026-11-11 实测官网在列 4603 台公开中继，客户端新版 v2026.11.12，服务正常 2026-12-07: 官网本次检查再次 fetch 失败（本机网络问题）；镜像站列表 2026-12-06 23:09 UTC 更新，客户端新版 v2026.12.07 发布（filehorse），服务正常 2026-12-14: 官网直连仍失败（本机网络问题）；客户端插件 2026.12.13 发布，在列志愿中继约 4,213 台，服务正常 2026-12-21: 官网脚本检查连接失败为本机网络问题；官网实测可达，在列志愿中继 3,485 台（实时波动）；客户端插件 2026.12.20 build 9807"
+    last_verified: "2026-12-28"
+    change_log: "2026-11-23: 自动化检查 fetch failed 为本机网络问题；官网实测正常，3413 台公开中继服务器在列. 2026-11-30: 官网本次检查再次 fetch 失败（本机网络问题）；reviewedbypro 2026-11-11 实测官网在列 4603 台公开中继，客户端新版 v2026.11.12，服务正常 2026-12-07: 官网本次检查再次 fetch 失败（本机网络问题）；镜像站列表 2026-12-06 23:09 UTC 更新，客户端新版 v2026.12.07 发布（filehorse），服务正常 2026-12-14: 官网直连仍失败（本机网络问题）；客户端插件 2026.12.13 发布，在列志愿中继约 4,213 台，服务正常 2026-12-21: 官网脚本检查连接失败为本机网络问题；官网实测可达，在列志愿中继 3,485 台（实时波动）；客户端插件 2026.12.20 build 9807 2026-12-28: 客户端插件更新至 2026.12.26 build 9807；12-22 核查在列公开中继 3,347 台，免费无注册不变；官网本机仍 fetch failed（网络问题，非停服）"
     sources: ["https://www.vpngate.net/en/", "https://foundorasystems.com/best-free-vpn-server-list-for-android-in-2026/"]
 
   - id: vpnbook
@@ -377,7 +378,7 @@ entries:
     protocols: ["OpenVPN", "PPTP", "L2TP/IPsec", "WireGuard"]
     logging: "Retains some user data (conflicting statements: weekly vs daily deletion); not no-logs; Switzerland"
     platforms: ["manual config only (no apps)"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
     change_log: "2026-12-14: 国家数订正为 6 国（含波兰）；WireGuard 有效期 7 天与 48 小时说法冲突，未能从官网确认 2026-12-21: WireGuard 有效期冲突已解——官网现页明确 7 天过期、每份配置限 1 台"
     sources: ["https://www.vpnbook.com/freevpn/openvpn", "https://www.vpnblade.net/compare/vpnbook-vs-cyberghost/", "https://www.vpnbook.com/freevpn/wireguard-vpn"]
 
@@ -387,7 +388,7 @@ entries:
     status: active
     free_tier:
       data_cap: "daily data allowance (amount not published on official pricing page; previously listed 512 MB/day without official basis)"
-      devices: "1"
+      devices: "no official free-tier device limit stated (no account; Pro up to 5 devices; Play copy lists multi-device support as a Pro feature — inconsistent)"
       countries: "n/a"
       signup: "no"
       card_required: false
@@ -398,8 +399,8 @@ entries:
     protocols: ["proprietary Lantern proxy"]
     logging: "No audited no-logs policy; open source; nonprofit (Brave New Software)"
     platforms: ["Android", "iOS", "Windows", "macOS", "Linux"]
-    last_verified: "2026-12-21"
-    change_log: "2026-12-14: 官网定价页只称每日额度、不给数字，512 MB/天无官网依据，已降级表述；免费档未取消"
+    last_verified: "2026-12-28"
+    change_log: "2026-12-14: 官网定价页只称每日额度、不给数字，512 MB/天无官网依据，已降级表述；免费档未取消 2026-12-28: 设备数订正：官网 FAQ 只给 Pro 定 5 台上限，免费版无账号、未声明上限（原记 1 台无依据）"
     sources: ["https://play.google.com/store/apps/details?id=org.getlantern.lantern", "https://www.itechguides.com/products/lantern/"]
 
   - id: psiphon
@@ -419,7 +420,7 @@ entries:
     protocols: ["SSH with obfuscation", "HTTP proxy", "L2TP/IPsec VPN mode"]
     logging: "Not a privacy product — upfront circumvention tool; logs sensitive data; open source; Canada"
     platforms: ["Windows", "Android", "iOS"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
     change_log: "2026-12-14: 免费版已不能自选地区（自动/最快），全地区为 Plus；网络 33 国 2026-12-21: 设备数订正——无账号、不限设备（2026-12-19 核查）"
     sources: ["https://techno360.in/psiphon-review-2026/", "https://www.safetydetectives.com/best-vpns/psiphon/", "https://fineprint.peng.ly/psiphon"]
 
@@ -440,7 +441,7 @@ entries:
     protocols: ["proprietary SSL/TLS-wrapped proxy"]
     logging: "Anti-censorship tool, not privacy-focused; not designed to hide identity from the operator"
     platforms: ["Windows (portable exe)", "Android (sideload APK)"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
     change_log: "v7.90 released 2026-05-07, still actively maintained 2026-12-14: 版本号订正：Wikipedia 列 stable 8.03（2025-06-28），索引称桌面 8.05（2025-08-17）、Android 1.7（2026-01-16），原 v7.90 记录对不上"
     sources: ["https://en.wikipedia.org/wiki/Freegate", "https://freegate.fedi.software/en/windows", "https://www.filecroco.com/download-freegate/"]
 
@@ -461,7 +462,7 @@ entries:
     protocols: ["proprietary encryption (HTTPS end-to-end; plain HTTP not encrypted user-to-server)"]
     logging: "NOT no-logs — 'bare minimum' kept up to 30 days; subject to US law; US (5 Eyes)"
     platforms: ["Windows", "Android", "iOS", "Chrome extension"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
     change_log: "2026-12-21: 设备数订正为不限；已有付费订阅（应用内 $6.99/月或 $49.99/年），免费仍美国出口不限量"
     sources: ["https://www.appbrain.com/app/ultrasurf-vpn-fast-invisible/us.ultrasurf.mobile.ultrasurf", "https://www.wizcase.com/reviews/ultrasurf-vpn/", "https://fineprint.peng.ly/ultrasurf"]
 
@@ -470,8 +471,8 @@ entries:
     official_url: https://xvpn.io
     status: active
     free_tier:
-      data_cap: "unlimited"
-      devices: "unlimited devices at once (official free page, checked 2026-12-14)"
+      data_cap: "unlimited per official free page; reviewers report 500 MB desktop cap (Dec 2026) — conflict"
+      devices: "unlimited devices at once per official free page; reviewers report 1 free connection — conflict"
       countries: "26 locations in 15+ countries (manual on mobile, auto on desktop)"
       signup: "no"
       card_required: false
@@ -482,8 +483,8 @@ entries:
     protocols: ["proprietary protocol (AES-256)", "Talaria (new in-house open-source protocol, AGPLv3, free users included — Nov 2026)", "RAM-only servers"]
     logging: "Zero-log claim; ISAE 3000 no-logs audit by Deloitte Singapore completed 2026-02-28 (published Jun 2026); operated by LightningLink Networks Pte. Ltd., Singapore"
     platforms: ["Windows", "macOS", "iOS", "Android", "Chromebook", "Chrome extension"]
-    last_verified: "2026-12-21"
-    change_log: "2026-02-28: ISAE 3000 no-logs audit (Deloitte Singapore) completed; operator entity moved to Singapore (LightningLink Networks Pte. Ltd.). 2026-11: Talaria in-house protocol launched for Free and Premium users (Win/macOS/iOS/Android). 2026-12-04: Post-quantum encryption (X25519 + ML-KEM-768 hybrid key exchange, TLS 1.3) opened to free users and guests on Win/macOS/iOS/Android (Talaria/Everest-TLS only) 2026-12-14: 设备数订正：官网免费页为不限设备（原记 1 台）"
+    last_verified: "2026-12-28"
+    change_log: "2026-02-28: ISAE 3000 no-logs audit (Deloitte Singapore) completed; operator entity moved to Singapore (LightningLink Networks Pte. Ltd.). 2026-11: Talaria in-house protocol launched for Free and Premium users (Win/macOS/iOS/Android). 2026-12-04: Post-quantum encryption (X25519 + ML-KEM-768 hybrid key exchange, TLS 1.3) opened to free users and guests on Win/macOS/iOS/Android (Talaria/Everest-TLS only) 2026-12-14: 设备数订正：官网免费页为不限设备（原记 1 台） 2026-12-28: 第三方评测称桌面 500 MB 上限、免费仅 1 条连接，与官网不限量/不限设备冲突，已标注未改数值"
     sources: ["https://xvpn.io/free-vpn", "https://vpnguide.nz/x-vpn-a-2026-new-zealand-guide/", "https://mspoweruser.com/x-vpn-review/", "https://www.pcworld.com/article/3306540/x-vpn-adds-free-post-quantum-encryption-what-it-is-and-why-it-matters.html"]
 
   - id: turbo-vpn
@@ -491,7 +492,7 @@ entries:
     official_url: https://turbovpn.com
     status: active
     free_tier:
-      data_cap: "500 MB/day (majority of 2026 reviews; minority source still claims unlimited)"
+      data_cap: "500 MB/day on mobile per majority of 2026 reviews; Windows free client described as unlimited; official pages do not state a cap"
       devices: "1 (evidence now leans 1; previously conflicting)"
       countries: "3 (DE, SG, US)"
       signup: "no"
@@ -503,8 +504,8 @@ entries:
     protocols: ["unclear from public materials (IPsec/OpenVPN/SSR variants listed in comparisons)"]
     logging: "Privacy concerns — potentially shares data with advertisers; Singapore"
     platforms: ["Windows", "macOS", "Android", "iOS"]
-    last_verified: "2026-12-21"
-    change_log: "2026-11-04: free data cap changed unlimited -> 500 MB/day per majority of 2026 reviews (WizCase Oct 2026, AllAboutCookies Dec 2025, vpnMentor); minority source (Holafly Aug 2026) still claims unlimited"
+    last_verified: "2026-12-28"
+    change_log: "2026-11-04: free data cap changed unlimited -> 500 MB/day per majority of 2026 reviews (WizCase Oct 2026, AllAboutCookies Dec 2025, vpnMentor); minority source (Holafly Aug 2026) still claims unlimited 2026-12-28: 额度口径细化（移动 500 MB/天、Windows 版称不限量、官网未明示）；免费地点数 3 与第三方 7 地点冲突未解"
     sources: ["https://www.wizcase.com/reviews/turbo-vpn/", "https://turbo-vpn.en.softonic.com/iphone", "https://www.vpnmentor.com/reviews/turbo-vpn/", "https://allaboutcookies.org/turbo-vpn-review"]
 
   - id: planet-vpn
@@ -524,7 +525,7 @@ entries:
     protocols: ["StarGuard (proprietary)", "OpenVPN", "IKEv2", "PlanetX"]
     logging: "No-logs claim NOT audited; PrivacySavvy says connection logs retained despite claim; Android app MASA Level 2 certified 2026-10-28 (Leviathan, v8.5.7, valid to Oct 2027; app-level assessment only, not a no-logs audit); Romania (outside 5/9/14 Eyes)"
     platforms: ["Windows", "macOS", "Linux", "Android", "iOS", "browser extensions"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
     change_log: "2026-01-26: free users are assigned a location (no manual server choice). 2026-12-06: 免费档设备数订正——官网免费/付费对比表未注明免费档设备数，'10 台设备'为 Premium 档（ip-trackers 2026-12-02 复核）；手机端单次会话上限 2 小时（可无限重连）、免费档含 kill switch；Android 应用获 MASA Level 2 认证（Leviathan，2026-10-28，v8.5.7，有效期至 2027-10，仅应用层评估、非无日志审计） 2026-12-14: 设备数订正：商店文案明确不限设备 2026-12-21: 免费地点增至 7 个/6 国，新增日本（Play 2026-12-18 更新、App Store 同步标注）"
     sources: ["http://security.review42.com/planet-vpn/", "https://freevpnplanet.com/blog/top-5-best-free-vpn-in-2025-pros-and-cons-of-each/", "https://toolradar.com/blog/best-free-vpns", "https://www.ip-trackers.com/blog/planet-vpn-review", "https://apps.apple.com/sg/app/planet-free-vpn-super-proxy/id1410235921"]
 
@@ -544,9 +545,9 @@ entries:
     ip_type: "datacenter"
     protocols: ["OpenVPN via Bitmask/LEAP clients"]
     logging: "Claims no IP logging; no independent audit; open source; US — complied with 2 sealed FBI warrants 2016-17"
-    platforms: ["Windows", "macOS", "Linux", "Android"]
-    last_verified: "2026-12-21"
-    change_log: "F-Droid 1.6.3 (2026-07-21) under active maintenance — added QUIC obfuscation, bridge hopping 2026-12-14: 设备数订正：无账号，实际不限（原记 1 台）"
+    platforms: ["Windows (temporarily unavailable since 2026-11-04 outage)", "macOS (temporarily unavailable)", "Linux (temporarily unavailable)", "Android"]
+    last_verified: "2026-12-28"
+    change_log: "F-Droid 1.6.3 (2026-07-21) under active maintenance — added QUIC obfuscation, bridge hopping 2026-12-14: 设备数订正：无账号，实际不限（原记 1 台） 2026-12-28: 2026-11-04 起官方故障事件未关闭：Android 1.7.1 已恢复，桌面端（Win/macOS/Linux）截至 12-26 仍不可用；免费口径（无账号、捐赠、不限量）不变，status 暂保留 active"
     sources: ["https://f-droid.org/en/packages/se.leap.riseupvpn/", "https://thevpnmatrixcom.substack.com/p/is-riseup-vpn-safe-the-honest-answer"]
 
   - id: calyx-vpn
@@ -566,8 +567,8 @@ entries:
     protocols: ["OpenVPN via LEAP/Bitmask"]
     logging: "No-logs claim; periodic IP logging then deletion (per policy notes); annual transparency reports; no independent audit; US (5 Eyes)"
     platforms: ["Android (F-Droid)"]
-    last_verified: "2026-12-21"
-    change_log: "Temporarily excluded from CalyxOS Android 16 test build (Oct 2026) while org rebuilds capacity; 2026: Elizabeth Eagen became Executive Director (founder departed 2025); Internews grant for Pluggable Transports anti-DPI in CalyxVPN 2026-12-14: 运行状态存疑：2026-11-03 Bitmask provider API 返回 404，有源称服务约 2026-01-14 消失（未证实）；官网仍宣传免费 VPN，未达删除条件，标 uncertain 待实测 2026-12-21: 仍存疑维持 uncertain——官网仍宣传免费 CalyxVPN、2026-11-25 隐私政策仍列入服务，未宣布停服；但无近 90 天实际可连接的独立证据，F-Droid 仍 1.5.1（2025-04-13），未达删除条件"
+    last_verified: "2026-12-28"
+    change_log: "Temporarily excluded from CalyxOS Android 16 test build (Oct 2026) while org rebuilds capacity; 2026: Elizabeth Eagen became Executive Director (founder departed 2025); Internews grant for Pluggable Transports anti-DPI in CalyxVPN 2026-12-14: 运行状态存疑：2026-11-03 Bitmask provider API 返回 404，有源称服务约 2026-01-14 消失（未证实）；官网仍宣传免费 VPN，未达删除条件，标 uncertain 待实测 2026-12-21: 仍存疑维持 uncertain——官网仍宣传免费 CalyxVPN、2026-11-25 隐私政策仍列入服务，未宣布停服；但无近 90 天实际可连接的独立证据，F-Droid 仍 1.5.1（2025-04-13），未达删除条件 2026-12-28: 12-28 复核结论不变：无停服公告、无近 90 天可连接独立证据，维持 uncertain"
     sources: ["https://privacyproof.online/blog/calyxvpn-history-technology-review", "https://www.itechguides.com/products/calyx-vpn/", "https://calyxinstitute.org/about", "https://calyxinstitute.org/privacy-policy"]
 
   - id: avast-vpn-free
@@ -577,7 +578,7 @@ entries:
     free_tier:
       data_cap: "unlimited per official support FAQ (subject to Fair Usage Policy); an older product-page FAQ variant listed 500 GB/month — official FAQ (Nov 2026) states unlimited"
       devices: "unlimited (smart TVs excluded)"
-      countries: "up to 3 locations chosen from 40 free locations, locked permanently after confirmation"
+      countries: "up to 3 locations chosen from 40 free locations, locked permanently after confirmation (free version currently France only, per official FAQ)"
       signup: "Avast account required (email, Google or Apple sign-in)"
       card_required: false
     residential_ip:
@@ -587,8 +588,8 @@ entries:
     protocols: ["WireGuard (free)", "kill switch included; OpenVPN/Mimic, split tunnelling, Double VPN are Premium-only"]
     logging: "No-logs claim; NO independent audit published — VerSprite annual no-logs audit commissioned, first report expected Nov 2026 (per Frandroid via Techno360); FTC Jun 2024 order: $16.5M, banned from selling browsing data (Jumpshot, shut 2020); Czechia (Gen Digital, US)"
     platforms: ["Windows", "macOS", "Android", "iOS (via Avast One app; no Linux)"]
-    last_verified: "2026-12-21"
-    change_log: "2026-11-04: new permanent free tier launched in France (previously only 60-day trial or 5 GB/week Avast One VPN); English free-VPN pages returned 404 as of 2026-11-05; VPN unavailable in India (CERT-In 2022 rules). 2026-11-30: 截至 2026-11-05 仍未见 VerSprite 无日志审计报告公开（techno360 实测），无日志承诺仍为厂商自述 2026-12-21: 国家口径补充——从 40 个免费地点中选至多 3 个、确认后永久锁定（官方 FAQ）"
+    last_verified: "2026-12-28"
+    change_log: "2026-11-04: new permanent free tier launched in France (previously only 60-day trial or 5 GB/week Avast One VPN); English free-VPN pages returned 404 as of 2026-11-05; VPN unavailable in India (CERT-In 2022 rules). 2026-11-30: 截至 2026-11-05 仍未见 VerSprite 无日志审计报告公开（techno360 实测），无日志承诺仍为厂商自述 2026-12-21: 国家口径补充——从 40 个免费地点中选至多 3 个、确认后永久锁定（官方 FAQ） 2026-12-28: 补注地域限制：官方 FAQ 明示免费版目前仅法国可用"
     sources: ["https://www.avast.com/fr-fr/free-vpn", "https://techno360.in/avast-free-vpn-review-india-blocked/", "https://support.avast.com/en-gb/article/avast-free-vpn-faq", "https://support.avast.com/avast/en/gb/home/current/solutions/avast-free-vpn-faq"]
 
   - id: okayfreedom
@@ -598,7 +599,7 @@ entries:
     free_tier:
       data_cap: "Android app: up to 30 GB/month (watch a rewarded video ad = 250 MB, max 4/day; unused data carries over); Windows free tier: 2 GB/month ad-supported"
       devices: "1 (per install; no account)"
-      countries: "location choice available (count not disclosed)"
+      countries: "free: limited locations (count undisclosed); full network claimed 240+ locations in 35+ countries per FAQ (banner says 249 in 45 — conflicting)"
       signup: "no account/registration"
       card_required: false
     residential_ip:
@@ -608,8 +609,8 @@ entries:
     protocols: ["IKEv2/IPsec AES-256 (Android built-in VPN)"]
     logging: "No activity logs claimed; per-connection records (time, duration, data volume, server) kept up to 90 days; random install ID, no account linkage; ad-financed, pseudonymous usage stats; no independent audit; Germany"
     platforms: ["Android 13+ (new app, Sep 2026)", "Windows (2 GB/month free tier)"]
-    last_verified: "2026-12-21"
-    change_log: "2026-09: new Android app 'VPN OkayFreedom: Secure Proxy' launched on Google Play (Sep 16-18, 2026); ad-for-data free model, up to 30 GB/month"
+    last_verified: "2026-12-28"
+    change_log: "2026-09: new Android app 'VPN OkayFreedom: Secure Proxy' launched on Google Play (Sep 16-18, 2026); ad-for-data free model, up to 30 GB/month 2026-12-28: 官网定价区明示免费版 Limited locations；全网规模官网自相矛盾（FAQ 240+/35+ 国 vs 横幅 249/45 国）；Windows 2 GB/月本周官网文本未证实，保留原值待核"
     sources: ["https://play.google.com/store/apps/details?id=com.steganos.freevpn", "https://www.appbrain.com/app/vpn-okayfreedom-secure-proxy/com.steganos.freevpn", "https://go.okayfreedom.com/privacy_android"]
 
   - id: govpn
@@ -629,7 +630,7 @@ entries:
     protocols: ["OpenVPN", "AES-256"]
     logging: "Strict no-logs claim on official site; NO independent audit; operator Nextgen Networks Slt Limited (jurisdiction not disclosed)"
     platforms: ["Android", "iOS"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
     change_log: "2026-11-02: GoVPN 2.0 relaunched (redesigned apps + official site govpn.space); free tier $0/forever retained; 500K+ users, 4.8-star app rating claimed"
     sources: ["https://www.govpn.space/", "https://www.govpn.space/blog/govpn-2-launch", "https://play.google.com/store/apps/details?id=com.free.vpn.turbo.fast.secure.govpn"]
 
@@ -650,7 +651,7 @@ entries:
     protocols: ["AmneziaWG (WireGuard fork with obfuscation)"]
     logging: "No-logs claim: nodes do not log destinations/times, DNS resolver logs nothing, firewall logs off; no independent audit; open-source code on GitHub; terms/privacy still drafts; community-run (anoni.net, Taiwan)"
     platforms: ["Windows", "macOS", "Linux", "Android", "iOS (via AmneziaWG app)"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
     change_log: "2026-11-07: announced by anoni.net (first invite codes sent 2026-10-28; open by invitation); 50 GB/month; DNS filtering with HaGeZi + Taiwan 165 scam lists 2026-12-14: 新增无邮箱申请邀请/取号入口（官网 pickup 页）；每账号最多 3 设备，超额降速约 2 Mbps 至次月 1 日（原记 undisclosed）"
     sources: ["https://vessel.anoni.net/", "https://anoni.net/en/updates/2026/11/2026-vessel-launch/"]
 
@@ -671,7 +672,7 @@ entries:
     protocols: ["TLS proxy via Fastly (browser-only, not full-device VPN)"]
     logging: "Mozilla: does not sell browsing data, no ads injected; aggregate usage shared by proxy provider for usage display; no independent audit found for this feature"
     platforms: ["Windows", "macOS", "Linux", "Android", "iOS/iPadOS (from 2026-12-08, gradual rollout in supported regions; Firefox browser only)"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
     change_log: "2026-03-24: launched in Firefox 149 (US/UK/DE/FR beta); location selection added 2026-05-19; Android rollout from 2026-07-28; 29 countries as of Jul 2026. 2026-11-10: Mozilla lifted the data cap — unlimited data through 2027-01-31 (holiday offer). 2026-11-12: Mozilla confirmed the 50 GB/month cap returns 2027-02-01 00:00 UTC, with a reminder before the offer ends (betanews). 2026-11-30: 假期限流确认进行中；Firefox 161 新增按站点自动开关 VPN 规则 2026-12-07: 假期限流确认进行中（至 2027-01-31）；Firefox 161（2026-11-24）按站点自动开关 VPN 规则已上线 2026-12-08: iOS rollout began — 5 GB/month, no account required, gradual in supported regions; WebRTC/WebTransport/DNS prefetch/cross-site passkey blocked while on (WebKit limits); optional sign-in for higher allowance planned (9to5Mac/MacRumors 2026-12-08) 2026-12-21: 国家口径订正——可用地区 200+（分阶段推送），可手动选的路由地点仅 6 个（Mozilla 支持页）"
     sources: ["https://blog.mozilla.org/en/firefox/built-in-vpn/", "https://connect.mozilla.org/t5/discussions/introducing-firefox-s-built-in-vpn-ip-protection-now-in-the/m-p/120550#M47219", "https://gizmodo.com/best-vpn/mozilla-vpn/firefox-vpn", "https://www.ghacks.net/2026/11/10/firefoxs-free-built-in-vpn-gets-unlimited-data-from-november-10-through-january-31-2027/", "https://betanews.com/article/firefox-free-vpn-50gb-cap-removed/", "https://9to5mac.com/2026/12/08/firefox-expands-its-free-built-in-vpn-to-ios-no-account-required/", "https://www.macrumors.com/2026/12/08/firefox-iphone-vpn/", "https://support.mozilla.org/en-US/kb/built-in-vpn"]
 
@@ -683,7 +684,7 @@ entries:
       data_cap: "500 MB/day"
       devices: "2"
       countries: "1 free location in app (Lithuania; 15 locations total); Chrome extension free location: Amsterdam, 500 MB/day shared with app, 1 browser/day"
-      signup: "sign-in required (Google or email; PC free needs same-account phone or TPM 2.0)"
+      signup: "sign-in required (Google or email; Apple also on iOS/website/Windows/Linux; PC free needs same-account phone or TPM 2.0)"
       card_required: false
     residential_ip:
       has: false
@@ -691,9 +692,9 @@ entries:
     ip_type: "datacenter"
     protocols: ["Teal Secure protocol (proprietary, with traffic obfuscation)"]
     logging: "No-logs claim: no browsing/DNS logs, source IP not stored; keeps sign-in ID, device public key and byte count; website uses Google Analytics/Ads tags; NO independent audit; transparency figures self-reported; Fxolio LLC, Wyoming, US"
-    platforms: ["Android", "Windows", "macOS", "Linux", "Android TV", "iOS/iPadOS", "Chrome extension"]
-    last_verified: "2026-12-21"
-    change_log: "2026-10: launched on Google Play (Oct 2026; 13k installs, v1.2.57 on 2026-11-01); privacy policy updated 2026-11-10; terms updated 2026-11-01 2026-12-14: iOS/iPad 已上 App Store；官网地点清单现 15 个；注册为 Google 或邮箱 2026-12-21: 新增 Chrome 扩展——免费地点 Amsterdam，500 MB/天与 App 共享，每天 1 个浏览器"
+    platforms: ["Android", "Windows", "macOS", "Linux", "Android TV", "iOS/iPadOS", "Chrome extension", "Firefox extension", "Edge extension"]
+    last_verified: "2026-12-28"
+    change_log: "2026-10: launched on Google Play (Oct 2026; 13k installs, v1.2.57 on 2026-11-01); privacy policy updated 2026-11-10; terms updated 2026-11-01 2026-12-14: iOS/iPad 已上 App Store；官网地点清单现 15 个；注册为 Google 或邮箱 2026-12-21: 新增 Chrome 扩展——免费地点 Amsterdam，500 MB/天与 App 共享，每天 1 个浏览器 2026-12-28: 新增 Apple 登录（iOS/网站/Windows/Linux）与 Firefox、Edge 扩展；免费档本身不变"
     sources: ["https://tealvpn.com/", "https://tealvpn.com/privacy", "https://www.tealvpn.com/terms", "https://www.appbrain.com/app/teal-vpn-fast-private-vpn/com.tealvpn.client", "https://www.tealvpn.com/chrome"]
 
   - id: vpn-pro-89
@@ -703,7 +704,7 @@ entries:
     free_tier:
       data_cap: "unlimited (no paid tier, no artificial limit; donation-funded)"
       devices: "1 (no account)"
-      countries: "15 countries, 48 nodes (per live node catalogue, checked 2026-12-21)"
+      countries: "16 countries, 50 nodes (per live node catalogue, checked 2026-12-28)"
       signup: "no account required"
       card_required: false
     residential_ip:
@@ -713,8 +714,8 @@ entries:
     protocols: ["VLESS with XTLS-Reality", "Shadowsocks (Android)", "Tor routing", "Xray-core engine"]
     logging: "Own nodes: no logging of connections/destinations/content (operator claim); community nodes: logging unknown; website/catalogue proxy keeps IP, date, path ~5 weeks; no analytics/ads SDKs in app; NO independent audit; single individual operator (Frank Wadskier)"
     platforms: ["Android 8.0+ (stable, full tunnel)", "Windows beta (local proxy)", "Linux beta (local proxy)", "macOS via MCP only; no iOS"]
-    last_verified: "2026-12-21"
-    change_log: "Android stable v1.0.101-PRO released 2026-10-30; Windows beta v0.2.7 2026-10-24; Linux beta v0.1.0 2026-09-08. 2026-11-30: 官网本次检查 522（Cloudflare 临时错误）；搜索索引 1 天前抓取正常，节点目录 v1795779539 发布于 2026-11-27，10 国 28 节点，免费档不变 2026-12-14: 节点目录 2026-12-13 更新：12 国 26 节点；Windows/Linux beta v0.2.9；运营方页面称 Veritas Nexus Legal LLC 2026-12-21: 节点目录更新——15 国 48 节点（原 12 国 26 节点）"
+    last_verified: "2026-12-28"
+    change_log: "Android stable v1.0.101-PRO released 2026-10-30; Windows beta v0.2.7 2026-10-24; Linux beta v0.1.0 2026-09-08. 2026-11-30: 官网本次检查 522（Cloudflare 临时错误）；搜索索引 1 天前抓取正常，节点目录 v1795779539 发布于 2026-11-27，10 国 28 节点，免费档不变 2026-12-14: 节点目录 2026-12-13 更新：12 国 26 节点；Windows/Linux beta v0.2.9；运营方页面称 Veritas Nexus Legal LLC 2026-12-21: 节点目录更新——15 国 48 节点（原 12 国 26 节点） 2026-12-28: 节点目录 15 国 48 节点 → 16 国 50 节点"
     sources: ["https://www.vpnpro89.com/en/"]
 
   - id: ninja-vpn
@@ -734,7 +735,7 @@ entries:
     protocols: ["WireGuard", "Stealth (proprietary obfuscation, auto-selected)"]
     logging: "No-logs claim (no activity logs, no IP/email/connection times stored per Sep 12 2026 policy); traffic volume/session duration tied to anonymous install ID processed temporarily; Google AdMob ads (may be personalized), Firebase/Google Analytics; Play Data safety: collects app activity, performance data, device IDs, data can't be deleted; NO independent audit; BVI jurisdiction (Ninja VPN Ltd., reg. no. 2161939)"
     platforms: ["Android 8.0+ only (iOS/Windows/browser extensions only planned)"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
     change_log: "2026-09-12: developer stopped operating in Russia, Iran and China (no install button in Russian Play storefront). 2026-11-11: Bessy review verified official site ninjavpn.app exists (template-style; site claims 500+ servers, Double VPN, 10 devices, OpenVPN/IKEv2 — not reflected on Play listing, go by listing and ToS). Multiple same-name apps exist (HEROIC's NinjaVPN, ninjavpn.org) — this entry is Ninja VPN Ltd., Play id app.ninjavpn.android, 10M+ installs, v1.4.12 (2026-10-12) 2026-12-14: 官网/Play 现称不限量、无时间限制、不限设备，与原记广告+6 小时会话不一致，App 内限制未证实"
     sources: ["https://ninjavpn.app/", "https://play.google.com/store/apps/details?id=app.ninjavpn.android", "https://bessy.my/en/blog/reviews/ninja-vpn"]
 
@@ -755,7 +756,7 @@ entries:
     protocols: ["HTTPS proxy (browser-only; NOT a full-device VPN tunnel)"]
     logging: "Strict no-logs claim for the full service, Deloitte-audited, quarterly transparency reports; extension itself is a proxy — Firefox add-on page warns it does not protect against WebRTC leaks; top10vpn (2026-09-30) found real-IP leaks in tests — do not use for privacy-sensitive activity; Romania (Kape-owned)"
     platforms: ["Chrome extension", "Firefox extension"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
     change_log: "Free-forever browser proxy (not a trial); full-device VPN remains paid-only (24h desktop trial, 3-day Android, 7-day iOS, 45-day money-back). 2026-11-13: added — official support page confirms extensions are free with no account; terms corroborated by TechRepublic, top10vpn (2026-09-30) and umatechnology (checked 2026-10-07). 2026-11-13: data-cap conflict resolved — CyberGhost's own Chrome Web Store & Firefox Add-ons listings state unlimited bandwidth; the single 'limited' claim came from one low-authority review with no official backing."
     sources: ["https://www.cyberghostvpn.com/download/chrome-vpn", "https://support.cyberghostvpn.com/hc/en-us/articles/360016419880-Where-Can-I-Download-the-Latest-Version-of-CyberGhost-VPN", "https://addons.mozilla.org/en-US/firefox/addon/cyberghost-vpn-free-proxy/", "https://chromewebstore.google.com/detail/cyberghost-vpn-%E2%80%93-proxy-fo/ffbkglfijbcbgblgflchnbphjdllaogb?hl=en", "https://www.top10vpn.com/guides/get-cyberghost-for-free/", "https://www.techrepublic.com/article/best-chrome-vpn-extensions/"]
 
@@ -766,7 +767,7 @@ entries:
     free_tier:
       data_cap: "unlimited data; 30-minute sessions, reconnect instantly (watch an ad for +30 min once per session)"
       devices: "1 (anonymous account linked to the phone; not explicitly stated)"
-      countries: "70 countries coverage per official site (free servers in multiple countries + Auto covers all locations; not necessarily all manually selectable free)"
+      countries: "75 countries coverage per official site (free servers in multiple countries + Auto covers all locations; not necessarily all manually selectable free)"
       signup: "no account/email (anonymous device-linked ID)"
       card_required: false
     residential_ip:
@@ -776,8 +777,8 @@ entries:
     protocols: ["Berry Protocol (proprietary, per official site)"]
     logging: "No browsing/content logging claimed (official FAQ); keeps technical records (session start, server used); servers run by independent operators who may keep their own logs; NO independent audit; operator Coin Alarm"
     platforms: ["Android (Windows & macOS coming soon)"]
-    last_verified: "2026-12-21"
-    change_log: "2026-11-14: added — official site berryvpn.app verified (free tier + FAQ logging statement); v1.3.7 on Google Play (2026-11-06); monitored candidate since 2026-11-11, when no official site was verifiable 2026-12-14: 官网现称覆盖 58 国（原记 60） 2026-12-21: 官网覆盖国家数 58 → 70"
+    last_verified: "2026-12-28"
+    change_log: "2026-11-14: added — official site berryvpn.app verified (free tier + FAQ logging statement); v1.3.7 on Google Play (2026-11-06); monitored candidate since 2026-11-11, when no official site was verifiable 2026-12-14: 官网现称覆盖 58 国（原记 60） 2026-12-21: 官网覆盖国家数 58 → 70 2026-12-28: 官网覆盖口径 70 → 75 国；其余不变"
     sources: ["https://www.berryvpn.app/", "https://www.appbrain.com/app/berry-vpn-fast-secure-proxy/app.berryvpn", "https://play.google.com/store/apps/details?id=app.berryvpn", "https://berry-vpn-fast-secure-proxy.en.softonic.com/android"]
 
   - id: skyvora-vpn
@@ -797,7 +798,7 @@ entries:
     protocols: ["VLESS + Reality"]
     logging: "No-logs claim: no record of sites visited, no traffic content, no sale of data (privacy policy 2026-11-03); IP visible to server while connected; free version shows Google AdMob ads; Play Data safety: may share Location, App activity + 2 others; NO independent audit; operator Averon Soft (jurisdiction not disclosed)"
     platforms: ["Android"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
     change_log: "2026-11-14: added — official site skyvora.app + privacy policy (2026-11-03) verified; monitored candidate since 2026-11-11, when no official site was verifiable. 2026-11-16: Google Play listing（2026-11-10 更新）新增可选 Skyvora Premium（去广告 + Turbo 服务器），免费档仍不限量不限时"
     sources: ["https://skyvora.app/", "https://skyvora.app/privacy.html", "https://www.appbrain.com/app/skyvora-vpn-fast-vpn-proxy/com.skyvora.vpn", "https://play.google.com/store/apps/details?id=com.skyvora.vpn"]
 
@@ -818,7 +819,7 @@ entries:
     protocols: ["VLESS + Reality"]
     logging: "No-logs claim for VPN browsing activity (privacy policy: IP collected but not stored beyond session; no browsing data stored); free version shows personalized ads via ad networks (AAID/IDFA, device info collected); NO independent audit; operator A24Z LTD (London, UK)"
     platforms: ["Android 7.0+"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
     change_log: "2026-11-19: added — official site freevpngrass.com + privacy policy (last updated 2023-05-04, operator A24Z LTD) verified; Play listing v2.2.32 (2026-11-01), 690k installs, 3.89 stars; monitored candidate since 2026-11-18, when no official site was verifiable"
     sources: ["https://freevpngrass.com/", "https://freevpngrass.com/privacy/", "https://www.appbrain.com/app/grass-vpn-unlimited-vpn-proxy/com.freevpn.vpngrass", "https://play.google.com/store/apps/details?id=com.freevpn.vpngrass"]
 
@@ -839,7 +840,7 @@ entries:
     protocols: ["WireGuard", "IKEv2", "OpenVPN", "Shadow (obfuscation)", "Rift", "kill switch"]
     logging: "No-logs claim; NO independent audit published; Greece (outside 5/9/14 Eyes); free tier uses 128-bit encryption (256-bit is Premium)"
     platforms: ["Windows", "macOS", "iOS", "iPadOS", "Android", "Linux", "Chromebook", "Kindle Fire", "router"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
     change_log: "2026-11-20: added — official free-VPN page verified (lifetime free, 10 GB/month, 5 locations, 1 device, no card, no ads); monitored candidate surfaced by Toolradar 2026-11-19 roundup. Location-count conflict: older reviews/FAQ say 3 locations, current official free page lists 5 (US/UK/NL/DE/SG) — go by the free page. One older review claimed the free plan expires after 14 days; current official page states 'Free for life, not a trial'"
     sources: ["https://zoogvpn.com/free-vpn", "https://toolradar.com/blog/best-free-vpns", "https://www.safetydetectives.com/best-vpns/zoogtv/?filter_sort=helpful", "https://impulsec.com/virtual-private-network/zoog-vpn-review/"]
 
@@ -850,7 +851,7 @@ entries:
     free_tier:
       data_cap: "1 hour/day free on all servers/locations per official site (resets UTC midnight; full speed, no ads; App Store listing still says Los Angeles only — store copy may lag)"
       devices: "undisclosed (paid plans: 5 devices)"
-      countries: "all locations free 1 hour/day per official site (homepage lists US, CA, NL, CH, JP, KR, HK, MY, TW, MM, RU, SA, BG, AE, SG; exact count inconsistent across official pages)"
+      countries: "all 32 servers across 20 countries free 1 hour/day per official site (homepage and free page now consistent; download page/FAQ still say Los Angeles only — stale copy conflict)"
       signup: "no account/email/card required (tap Use free in app)"
       card_required: false
     residential_ip:
@@ -860,8 +861,8 @@ entries:
     protocols: ["OpenVPN"]
     logging: "NOT no-logs — server diagnostics may include source/destination addresses and ports, timestamps, connection identifiers, associated with account/device; retained in server logs with no single fixed retention period; no independent audit; US (Hawaii)"
     platforms: ["Windows", "macOS", "iOS", "Android"]
-    last_verified: "2026-12-21"
-    change_log: "2026-11-21: added — official free page published 2026-11-12 (one free Los Angeles location, no card); free access is discretionary and may be limited, suspended or discontinued at any time (official free page + ToS) 2026-12-14: 免费档变更：洛杉矶单点 1 小时/天、无需账号/邮箱/卡（官网下载页 2026-12-14、iPhone 指南 2026-12-12）；11-12 免费页旧说法疑过时 2026-12-21: 免费范围扩大——官网现称全部服务器/全部地点 1 小时/天（原仅洛杉矶）；确切地点数官网各页不一致，App Store 仍写仅洛杉矶，疑商店文案未同步"
+    last_verified: "2026-12-28"
+    change_log: "2026-11-21: added — official free page published 2026-11-12 (one free Los Angeles location, no card); free access is discretionary and may be limited, suspended or discontinued at any time (official free page + ToS) 2026-12-14: 免费档变更：洛杉矶单点 1 小时/天、无需账号/邮箱/卡（官网下载页 2026-12-14、iPhone 指南 2026-12-12）；11-12 免费页旧说法疑过时 2026-12-21: 免费范围扩大——官网现称全部服务器/全部地点 1 小时/天（原仅洛杉矶）；确切地点数官网各页不一致，App Store 仍写仅洛杉矶，疑商店文案未同步 2026-12-28: 官网主页与免费页现一致称全部 32 台服务器/20 国免费 1 小时/天；但免费页称需注册登录、与主页免账号冲突，signup 暂保留；下载页/FAQ 仍写仅洛杉矶"
     sources: ["https://www.unblockmevpn.com/free-usa-vpn-no-credit-card.html", "https://www.unblockmevpn.com/privacy.html", "https://www.unblockmevpn.com/terms.html", "https://appbreakup.com/apps/unblockmevpn", "https://buildvoyage.com/products/unblockmevpn"]
 
   - id: eonvpn
@@ -881,7 +882,7 @@ entries:
     protocols: ["undisclosed (official site silent; SourceForge lists multi-protocol + kill switch + DNS leak protection)"]
     logging: "No-logs claim on homepage FAQ only; NO standalone privacy policy page found on eonvpn.com as of 2026-11-23; NO independent audit; operator listed as US-based, founded 2022 (SourceForge company info; not stated on official site)"
     platforms: ["Windows only"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
     change_log: "2026-11-23: added — official site eonvpn.com verified (v2.2, 441k+ registered users, free for life, 40+ servers / 8+ countries); bandwidth-sharing model flagged; no privacy policy page found; monitored candidate since 2026-11-22 2026-12-21: 国家名单更新——9 国（新增 IT/ES/HK，NL/SG 不在名单）"
     sources: ["https://eonvpn.com/", "https://sourceforge.net/software/product/EonVPN/", "https://reviews.financesonline.com/p/eonvpn", "https://eonvpn.com/blog/discord-unblocked/"]
 
@@ -902,7 +903,7 @@ entries:
     protocols: ["undisclosed (auto-selected; no manual protocol setup)"]
     logging: "No-logs claim for VPN activity (no browsing history, DNS queries, traffic contents or connection logs incl. source/destination IPs and times); app analytics/diagnostics enabled by default with no in-app opt-out; advertising-ID collection disabled, no ads in app; Firebase + Cloudflare as service providers; NO independent audit; operator KYTTARA, LLC (Las Vegas, NV, US)"
     platforms: ["Android 8.0+ (ARM64 only)"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
     change_log: "2026-11-23: added — launched on Google Play Nov 2026 (v1.0.3 Nov 4, v1.0.7 Nov 8); official site zorivpn.xyz + privacy policy verified; installs ~12k on Nov 10 → ~70k by Nov 20–22 (AppBrain rankings), 4.5–4.7 stars; no premium tier mentioned on official site as of 2026-11-23. 2026-11-30: 安装量 ~170k（AppBrain，11-28），评分 4.67，v1.0.7（2026-11-08）仍为最新，仍无付费档，免费档不变"
     sources: ["https://zorivpn.xyz/", "https://zorivpn.xyz/en/privacy/", "https://www.appbrain.com/app/zori-vpn-no-account-needed/com.zori.vpn", "https://play.google.com/store/apps/details?id=com.zori.vpn"]
 
@@ -923,7 +924,7 @@ entries:
     protocols: ["undisclosed (official site silent)"]
     logging: "NOT no-logs — unusually transparent policy: server logs keep IP addresses with no fixed expiry; data-usage records (amount, time, region) deleted after 90 days; abuse-investigation capability (destination address/port/protocol per account) currently switched off, but connection destinations were logged with account IDs until 2026-08-22; no sale of personal info; NO independent audit; operator/jurisdiction not disclosed"
     platforms: ["Windows", "Android (v1.1.1)"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
     change_log: "2026-11-25: added — official site xxlink.net (published 2026-11-22) + privacy policy verified; free plan $0, 1 GB/7 days, up to 10 Mbps, free line; account (email) required, no card 2026-12-14: 地区 6→5，Dublin 已移除；1 GB/7 天、10 Mbps 不变"
     sources: ["https://xxlink.net/", "https://xxlink.net/privacy"]
 
@@ -935,7 +936,7 @@ entries:
       data_cap: "0.5 GB/month"
       devices: "up to 3 devices at the same time"
       countries: "3 server locations (which ones undisclosed)"
-      signup: "account required per terms (email+password or Apple/Google; site marketing suggested no account to start — conflict)"
+      signup: "no email needed to start; device account auto-created on connect (privacy policy updated 2026-12-27); terms still require email/Apple/Google registration — conflict"
       card_required: false
     residential_ip:
       has: false
@@ -944,8 +945,8 @@ entries:
     protocols: ["WireGuard", "OpenVPN (UDP/TCP)", "IKEv2/IPSec", "CasperCloak (own protocol)"]
     logging: "No-activity-logs claim (no browsing activity, connection destinations or DNS queries stored; originating/VPN IPs not logged since Mar 2026); minimal connection metadata retained (timestamps, server, protocol, bandwidth, device identifier); kill switch and Double VPN are Premium-only per company blog; NO independent audit; operator App-Link Offshore S.A.L., Beirut, Lebanon (Commercial Register no. 1808496)"
     platforms: ["iOS", "iPadOS", "Android (from Nov 23, 2026)"]
-    last_verified: "2026-12-21"
-    change_log: "2026-11-24: added — Android app launched on Google Play Nov 23, 2026 (iOS/iPadOS app since 2018); official site caspervpn.com + privacy policy v1.12 (Nov 13, 2026) verified; Premium from $9.99/month, 7-day trial on subscriptions 2026-12-14: 条款要求建账号，与原记无需账号冲突；Android 官方上线 2026-12-09"
+    last_verified: "2026-12-28"
+    change_log: "2026-11-24: added — Android app launched on Google Play Nov 23, 2026 (iOS/iPadOS app since 2018); official site caspervpn.com + privacy policy v1.12 (Nov 13, 2026) verified; Premium from $9.99/month, 7-day trial on subscriptions 2026-12-14: 条款要求建账号，与原记无需账号冲突；Android 官方上线 2026-12-09 2026-12-28: 隐私政策 12-27 更新：未建账户点 Connect 自动创建无邮箱设备账户；条款仍要求注册，冲突未消除"
     sources: ["https://tbreak.com/casper-vpn-android-google-play/", "https://caspervpn.com/privacy", "https://caspervpn.com/blog/what-is-a-vpn-how-does-it-work", "https://apps.apple.com/us/app/caspervpn-wifi-security-vpn/id1187243615"]
 
   - id: ethicalvpn
@@ -965,7 +966,7 @@ entries:
     protocols: ["undisclosed (device key-pair + short-lived access credential per connection)"]
     logging: "Explicitly NO no-logs promise and NO independent audit (privacy page, 2026-10-30); server keeps a temporary access record (public key) per connection; website uses Google Analytics by default (opt-out); operator identity, contact details and retention periods not yet published ('before public availability'); torrenting prohibited"
     platforms: ["Windows 10/11", "macOS 13+ (Apple Silicon/Intel)", "Linux (DEB, RPM, AppImage, Arch)"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
     change_log: "2026-11-26: added — launched on Product Hunt 2026-11-21 (repo created 2026-10-30, v0.2.0/0.2.1); official site ethicalvpn.app + privacy policy (2026-10-30) verified; no paid tier exists at all; Windows binaries unsigned, macOS builds ad-hoc signed (not notarized) per GitHub README"
     sources: ["https://ethicalvpn.app/", "https://ethicalvpn.app/privacy/", "https://github.com/PiotrWarzachowski/ethicalvpn-downloads", "https://www.producthunt.com/products/ethicalvpn"]
 
@@ -974,8 +975,8 @@ entries:
     official_url: https://amnezia.org
     status: active
     free_tier:
-      data_cap: "unlimited data (split-tunnel: VPN applies only to blocked sites/apps; speed capped at 8 Mbps)"
-      devices: "1"
+      data_cap: "unlimited data (split-tunnel: VPN applies only to blocked sites/apps; speed capped at 8 Mbps; region-dependent — some regions get full access at 500 Kbps per official blog)"
+      devices: "not stated by operator (third-party reports conflict)"
       countries: "no location selection (auto-assigned; targets censored regions: RU, IR, MM, TR, BR, etc.)"
       signup: "no account/registration"
       card_required: false
@@ -986,8 +987,8 @@ entries:
     protocols: ["AmneziaWG"]
     logging: "No-logs stance: only data required for the VPN to function is collected (official site); no activity history, IP addresses or session data stored per privacy policy; client + server open source (GPLv3); security audits by 7ASecurity in 2022, 2024 and 2025; operator EuphoriaTech Limited (Nicosia, Cyprus)"
     platforms: ["Windows", "macOS", "Linux", "Android", "iOS"]
-    last_verified: "2026-12-21"
-    change_log: "2026-11-26: added — permanent free tier of the Amnezia project (launched 2020); official site amnezia.org verified; free tier is split-tunnel blocked-sites-only, no YouTube, 8 Mbps cap, no location choice; surfaced by PrivacyAffairs review updated 2026-11-24"
+    last_verified: "2026-12-28"
+    change_log: "2026-11-26: added — permanent free tier of the Amnezia project (launched 2020); official site amnezia.org verified; free tier is split-tunnel blocked-sites-only, no YouTube, 8 Mbps cap, no location choice; surfaced by PrivacyAffairs review updated 2026-11-24 2026-12-28: 补注地域差异（部分地区全量访问限速 500 Kbps）；设备数官网未明示，原记 1 台改为未披露"
     sources: ["https://amnezia.org/", "https://www.privacyaffairs.com/reviews/amnezia-vpn/", "https://specifiction.org/tools/amnezia-vpn/", "https://nokycdirectory.com/en/service/amneziavpn"]
 
   - id: eventvpn
@@ -1007,7 +1008,7 @@ entries:
     protocols: ["WireGuard (post-quantum)", "ChaCha20-Poly1305", "kill switch", "RAM-only servers"]
     logging: "No-logs claim: no collection of VPN activity/metadata (Terms §2/§6.1); runs on ExpressVPN's audited no-logs infrastructure, but EventVPN itself has not yet had its own independent audit (TechNadu Sep 2025); ads via AdMob with ATT/IDFA consent; operator Netshield Limited (Cyprus)"
     platforms: ["iOS 16+", "macOS (iPhone and Mac only)"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
     change_log: "2026-11-26: added — ExpressVPN team's free VPN, launched Sep 2025 (Terms effective 2025-07-30); official Terms verified live 2026-11-26; free tier still current per proxyvpn.pro roundup (~Sep 2026) and live Terms; one-time $0.29 account fee and ad-supported model flagged"
     sources: ["https://www.eventvpn.com/terms/", "https://www.tomsguide.com/computing/vpns/we-tried-out-expressvpns-new-free-vpn-eventvpn-its-good-but-theres-one-drawback", "https://allaboutcookies.org/eventvpn-review", "https://proxyvpn.pro/best-free-vpn/"]
 
@@ -1028,8 +1029,8 @@ entries:
     protocols: ["VLESS REALITY", "Cloudflare WARP (WireGuard)", "Hysteria 2", "XHTTP/SplitHTTP", "WebSocket+TLS"]
     logging: "Client claims zero browsing logs; open source (GPL-3.0); no independent audit; exit-node operators are third parties whose logging is unknown — treat as untrusted-exit (VPN Gate-style caveat)"
     platforms: ["Android 7-15", "Windows 10/11 (portable, x64)"]
-    last_verified: "2026-12-21"
-    change_log: "2026-11-27: added — launched on Product Hunt 2026-11-21, v2.3.44 (2026-11-24); official site + GitHub (OneForAllHub/HotaruNet) verified; free zero-config client with built-in nodes, no account; node provenance/audit caveats flagged 2026-12-14: 更新 v2.3.48（2026-12-08）；官网称 220+ 节点、数十国"
+    last_verified: "2026-12-28"
+    change_log: "2026-11-27: added — launched on Product Hunt 2026-11-21, v2.3.44 (2026-11-24); official site + GitHub (OneForAllHub/HotaruNet) verified; free zero-config client with built-in nodes, no account; node provenance/audit caveats flagged 2026-12-14: 更新 v2.3.48（2026-12-08）；官网称 220+ 节点、数十国 2026-12-28: 版本 v2.3.48 → v2.3.51（官网标注 2026-12-25 发布）；免费字段不变，节点数三方口径冲突未解"
     sources: ["https://oneforallhub.github.io/HotaruNet/", "https://github.com/OneForAllHub/HotaruNet", "https://www.producthunt.com/products/hotarunet", "https://lowendtalk.com/discussion/223770/open-source-hotarunet-v2-3-44-zero-config-android-windows-vpn-client-vless-reality-warp-hys"]
 
   - id: sparkproxy-vpn
@@ -1049,7 +1050,7 @@ entries:
     protocols: ["system HTTP/HTTPS + SOCKS5 proxy (Windows)", "VPN interface setting device proxy (Android)", "desktop proxy settings (Linux); single authenticated TLS connection to relay; UDP traffic NOT routed"]
     logging: "Explicitly LOGS connection information for all users (service operation, security monitoring, abuse prevention; may be disclosed to law enforcement) per Terms of Use; app processes device name, hashed device ID, public IP, ISP, network classification; NO no-logs claim; NO independent audit"
     platforms: ["Windows 10/11 (64-bit)", "Android 10+", "Linux 64-bit (AppImage)"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
     change_log: "2026-11-28: added — free VPN promoted 2026-11-26 (official Instagram/Facebook ad); official page sparkproxy.io/free-vpn/ verified; bandwidth-sharing model (free access pauses if sharing off); NOT a full VPN in the strict sense (proxy-based, UDP not routed); connection logging explicitly stated in Terms of Use; no iOS/macOS yet; not the unrelated 'Spark VPN' app on Google Play (Megabus/Gravity Global) 2026-12-14: 官网免费页现称 100+ 国家；不限量/不限设备官网未声明，未证实 2026-12-21: 不限量/不限设备官网免费页仍未声明，降为未披露（原依据为 2026-11 广告）"
     sources: ["https://www.sparkproxy.io/free-vpn/", "https://www.sparkproxy.io/terms-of-use/", "https://www.instagram.com/p/DgNJrIGhjIX/", "https://www.facebook.com/sparkproxy.io/posts/pfbid02HPttFqw4PRdzYDaUFQMvuvdAtjp2A4wL1GFVbopnHJ1HJJWXwaQajcNVe8VZc6EMl"]
 
@@ -1070,7 +1071,7 @@ entries:
     protocols: ["VLESS (+ Reality)", "multi-hop", "Tor support", "kill switch", "split tunnelling"]
     logging: "Strict no-logs claim; NO independent audit, no transparency report/warrant canary (Techwrix 2026; blok-encrith 2026-11-08); operator Wolle Development Limited; Play Data safety: no data shared with third parties; App Store: 'Data Not Collected'"
     platforms: ["Windows", "Android", "iOS", "macOS", "Linux", "router firmware"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
     change_log: "2026-11-29: added — official site verified (7 days unlimited, then 3 GB/month free forever, no card/registration); Google Play 10M+ downloads, 4.3 stars (455k ratings); app launched 2024; free-tier location count and device count undisclosed"
     sources: ["https://gethirovpn.com/en", "https://play.google.com/store/apps/details?id=com.hiro.vpn&hl=en-us&gl=us", "https://apps.apple.com/us/app/hirovpn-fast-vpn-proxy/id6746091465", "https://www.techwrix.com/hirovpn-review-2026-is-vlessreality-worth-the-trust-gap/"]
 
@@ -1091,7 +1092,7 @@ entries:
     protocols: ["WireGuard", "proprietary UDP encrypted & obfuscated protocol", "split tunneling", "kill switch", "Threat Protection (ads/trackers/malware filter)", "encrypted DNS"]
     logging: "Strict no-logs claim on official site; NO independent audit found; operator Tachyon Networks"
     platforms: ["Windows", "macOS", "Linux", "iOS", "Android", "Chrome extension", "Edge extension", "Firefox extension"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
     change_log: "2026-11-30: added — launched on Product Hunt 2026-11-26 (missed by 11-27~29 runs); free plan with recurring daily traffic allowance confirmed by official site + Mozilla/Edge extension listings (amount undisclosed); monthly $6.99 / yearly $49.99; free-tier country/device counts undisclosed; no independent audit"
     sources: ["https://aquilavpn.com/", "https://addons.mozilla.org/en-US/firefox/addon/aquila-vpn/", "https://topbusinesssoftware.com/products/Aquila-VPN/reviews/", "https://www.nicheloom.com/launches/118664/"]
 
@@ -1112,7 +1113,7 @@ entries:
     protocols: ["WireGuard", "kill switch", "auto-reconnect", "gateway failover", "multi-hop", "Stealth"]
     logging: "No-logs by architecture (no accounts, no user database, nothing stored); NO independent audit found; apps and gateway open source (MIT)"
     platforms: ["Windows", "macOS", "Linux", "iOS", "Android", "Web (WireGuard config import)"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
     change_log: "2026-12-01: added — permanent free tier ($0/forever, 100 KB/s, unlimited data, no account/email/card) confirmed on official site; signed desktop apps for Mac/Windows/Linux launched 2026-11-30; 30+ countries, 6,500+ Flux nodes; open source MIT (github.com/RunOnFlux/cumulusvpn); no independent audit"
     sources: ["https://cumulusvpn.com/", "https://runonflux.com/cumulusvpn-200-mbits-and-a-kill-switch-that-holds/", "https://coinmarketcal.com/event/vpn-desktop-launch-24606169-1"]
 
@@ -1123,7 +1124,7 @@ entries:
     free_tier:
       data_cap: "unlimited (no data limits, no speed caps, no locked features)"
       devices: "max 5 simultaneous connections per account (official terms)"
-      countries: "6 (DE, PL, ES, UK, SG, US; 7 server locations, US x2 — AU no longer listed, checked 2026-12-14)"
+      countries: "6 (DE, PL, ES, UK, SG, US; 6 server locations, one city each — checked 2026-12-28)"
       signup: "email or Google account required (email + password, code confirmation); no name, phone or card"
       card_required: false
     residential_ip:
@@ -1133,8 +1134,8 @@ entries:
     protocols: ["WireGuard", "Stealth mode (TLS on TCP 443)", "kill switch", "split tunneling", "private DNS"]
     logging: "Claims zero activity logs; publishes a data receipt (email encrypted, password hash, device public keys, active-session server/bytes until disconnect, service logs with truncated IP hash kept 14 days, daily totals aggregated); no independent audit"
     platforms: ["Android 8+"]
-    last_verified: "2026-12-21"
-    change_log: "2026-12-03: added — launched 2026-11-26 (PeerPush listing), first discovered by daily discovery 2026-12-03; permanent free tier (unlimited data, no speed caps, no card, no expiring trial) confirmed on official site; 7 countries / 8 locations; WireGuard + Stealth; closed beta on Google Play but direct APK download available from official site; no independent audit 2026-12-14: 官网现 6 国 7 地点（AU 已不在名单）；条款明确每账号最多 5 台同时连接"
+    last_verified: "2026-12-28"
+    change_log: "2026-12-03: added — launched 2026-11-26 (PeerPush listing), first discovered by daily discovery 2026-12-03; permanent free tier (unlimited data, no speed caps, no card, no expiring trial) confirmed on official site; 7 countries / 8 locations; WireGuard + Stealth; closed beta on Google Play but direct APK download available from official site; no independent audit 2026-12-14: 官网现 6 国 7 地点（AU 已不在名单）；条款明确每账号最多 5 台同时连接 2026-12-28: 地点数 7 → 6（每国一城：Nuremberg/Warsaw/Madrid/London/Singapore/New York）；其余不变"
     sources: ["https://pryvpn.com/", "https://peerpush.com/p/pryvpn-ef77bdcd"]
 
   - id: citadelvpn
@@ -1154,7 +1155,7 @@ entries:
     protocols: ["VLESS (default)", "Hysteria2", "Shadowsocks", "Trojan", "AmneziaWG", "WireGuard", "OpenVPN", "split tunneling"]
     logging: "No-logs claim: RAM-only servers with encrypted memory, no connection history stored; NO independent audit found; registered in Panama"
     platforms: ["phones", "tablets", "PCs", "Smart TVs", "routers (per official site; OS list not itemized)"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
     change_log: "2026-12-04: added — 2026-12-01 曾核查官网域名已出售、无免费档；本次核实 citadelvpn.io 已恢复上线（页面 2026-12 更新），官网明确永久免费档（无广告、无期限、无需信用卡），与 5 天免费试用（5 GB、2 台设备）为两个独立 offer；免费档额度/设备数/国家数官网未公开、仅账户内显示，需后续复核 2026-12-21: 注册订正——需建账号但邮箱可选；官网已公开永久免费/无广告/无时限，流量/设备/国家仍仅账号内显示"
     sources: ["https://www.citadelvpn.io/free-vpn/", "https://www.citadelvpn.io/free-trial/", "https://www.citadelvpn.io/pricing/", "https://citadelvpn.io/", "https://www.citadelvpn.io/faq/"]
 
@@ -1175,7 +1176,7 @@ entries:
     protocols: ["Hysteria2", "WireGuard", "VLESS Reality", "TUIC v5 (per Google Play listing)", "kill switch (Premium)", "split tunneling"]
     logging: "Claims no activity logs (no browsing history, traffic content or destination IPs stored); ads on free plan may use advertising ID; NO independent audit — official site states 'No audit yet'; operator Tazlio Networks LLP (India)"
     platforms: ["Android", "iOS", "iPad", "Windows", "macOS", "Chrome extension", "Microsoft Edge extension"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
     change_log: "2026-12-05: added — launched on Product Hunt 2026-12-02, first discovered by daily discovery 2026-12-05; permanent free tier (unlimited time/data on standard servers, 1 device, ad-supported, no registration, no card) confirmed on official site; 19 countries total, free-server count undisclosed; Hysteria2/WireGuard/VLESS Reality; operator Tazlio Networks LLP (India); no-logs claim with no independent audit (site: 'No audit yet') 2026-12-21: 新增 Chrome、Microsoft Edge 免费浏览器扩展；免费档本身不变"
     sources: ["https://capvpn.net/", "https://www.nicheloom.com/launches/127202/", "https://play.google.com/store/apps/details?id=com.capproject.capvpn&hl=en-us&gl=us"]
 
@@ -1196,7 +1197,7 @@ entries:
     protocols: ["WireGuard (ChaCha20-Poly1305)", "browser extension via HTTPS/SOCKS5 proxy"]
     logging: "No browsing/DNS/traffic-content logs; stores email (if account created), random device id, server connected + time, coarse app events; NO independent audit found; operator SpaGreen, LLC (Newark, Delaware, USA); Android app reports installs/sign-ups/purchases to Meta for its own ads"
     platforms: ["Windows", "macOS", "Linux", "Android", "iOS", "Android TV", "Apple TV", "browser extensions (Chrome/Edge/Opera/Firefox)"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
     change_log: "2026-12-06: added — permanent free tier (unlimited data, no session cap, no ads, no card) confirmed on official site; free-server count and free device limit undisclosed; WireGuard; operator SpaGreen, LLC (Delaware, USA); no independent audit"
     sources: ["https://vpnmine.com/", "https://vpnmine.com/pricing"]
 
@@ -1217,7 +1218,7 @@ entries:
     protocols: ["VLESS + Reality/TLS", "VMess", "Trojan", "AES-256", "kill switch", "SOCKS5", "DNS leak protection"]
     logging: "Claims zero-log by architecture (RAM-only nodes, no activity/connection logs); NO independent audit found; operator Vyntech (Surry Hills NSW, Australia); privacy policy page not reachable (404 on 2026-12-06)"
     platforms: ["Windows", "macOS", "Linux", "Android", "iOS"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
     change_log: "2026-12-06: added — free tier (1 GB/day, all 7 locations, email verification only) confirmed on official pricing page; VLESS/Reality, kill switch; operator Vyntech (Australia); no-logs claim with no independent audit; privacy policy page 404 on 2026-12-06"
     sources: ["https://www.vynvpn.com/pricing", "https://www.vynvpn.com/", "https://www.vyntech.com.au/products/vynvpn"]
 
@@ -1238,7 +1239,7 @@ entries:
     protocols: ["OpenVPN", "AES-256"]
     logging: "Claims strict no-logs for VPN browsing activity; free tier ad-supported — ad SDKs (AdMob, ironSource, Unity, Meta, etc.) collect device/ad identifiers and IP for ad personalization; no independent audit; operator Apps Wing Org (developer@appswing.org); privacy policy hosted on Google Sites"
     platforms: ["Android", "Chrome extension", "Firefox extension", "Edge extension"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
     change_log: "2026-12-07: added — permanent free tier confirmed on official site (limited speed/sessions, standard locations, ads; no registration); OpenVPN/AES-256; Android + browser extensions (Windows/Linux/iOS coming soon); 45 locations total; no independent audit; operator Apps Wing Org; Product Hunt launch 2026-12-03"
     sources: ["https://venturevpn.org", "https://play.google.com/store/apps/details?id=fast.free.vpn.proxy&hl=en-us&gl=us", "https://sites.google.com/view/venture-vpn/home"]
 
@@ -1259,7 +1260,7 @@ entries:
     protocols: ["sing-box core", "TLS 1.3 Reality / VLESS", "Shadowsocks-2022", "WireGuard", "Hysteria 2 / QUIC", "kill switch"]
     logging: "Strict zero-logs claim (100% RAM-only relays; no browsing history, destination IPs, DNS queries, session timestamps or client IPs stored per site); NO independent audit; NO standalone privacy policy page found on site as of 2026-12-08; operator identity/jurisdiction not disclosed"
     platforms: ["Windows 10/11", "Android 8.0-16", "Chrome/Edge/Brave/Opera/Firefox extension", "macOS & Linux (CLI daemon)"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
     change_log: "2026-12-08: added — permanent Free Forever plan (unlimited bandwidth/data, standard UK/DE/US relays, TLS 1.3 Reality/VLESS DPI camouflage, 1 device, Google Sign-In required, sponsor ads) confirmed on official site avpn.my.id (crawled 2026-12-08); Product Hunt launch 2026-11-26, page updated 2026-12-02; no independent audit; no privacy policy page found; monitored candidate since 2026-11 2026-12-14: 官网 403 为反爬：索引 1 天前抓取仍 Free Forever、不限量、1 台；扩展宣称免登录与 app 强制 Google 登录并存 2026-12-21: 平台更新——Android 8–16，扩展新增 Firefox；官网定价区标准中继写 (UK, US) 但实时列表仍有 Frankfurt Free，DE 是否仍免费自相矛盾，countries 暂不改"
     sources: ["https://avpn.my.id/", "https://www.producthunt.com/products/a-vpn"]
 
@@ -1270,7 +1271,7 @@ entries:
     free_tier:
       data_cap: "unlimited (no time or usage caps on free)"
       devices: "1 (free; 10 devices is the paid account limit)"
-      countries: "25+ free locations incl. 10+ US cities (Android; 40+ free on iOS); full network 55+ countries / 210+ cities per official site (store listings claim 60+ countries)"
+      countries: "25+ free locations incl. 10+ US cities (Android; 40+ free on iOS; official subpages give exact 15 countries/26 locations Android, 20/42 iOS); full network claims conflict (55+ countries/210+ cities homepage, 60+ store, up to 64 Premium subpage)"
       signup: "no registration or credit card required"
       card_required: false
     residential_ip:
@@ -1280,8 +1281,8 @@ entries:
     protocols: ["OpenVPN", "IKEv2", "V2Ray", "Super (proprietary)"]
     logging: "Strict no-activity-logs claim (official site FAQ + Play listing); NO independent audit; US-based (per official FAQ)"
     platforms: ["Android", "iOS", "Windows"]
-    last_verified: "2026-12-21"
-    change_log: "2026-12-08: added — permanent free tier (unlimited data/bandwidth, 25+ free locations, no registration, no card) confirmed on official site vpnsuper.com + Google Play listing (v2.36.0, 2026-12-04); free limited to 1 device, ad-supported (itechguides, facts checked 2026-09-22); 1B+ downloads claimed; no independent audit; monitored candidate since 2026-11 2026-12-21: 全网规模口径冲突——官网 55+ 国，Play/App Store 称 60+ 国；免费档不变"
+    last_verified: "2026-12-28"
+    change_log: "2026-12-08: added — permanent free tier (unlimited data/bandwidth, 25+ free locations, no registration, no card) confirmed on official site vpnsuper.com + Google Play listing (v2.36.0, 2026-12-04); free limited to 1 device, ad-supported (itechguides, facts checked 2026-09-22); 1B+ downloads claimed; no independent audit; monitored candidate since 2026-11 2026-12-21: 全网规模口径冲突——官网 55+ 国，Play/App Store 称 60+ 国；免费档不变 2026-12-28: 官网子页给出免费精确数字（Android 15 国/26 地点、iOS 20 国/42 地点）；全量口径冲突加剧，保留原区间"
     sources: ["https://vpnsuper.com/", "https://play.google.com/store/apps/details?id=com.free.vpn.super.hotspot.open", "https://www.itechguides.com/products/vpn-super-unlimited-proxy/", "https://www.apkmirror.com/apk/vpn-super-inc-2/vpn-super-unlimited-proxy/vpn-super-unlimited-proxy-2-36-0-release"]
 
   - id: aivpn
@@ -1291,7 +1292,7 @@ entries:
     free_tier:
       data_cap: "120 minutes/day (time-based; no data cap stated; streaming counts against free minutes)"
       devices: "undisclosed"
-      countries: "free countries undisclosed; official blog says actual servers in 9 countries (CA, FR, DE, IE, JP, SG, KR, UK, US) vs 167+ locations marketing claim"
+      countries: "free countries undisclosed; official blog says actual servers in 9 countries (CA, FR, DE, IE, JP, SG, KR, UK, US) vs marketing claims of 167+ locations and now also 8,000+ servers / 225+ locations on homepage"
       signup: "no account needed (guest account auto-created)"
       card_required: false
     residential_ip:
@@ -1301,8 +1302,8 @@ entries:
     protocols: ["undisclosed (post-quantum encryption claimed; obfuscated 'hidden server' mode)"]
     logging: "No-logs claim: no websites/DNS/traffic logged (privacy policy, Dec 2026); collects IP + approximate location, connection location/protocol/app version, keys; hosting AWS (Germany); no data sale, no ad profiling; NO independent audit; operator SYNTERA GROUP LTD (England & Wales, Co. No. 17412945)"
     platforms: ["browser extensions (6 browsers)", "apps (per privacy policy; OS list not itemized)"]
-    last_verified: "2026-12-21"
-    change_log: "2026-12-08: added — permanent free tier (120 min/day, no account) confirmed on official site (About + location pages, Dec 2026); Premium removes time limit + adds high speed; operator SYNTERA GROUP LTD (UK); privacy policy Dec 2026; no independent audit; homepage server counts inconsistent (167+ vs 225+ locations), free location count undisclosed 2026-12-14: 官网博客称实际服务器仅 9 国，与 167+ locations 宣称差距大"
+    last_verified: "2026-12-28"
+    change_log: "2026-12-08: added — permanent free tier (120 min/day, no account) confirmed on official site (About + location pages, Dec 2026); Premium removes time limit + adds high speed; operator SYNTERA GROUP LTD (UK); privacy policy Dec 2026; no independent audit; homepage server counts inconsistent (167+ vs 225+ locations), free location count undisclosed 2026-12-14: 官网博客称实际服务器仅 9 国，与 167+ locations 宣称差距大 2026-12-28: 首页营销口径新增 8,000+ servers / 225+ locations，与实际 9 国并存；免费 120 分钟/天不变"
     sources: ["https://aivpn.space/", "https://aivpn.space/about-us", "https://aivpn.space/legal/privacy", "https://aivpn.space/locations/united-kingdom"]
 
   - id: adguard-vpn-free
@@ -1322,7 +1323,7 @@ entries:
     protocols: ["TrustTunnel (proprietary, open-sourced Jan 2026, Apache 2.0)"]
     logging: "No activity/connection logs claim (privacy policy updated 2024-12-23); stores per-account byte counts ~90 days to enforce free cap, email/account data in own Frankfurt DC; NO independent no-logs audit; operator Adguard Software Limited (Cyprus, founded Moscow 2009)"
     platforms: ["Windows", "macOS", "Android", "iOS", "Linux", "Android TV", "Chrome/Firefox/Edge/Opera extensions"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
     change_log: "2026-12-09: added — long-standing free tier verified on official site (3 GB/month, 10 locations, 2 devices, no card); previously tracked as weekly-check candidate since 2026-11-24; TrustTunnel open-sourced 2026-01; no independent audit 2026-12-21: 付费地点数官网同页自相矛盾（70+ vs 80+）；免费档不变"
     sources: ["https://adguard-vpn.com/en/free-vpn.html", "https://adguard-vpn.com/en/welcome.html", "https://vpnscorecard.com/vpn/adguard-vpn"]
 
@@ -1343,7 +1344,7 @@ entries:
     protocols: ["proprietary disguised tunnel (traffic reshaped to read as ordinary internet traffic; backup route included on free)"]
     logging: "No activity logs claim (privacy policy, Dec 2026): no sites/DNS/IP/connection times logged; stores device public key + tunnel address, invite/Premium records, hashed Android ID for trial anti-abuse, anonymous app stats (14 days), AdMob/Yandex ads on free; NO independent audit; operator Ismo Solutions (Individual Entrepreneur, Jizzax, Uzbekistan)"
     platforms: ["Android 8+ (phones/tablets)", "Android TV (Premium)", "Windows (Premium)"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
     change_log: "2026-12-10: added — new service, Product Hunt launch 2026-12-08; permanent free tier (ad-supported, 2h first session then 1h/ad, fastest server auto-picked, no account, no card) confirmed on official site krot.work (homepage/pricing/privacy, crawled 2026-12-10); Premium from $4.99/mo removes ads/time limits; iPhone/Android TV/Windows coming soon; no independent audit 2026-12-21: Android TV 与 Windows 应用已随 Premium 提供，iPhone/Mac 为 coming soon；免费档不变"
     sources: ["https://krot.work/", "https://krot.work/pricing", "https://krot.work/privacy", "https://www.nicheloom.com/launches/137901/"]
 
@@ -1352,7 +1353,7 @@ entries:
     official_url: https://singlinkvpn.com/en/faq/free-plan/
     status: active
     free_tier:
-      data_cap: "200 MB/day per mobile device, 500 MB/day per desktop device (per-device allowance, resets daily at 00:00; up to 1 GB/day during campaigns)"
+      data_cap: "500 MB/day per mobile device, 500 MB/day per desktop device (per-device allowance, resets daily at 00:00; up to 1 GB/day during campaigns; mobile raised from 200 MB/day effective 2026-12-23)"
       devices: "unlimited (each device gets its own daily allowance)"
       countries: "10 countries (free Beta-protocol nodes, assigned at random; countries change with capacity)"
       signup: "account required (virtual email address, no verification / no real mailbox needed)"
@@ -1364,8 +1365,8 @@ entries:
     protocols: ["SingLink Beta (free tier restricted to Beta protocol nodes)"]
     logging: "Zero-log claim (privacy policy effective 2026-11-13; privacy FAQ updated 2026-12-08): no browsing/DNS/source IP/connection records created; holds virtual email + order status + device identifier (real-time security/free-quota use, not logged); crash reports on by default, deleted within 7 days; provider-published third-party no-logs audit Jul 2026 (VPNTestor/Openscore, 100/100, read-only scope); operator SingLink Corporation (BVI), apps/billing via SingLink LLC (US)"
     platforms: ["iOS/iPadOS", "Android", "Windows", "macOS", "Linux", "Apple TV"]
-    last_verified: "2026-12-21"
-    change_log: "2026-12-10: added — standing free tier verified on official site (200MB/day mobile, 500MB/day desktop per device, unlimited devices, 10 free countries, no card, no ads); official free-plan field test published 2026-12-09 and privacy FAQ updated 2026-12-08; previously tracked as candidate since 2026-11-06; audit is provider-published (Jul 2026), store data-safety labels not fully explained by policy per freevpn2026 review"
+    last_verified: "2026-12-28"
+    change_log: "2026-12-10: added — standing free tier verified on official site (200MB/day mobile, 500MB/day desktop per device, unlimited devices, 10 free countries, no card, no ads); official free-plan field test published 2026-12-09 and privacy FAQ updated 2026-12-08; previously tracked as candidate since 2026-11-06; audit is provider-published (Jul 2026), store data-safety labels not fully explained by policy per freevpn2026 review 2026-12-28: 移动端免费额度 200 → 500 MB/天/设备，官网标注 2026-12-23 起生效；桌面仍 500 MB/天/设备"
     sources: ["https://singlinkvpn.com/en/faq/free-plan/", "https://singlinkvpn.com/en/vpn-tests/iphone-free-plan-x-gemini-chatgpt-test-2026-12/", "https://singlinkvpn.com/en/faq/privacy-and-security/", "https://singlinkvpn.com/en/privacy/", "https://freevpn2026.com/reviews/singlinkvpn/"]
 
   - id: internxt-vpn
@@ -1385,7 +1386,7 @@ entries:
     protocols: ["post-quantum encryption (per provider); industry-standard protocols, specifics not disclosed"]
     logging: "No-logs claim, zero-knowledge architecture, open-source client (GitHub); independent security audit in progress, none published yet; Spain (EU/GDPR)"
     platforms: ["Chrome extension (Chromium browsers on Windows/macOS desktop)"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
     change_log: "2026-12-11: added — standing free tier (1 country FR, unlimited, no card) confirmed on official site internxt.com/vpn and help center (updated 2026-12-08); Chrome Web Store v1.5.1 (scanned 2026-11-30); service launched 2024-06, surfaced via Product Hunt best-privacy Dec 2026 list; audit in progress, not published 2026-12-21: 付费国家口径订正——Essential 仅法国、Premium 3 国、Ultimate 才 5 国；免费仍仅法国"
     sources: ["https://internxt.com/vpn", "https://help.internxt.com/en/articles/6538028-what-services-are-included-with-an-internxt-plan", "https://chromewebstore.google.com/detail/internxt-vpn-free-encrypt/dpggmcodlahmljkhlmpgpdcffdaoccni", "https://blog.internxt.com/best-free-vpn-extensions-for-chrome/"]
 
@@ -1406,7 +1407,7 @@ entries:
     protocols: ["AES-256 encryption; protocol list not disclosed for free tier"]
     logging: "No-logs claim (Panama jurisdiction, VeePN Corp.); free tier needs no registration so no email collected; no independent audit found"
     platforms: ["Windows 10/11 (64-bit, via Microsoft Store)", "Chrome extension", "Android/iOS (limited: 1 location, 2h sessions)"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
     change_log: "2026-12-11: added — free Windows app (6 locations, unlimited, no account/card/session timer) confirmed on official site veepn.com/free-vpn/windows/ and Microsoft Store listing; Chrome extension also 6 free locations; Android/iOS free mode limited to 1 location and 2h sessions (Bessy, Oct 2026); some third-party comparisons list a 2 Mbps cap for the free tier, official Windows page states unlimited bandwidth — discrepancy noted 2026-12-21: 设备数订正——免费 Windows 版无账号设备上限，可装任意多台兼容 PC（官网对比表/FAQ）"
     sources: ["https://veepn.com/free-vpn/windows/", "https://apps.microsoft.com/detail/9nr8h45cnlds?hl=en-US&gl=US", "https://bessy.my/en/blog/reviews/veepn"]
 
@@ -1415,7 +1416,7 @@ entries:
     official_url: https://www.vpnhood.com/free-vpn/
     status: active
     free_tier:
-      data_cap: "unlimited (no data/speed/time limit per official free page; Samsung Galaxy Store listing 2026-12-18 says free sessions are timed with ad extensions — conflict unresolved)"
+      data_cap: "unlimited data/speed; free sessions are timed (duration undisclosed) with ad extensions/reconnects per official FAQ and Samsung Galaxy Store listing (checked 2026-12-28)"
       devices: "not stated for free tier (Premium: 5 simultaneous devices)"
       countries: "6 free locations (DE, FR, UK, PL, US, CA); Premium 15+"
       signup: "no registration / no account required"
@@ -1427,8 +1428,8 @@ entries:
     protocols: ["VpnHood! ENGINE (proprietary open-source protocol, traffic shaped to resemble ordinary HTTPS; Cloak Mode)"]
     logging: "Claims CONNECT servers do not record sites visited; server logs store only irreversible codes in place of IP addresses (operator can optionally enable connection records for abuse handling, also coded); fully open source (client, server, engine on GitHub), audited by Include Security for Open Technology Fund Red Team Lab (audit date not stated on official FAQ); operator OmegaHood LLC"
     platforms: ["Android (free servers)", "Android TV (free servers)", "iOS/Apple TV/Windows/Linux (no free servers; premium code required)"]
-    last_verified: "2026-12-21"
-    change_log: "2026-12-12: added — long-standing free tier (weekly-check candidate since 2026-11-28) verified on official site 2026-12-12: free Android plan unlimited data/speed/time, 6 free countries (DE/FR/UK/PL/US/CA), no account/card, ad-funded (not available in China/Russia or other countries where ads are not served); iOS/Apple TV/Windows/Linux have no free servers and need a premium code 2026-12-21: 口径冲突未解——官网仍称无时间/数据/速度限制，Samsung Galaxy Store 2026-12-18 版描述称免费会话计时、广告续时"
+    last_verified: "2026-12-28"
+    change_log: "2026-12-12: added — long-standing free tier (weekly-check candidate since 2026-11-28) verified on official site 2026-12-12: free Android plan unlimited data/speed/time, 6 free countries (DE/FR/UK/PL/US/CA), no account/card, ad-funded (not available in China/Russia or other countries where ads are not served); iOS/Apple TV/Windows/Linux have no free servers and need a premium code 2026-12-21: 口径冲突未解——官网仍称无时间/数据/速度限制，Samsung Galaxy Store 2026-12-18 版描述称免费会话计时、广告续时 2026-12-28: 计时冲突已解：官网 FAQ 现与 Samsung 商店一致——数据/速度无限，但免费单次连接固定时长（分钟数未披露），看广告连接、到期可重连续时；Premium 才无广告无时限"
     sources: ["https://www.vpnhood.com/free-vpn/", "https://www.vpnhood.com/faq/", "https://www.vpnhood.com/", "https://galaxystore.samsung.com/detail/com.vpnhood.connect.android.samsung?cntyCd=GBR"]
 
   - id: popvpn
@@ -1448,7 +1449,7 @@ entries:
     protocols: ["AES-256-GCM / ChaCha20-Poly1305; Stealth HTTPS obfuscation"]
     logging: "Strict zero-logs claim, RAM-only servers (browsing/DNS/real IP never written to disk); warrant canary Nov 2026 (0 court orders/NSLs/gag orders); NO independent audit found; operator undisclosed (self-described new independent VPN)"
     platforms: ["Android (free)", "iOS (free)", "macOS 14+ / Windows 10/11 (Premium only)"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
     change_log: "2026-12-14: added — new independent service surfaced 2026-12-10/13 via Early Adopters promo (FREE6M, 6 months Premium through 2026-12-28, not the basis for inclusion); permanent Free Starter tier confirmed on official site popvpn.app (crawled 2026-12-14): $0/forever, unlimited data, 1 mobile device, email signup, no card, contextual ads, limited server selection; free country count undisclosed; no independent audit 2026-12-21: Premium 国家数官网明确为 61 国；Free Starter 不变"
     sources: ["https://popvpn.app/", "https://onehack.st/t/popvpn-premium-6-months-for-0-5-devices-no-card/327883", "https://babia.to/threads/giveaway-popvpn-premium-6-months-free-5-devices-60-countries-no-card.129910/"]
 
@@ -1469,7 +1470,7 @@ entries:
     protocols: ["Hysteria2 (QUIC/UDP 443)", "VLESS+REALITY (TCP 443)", "bundled offline sing-box 1.14.3"]
     logging: "Zero-logs claim, RAM-only relays (no browsing/DNS/traffic logs); NO independent audit found; operator undisclosed (self-described independent brand)"
     platforms: ["Windows 10/11", "macOS 11+", "Android 7.0+", "iOS (coming soon)"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
     change_log: "2026-12-17: added — permanent daily free tier confirmed on official site yivpn.net (specs last updated 2026-12-15, crawled 2026-12-17): 90 active minutes/day, 1 device, no signup/email/card, resets 16:00 UTC; YiPro $2.99/month for 3 devices; no independent audit"
     sources: ["https://yivpn.net/en/", "https://yivpn.net/en/vs/mullvad-vpn/"]
 
@@ -1490,7 +1491,7 @@ entries:
     protocols: ["web proxy over HTTPS (service worker in browser tab; TLS to target site terminates at VPN.free server, page readable there — operator explicitly warns against banking/sensitive use)"]
     logging: "NOT no-logs: servers record addresses opened plus user network address and device/browser details for operations/abuse/analytics; detailed records deleted on rolling basis (retention period unspecified); visitor/session cookies; ads via third-party provider (ExoClick/Google Ads conversion codes kept max 30 days); operator cloudinfrastack, s.r.o. (Prague, Czech Republic); no independent audit found; privacy notice last updated 2026-12-15"
     platforms: ["any modern browser (Chrome/Safari/Firefox/Edge; one tab only, other tabs/apps unaffected)", "Android app (wraps website)"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
     change_log: "2026-12-18: added — permanent free web-proxy tier confirmed on official site vpn.free (blog posts 2026-12-17, privacy notice updated 2026-12-15, crawled 2026-12-18): no account/email/card, no time limit, ad-funded, few free locations + Auto; Premium $3.99/month or $24.90/year in crypto removes ads and unlocks all locations; explicitly a browser-tab web proxy, not a device-wide VPN — TLS terminates at their server and visited addresses + user IP are recorded"
     sources: ["https://vpn.free/blog/free-vpn-no-sign-up", "https://vpn.free/blog/free-web-proxy", "https://vpn.free/blog/how-a-browser-vpn-works", "https://vpn.free/privacy"]
 
@@ -1511,7 +1512,7 @@ entries:
     protocols: ["VLESS + Reality", "Trojan", "AmneziaWG", "Hysteria2", "VLESS + WebSocket", "Shadowsocks 2022", "VMess (free plan includes all 7 via subscription link for v2ray/Clash/sing-box clients)"]
     logging: "No-logs claim: no traffic content, visited sites or DNS queries logged; keeps email, hashed password, plan/payment status and total traffic per billing period, deleted 30 days after subscription ends/account deletion; warrant canary dated 2026-04-03, transparency report Q1 2026 (0 requests); NO independent audit found; operator/jurisdiction not disclosed on checked pages"
     platforms: ["iOS, Android, macOS, Windows, Linux via third-party v2ray/Clash/sing-box clients (sing-box, Hiddify, v2rayNG, NekoBox, Clash Verge, Streisand, Shadowrocket)", "routers capable of the protocols"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
     change_log: "2026-12-19: added (backlog candidate since 2026-11-29, re-verified) — standing free plan confirmed on official site (crawled 2026-12-09; guides/trust pages reviewed 2026-09-25): 10 GB/month up to 50 Mbit/s, 1 device, no card, all 7 protocols; only 2 nodes online incl. Amsterdam, HK/Tokyo/Singapore planned; paid Basic 159 RUB/month, Pro 299, Family 449"
     sources: ["https://dxvpn.sechb.com/", "https://dxvpn.sechb.com/guides/choose-vpn-protocol/", "https://dxvpn.sechb.com/trust/", "https://dxvpn.sechb.com/guides/vpn-logging-explained/"]
 
@@ -1532,7 +1533,7 @@ entries:
     protocols: ["IKEv2 AES-256 (Protect PC)", "HTTPS/TLS (Protect Browser)", "DNSCrypt / DNS over HTTPS (Protect DNS)"]
     logging: "Claims no logs of browsing activity, traffic destination, data content or DNS queries and no personal-data collection; funded by Bright Data using the user's idle connection/IP to collect public web data (prices, flights, reviews etc.), background service required — stopping it ends free use, full stop requires uninstall; AppEsteem certified per FAQ (no date); NO independent no-logs audit found on checked pages; operator Bright Data Ltd"
     platforms: ["Windows", "macOS", "Android", "LG TV", "Chrome/Edge/Firefox/Opera extensions (desktop-app remote control)"]
-    last_verified: "2026-12-21"
+    last_verified: "2026-12-28"
     change_log: "2026-12-20: added (missing standing free service surfaced in 2026-12-19/20 free-VPN roundups; official homepage/FAQ verified live 2026-12-20) — no signup/email/card, unlimited devices, 150+ countries claimed, no paid tier without Bright Data sharing; sharing your residential connection is mandatory"
     sources: ["https://brightvpn.com/", "https://brightvpn.com/faq", "https://kotaku.com/download/bright-bpn"]
 
@@ -1554,7 +1555,7 @@ entries:
     protocols: ["not stated on checked official pages"]
     logging: "Claims no history of websites visited and no stored connection logs/personal information; free tier uses Google AdMob ads and GA4 analytics (privacy policy last updated 2026-12-18); operator 4U VPN Free Inc. (Canada, per app-store listings); NO independent no-logs audit found"
     platforms: ["iOS (iPhone)", "Android"]
-    last_verified: "2026-12-22"
+    last_verified: "2026-12-28"
     change_log: "2026-12-22: added (surfaced in 2026-12-21 launch listings; app itself predates that — Google Play listing updated 2026-03-16 / 2026-12-19 — official homepage and privacy policy verified live 2026-12-22) — free with ads, 10h/session restartable, no account/card; Premium via App Store/Google Play removes ads/session limit"
     sources: ["https://4uvpn.net/en", "https://4uvpn.net/en/policy", "https://nowfound.app/launch/4u-vpn"]
 
@@ -1563,9 +1564,9 @@ entries:
     official_url: https://www.zippavpn.com/
     status: active
     free_tier:
-      data_cap: "no data cap or time limit stated (free forever; standard/shared speed; checked 2026-12-22)"
-      devices: "1"
-      countries: "Chrome extension: 4 free countries (US, UK, Netherlands, Singapore); iOS app: US free server (more as they come online); Premium 10+ countries"
+      data_cap: "no data cap or time limit stated (free forever; standard/shared speed; checked 2026-12-28)"
+      devices: "per install (each Chrome install gets its own free access; no account)"
+      countries: "4 free countries (US, UK, Netherlands, Singapore; 5 servers) on both Chrome extension and iOS app; Premium no longer sold for the Chrome extension (official homepage, checked 2026-12-28)"
       signup: "no account, email or password required for free tier"
       card_required: false
     residential_ip:
@@ -1575,8 +1576,8 @@ entries:
     protocols: ["WireGuard (iOS full-device VPN, launched 2026-12-21)", "TLS proxy hops on port 443 (Chrome extension)"]
     logging: "Strict no-logs claim: no visited sites, real IP, DNS queries or traffic content; processes per-account daily bandwidth byte counts, minimal connect/disconnect/country event log and persistent device ID (privacy policy); free tier funded by Premium; operator Massive Ventures, Inc. (California); NO independent no-logs audit found"
     platforms: ["iOS (iPhone/iPad, full-device VPN since 2026-12-21)", "Chrome extension (browser proxy)"]
-    last_verified: "2026-12-22"
-    change_log: "2026-12-22: added (iOS full-device app launched 2026-12-21 per official blog; Chrome extension free tier predates it, updated 2026-08-10) — free forever, no account/card/ads, 1 device; extension 4 free countries, iOS US only; Premium $7.99/mo or $39.99/yr, 7-day trial"
+    last_verified: "2026-12-28"
+    change_log: "2026-12-22: added (iOS full-device app launched 2026-12-21 per official blog; Chrome extension free tier predates it, updated 2026-08-10) — free forever, no account/card/ads, 1 device; extension 4 free countries, iOS US only; Premium $7.99/mo or $39.99/yr, 7-day trial 2026-12-28: iOS 免费服务器由仅美国扩至 4 国（US/UK/NL/SG，与扩展一致）；官网称 Chrome 扩展已停售 Premium、无付费档；设备口径为每安装一份免费访问"
     sources: ["https://www.zippavpn.com/", "https://www.zippavpn.com/blog/zippa-vpn-ios-app-launch", "https://www.zippavpn.com/privacy", "https://www.zippavpn.com/free-vpn-for-chrome"]
 
   - id: getip
@@ -1584,9 +1585,9 @@ entries:
     official_url: https://getip.online
     status: active
     free_tier:
-      data_cap: "100 GB per tunnel per month (up+down counted, resets 1st of month Taiwan time; transfers pause when exhausted); daily fair use: over 10 GB/day account-wide throttled to 10 Mbps up/down until midnight; streaming platforms (YouTube/Netflix/TikTok/Disney+/Twitch/Prime Video) capped 5 Mbps each on free, 1 Mbps after 10 GB/day"
+      data_cap: "100 GB per tunnel per 30 days from creation (up+down counted, resets 00:00 Taiwan time after each 30-day period; unused quota does not roll over); daily fair use: over 10 GB/day account-wide throttled to 10 Mbps up/down until midnight; streaming platforms (YouTube/Netflix/TikTok/Disney+/Twitch/Prime Video) capped 5 Mbps each on free, 1 Mbps after 10 GB/day"
       devices: "up to 5 free tunnels per account (3-month term each, free renewal in last 30 days)"
-      countries: "all server locations on free tier (2+ servers; Taiwan Taipei/Changhua nodes reported Dec 2026)"
+      countries: "all server locations on free tier (Taiwan Taipei/Changhua online; US and France nodes announced for 2026-12-30)"
       signup: "account required (email; one account per user)"
       card_required: false
     residential_ip:
@@ -1596,8 +1597,8 @@ entries:
     protocols: ["WireGuard"]
     logging: "No-logs marketing claim, but connection records kept 180 days (homepage free-tier list); privacy policy: minimal connection logs, no packet contents or browsing history; streaming limiter inspects unencrypted DNS responses and matches tunnel to media destinations for up to 5 minutes; operator Taiwan Telecom, Inc. (Taiwan law); NO independent audit found"
     platforms: ["any WireGuard client (QR code / .conf download)", "routers (OpenWrt setup guide)"]
-    last_verified: "2026-12-22"
-    change_log: "2026-12-22: added — standing free core service verified on official site and terms (terms updated 2026-12-19): $0/month, 100 GB per tunnel monthly, up to 5 free tunnels, 3-month terms with free renewal, all locations, no card; optional paid add-ons (firewall US$1-2, extra traffic, auto-renewal); surfaced via 2026-12-21 blog roundup of free IPv6 tunnel platforms"
+    last_verified: "2026-12-28"
+    change_log: "2026-12-22: added — standing free core service verified on official site and terms (terms updated 2026-12-19): $0/month, 100 GB per tunnel monthly, up to 5 free tunnels, 3-month terms with free renewal, all locations, no card; optional paid add-ons (firewall US$1-2, extra traffic, auto-renewal); surfaced via 2026-12-21 blog roundup of free IPv6 tunnel platforms 2026-12-28: 官网公告美国、法国节点预计 2026-12-30 上线（现台北/彰化在线）；流量口径订正为每 30 天 100 GB（自创建日起算、不用不结转）"
     sources: ["https://getip.online", "https://getip.online/terms", "https://getip.online/privacy"]
 
   - id: route64
@@ -1617,7 +1618,7 @@ entries:
     protocols: ["WireGuard", "GRE", "SIT (6in4)", "VXLAN", "L2TPv3", "EoIP"]
     logging: "No no-logs claim found; traffic graphs from 5-minute samples kept 7 days in full and 90 days hourly (homepage); flow-spec analysis for DDoS prevention (terms); BitTorrent/filesharing and multiple accounts prohibited; non-profit AS212895, donation-funded; NO independent audit found"
     platforms: ["Linux / RouterOS / OpenWrt configs", "any WireGuard client (QR code)"]
-    last_verified: "2026-12-22"
+    last_verified: "2026-12-28"
     change_log: "2026-12-22: added — standing free IPv6 tunnelbroker verified on official site and terms (checked 2026-12-22): free best-effort service, routed /56, unmetered, 200M design throughput, 21 PoPs, no card; static/anycast IPs are supporter-only; surfaced via 2026-12-21 blog roundup of free IPv6 tunnel platforms"
     sources: ["https://route64.org", "https://www.route64.org/terms/"]
 
@@ -1628,7 +1629,7 @@ entries:
     free_tier:
       data_cap: "no data cap stated (200 Mbps fair use; no DDoS filtering on free plan)"
       devices: "1 free plan per account (routed IPv6 /56 = 256 /64 networks)"
-      countries: "France/Europe exit (single network, AS218268)"
+      countries: "2 countries via anycast (Dusseldorf, Germany + Paris, France; single network, AS218268)"
       signup: "account required (customer portal, order Transit IPv6 Free)"
       card_required: false
     residential_ip:
@@ -1638,8 +1639,8 @@ entries:
     protocols: ["WireGuard", "GRE"]
     logging: "Logging policy not stated on free-plan page (checked 2026-12-22); French non-profit operating AS218268; NO independent audit found"
     platforms: ["Linux / router / firewall with WireGuard or GRE"]
-    last_verified: "2026-12-22"
-    change_log: "2026-12-22: added — standing free plan verified on official guide (updated 2026-12-07, checked 2026-12-22): EUR 0 forever, no card, no trial, routed /56 over WireGuard/GRE, 200 Mbps fair use, one per account; BGP sessions allowed on free plan; Pro upgrade EUR 5/month; surfaced via 2026-12-21 blog roundup of free IPv6 tunnel platforms"
+    last_verified: "2026-12-28"
+    change_log: "2026-12-22: added — standing free plan verified on official guide (updated 2026-12-07, checked 2026-12-22): EUR 0 forever, no card, no trial, routed /56 over WireGuard/GRE, 200 Mbps fair use, one per account; BGP sessions allowed on free plan; Pro upgrade EUR 5/month; surfaced via 2026-12-21 blog roundup of free IPv6 tunnel platforms 2026-12-28: 出口订正：Anycast 杜塞尔多夫（德）+ 巴黎（法）2 国（官网 transit 页，疑入库时漏记）；其余不变"
     sources: ["https://uniohost.net/en/ipv6-gratuit/"]
 
   - id: tahio
@@ -1659,7 +1660,7 @@ entries:
     protocols: ["WireGuard", "SIT", "GRE"]
     logging: "Logging policy not stated on homepage (checked 2026-12-22); mail ports blocked (SMTP/POP3/IMAP), spam/scanning/DDoS reflection = instant termination, no SLA; operator kiAntrieb.de; NO independent audit found"
     platforms: ["routers (Fritz!Box, MikroTik, OpenWrt, ASUS Merlin, OPNsense, pfSense)", "any WireGuard client"]
-    last_verified: "2026-12-22"
+    last_verified: "2026-12-28"
     change_log: "2026-12-22: added — standing free tunnelbroker verified on official site (checked 2026-12-22): free SIT/GRE/WireGuard tunnels, 50 Mbit/s per tunnel, 2 tunnels per account, Oslo exit, dyndns2 endpoint updates; surfaced via 2026-12-21 blog roundup of free IPv6 tunnel platforms"
     sources: ["https://tb.tahio.eu/"]
 
@@ -1680,7 +1681,7 @@ entries:
     protocols: ["IPsec", "OpenVPN", "SSR (per third-party app review)"]
     logging: "No-logs claim: no browsing activity, IP addresses, connection timestamps, session durations or bandwidth usage logged (homepage); privacy policy discloses account/payment info, cookies/analytics, diagnostics and aggregated device-usage data (app version, connection success/date, country/region), AdMob ads + advertising identifiers for free users; operator SECUREGUARD GROUP PTE. LTD. (Singapore); NO independent no-logs audit claimed/found"
     platforms: ["Windows", "macOS", "iOS", "Android", "Fire TV", "Apple TV", "Smart TVs (Samsung/LG)", "Chrome", "routers"]
-    last_verified: "2026-12-23"
+    last_verified: "2026-12-28"
     change_log: "2026-12-23: added — operator press release 2026-12-17 confirms Q3 2026 three-tier structure with free Basic (1 device; Ultra 15, Apex 50); official homepage/pricing checked 2026-12-23 do NOT display the free tier (paid plans only: $12.99/mo, $79.99/12mo, $99.99/27mo), free Basic appears app-based and ad-supported per privacy policy; data cap/free countries not stated by operator"
     sources: ["https://www.prnewswire.com/news-releases/vpn-proxy-master-upgrades-membership-plans-with-support-for-up-to-50-devices-302972244.html", "https://vpnproxymaster.com/", "https://vpnproxymaster.com/pricing", "https://vpnproxymaster.com/privacy-policy"]
   - id: 9f-vpn
@@ -1700,7 +1701,7 @@ entries:
     protocols: ["VLESS + REALITY", "Hysteria2 (VIP only)", "sing-box 1.14.3 core"]
     logging: "Privacy policy (updated 2026-11-20): no logging of visited sites/DNS queries/traffic content, no IP storage, no data sales, no advertising/tracking SDKs; daily usage totals kept 40 days, IP hashes expire after 48 hours, server system logs in memory only; operator 9F Technologies LLC (United States); NO independent audit claimed/found"
     platforms: ["iOS", "Android (official APK, not on Google Play)", "macOS", "Windows"]
-    last_verified: "2026-12-24"
+    last_verified: "2026-12-28"
     change_log: "2026-12-24: added — missed candidate from Product Hunt launch 2026-12-15, verified on official guide (published 2026-12-14, updated 2026-12-21, checked 2026-12-24): standing free plan, 150 MB/day high-speed then Slow Mode 0.256 Mbps until 00:00 UTC+6:30, 2 free locations (Nuremberg/Los Angeles), no account/ads/card; VIP $2.99/mo or $19.99/yr unlocks 5 locations + Hysteria2"
     sources: ["https://9fvpn.com/guides/9f-vpn/", "https://9fvpn.com/privacy/", "https://www.producthunt.com/products/9f-vpn/launches/9f-vpn"]
 
@@ -1709,7 +1710,7 @@ entries:
     official_url: https://deepvpn.app/
     status: active
     free_tier:
-      data_cap: "500 MB trial without sign-in (once per device); 3 GB on first sign-in, then claim 1 GB/day + 2 x 250 MB extra claims/day; account holds up to 10 GB"
+      data_cap: "500 MB trial once per phone without sign-in (expires after 30 days of inactivity); 3 GB on first sign-in, then claim 1 GB per 24h + 2 x 250 MB extra claims/day; account holds up to 10 GB"
       devices: "not stated (one active account per device per terms)"
       countries: "servers in many countries/regions; free tier gets all servers (count not published)"
       signup: "email code or Google account (Google Play version); 500 MB trial needs no sign-up"
@@ -1721,8 +1722,8 @@ entries:
     protocols: ["VLESS + REALITY (direct routes)", "VLESS + WebSocket + TLS (relay routes)", "sing-box core"]
     logging: "Privacy policy (updated 2026-12-25): no recording of visited sites/DNS queries/traffic content; connection records (times, data usage, server, country/region + ISP name derived from IP, IP itself not kept) retained 30 days; account email/Google ID and device identifier kept for account lifetime; Google Firebase crash/usage stats; operator DEEPROOT AI PTE. LTD. (Singapore); no independent audit claimed/found"
     platforms: ["Android 8.0+ (Google Play + direct APK)", "iOS/iPadOS/macOS (Apple silicon) public beta via TestFlight"]
-    last_verified: "2026-12-26"
-    change_log: "2026-12-26: added — surfaced via 2026-12-25 promotion and direct APK v2.3.9 release (2026-12-25); verified on official site/terms (updated 2026-12-16)/privacy (updated 2026-12-25): standing free tier with daily data claims, all servers, no card; Pro (unlimited, no daily claims) optional via Google Play"
+    last_verified: "2026-12-28"
+    change_log: "2026-12-26: added — surfaced via 2026-12-25 promotion and direct APK v2.3.9 release (2026-12-25); verified on official site/terms (updated 2026-12-16)/privacy (updated 2026-12-25): standing free tier with daily data claims, all servers, no card; Pro (unlimited, no daily claims) optional via Google Play 2026-12-28: 口径补充：500 MB 试用每手机一次、连续 30 天未使用失效；1 GB 为每 24 小时领取一次"
     sources: ["https://deepvpn.app/", "https://www.deepvpn.app/terms", "https://www.deepvpn.app/privacy", "https://deepvpn.app/download", "https://play.google.com/store/apps/details?id=com.deepvpn.app"]
 
 # removed: 墓碑记录 — 经每周复核确认无效后从 entries 删除的条目（勿直接丢弃）。

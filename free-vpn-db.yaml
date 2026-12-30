@@ -1587,7 +1587,7 @@ entries:
     free_tier:
       data_cap: "100 GB per tunnel per 30 days from creation (up+down counted, resets 00:00 Taiwan time after each 30-day period; unused quota does not roll over); daily fair use: over 10 GB/day account-wide throttled to 10 Mbps up/down until midnight; streaming platforms (YouTube/Netflix/TikTok/Disney+/Twitch/Prime Video) capped 5 Mbps each on free, 1 Mbps after 10 GB/day"
       devices: "up to 5 free tunnels per account (3-month term each, free renewal in last 30 days)"
-      countries: "all server locations on free tier (Taiwan Taipei/Changhua online; US and France nodes announced for 2026-12-30)"
+      countries: "all server locations on free tier (Taiwan Taipei/Changhua, US Kansas KS-01 and France Paris PAR-01 online as of 2026-12-30)"
       signup: "account required (email; one account per user)"
       card_required: false
     residential_ip:

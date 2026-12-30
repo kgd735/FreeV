@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-28T00:00:00Z",
+  "generated_at": "2026-12-30T00:00:00Z",
   "schema_version": 1,
   "last_full_review": "2026-12-28",
   "counts": {
-    "entries": 82,
-    "active": 81,
+    "entries": 84,
+    "active": 83,
     "uncertain": 1,
-    "residential_ip": 8,
+    "residential_ip": 10,
     "removed": 1,
     "discontinued": 6
   },
@@ -3029,6 +3029,73 @@
         "https://www.deepvpn.app/privacy",
         "https://deepvpn.app/download",
         "https://play.google.com/store/apps/details?id=com.deepvpn.app"
+      ]
+    },
+    {
+      "id": "sifaro-vpn",
+      "name": "Sifaro VPN",
+      "official_url": "https://allionapp.com/sifaro-privacy",
+      "status": "active",
+      "free_tier": {
+        "data_cap": "ad-supported timed sessions, no GB cap stated (Android: 1-hour sessions, watch a short video to add 1 hour; iOS: up to 20 free minutes per connect, watch a video to add 1 hour, reconnect when time runs out; no expiring trial)",
+        "devices": "not stated (anonymous account identifier per device; optional 'Share my internet' single-use 8-digit code, valid 72 hours, lets a family member join through your connection)",
+        "countries": "not published (quality servers incl. an Iran server per Product Hunt 2026-12-24/29; Premium unlocks Premium locations)",
+        "signup": "no account / no sign-up (anonymous identifier only)",
+        "card_required": false
+      },
+      "residential_ip": {
+        "has": "partial",
+        "note": "Own servers presumed datacenter; optional invite feature routes invited users through the sharer's own home connection (residential exit only when someone shares theirs; off by default)"
+      },
+      "ip_type": "datacenter (own servers) / residential only via invited connection sharing",
+      "protocols": [
+        "TLS 1.3 with X25519 key exchange, AES-GCM or ChaCha20-Poly1305 (per App Store listing)"
+      ],
+      "logging": "Privacy policy (updated 2026-12-18): no browsing/DNS/destination logging, servers without access logging; keeps anonymous account ID, subscription status, connection metadata (server issued, time, total bytes) up to 30 days, approximate country, Firebase crash/analytics, AdMob/TopOn ads on free tier; operator Allion LLC (United States); no independent audit claimed/found",
+      "platforms": [
+        "Android (Google Play, updated 2026-12-28)",
+        "iOS/iPadOS",
+        "macOS"
+      ],
+      "last_verified": "2026-12-30",
+      "change_log": "2026-12-30: added — surfaced via Product Hunt (published 2026-12-24, updated 2026-12-29); verified on official privacy (2026-12-18)/terms (2026-12-17) and store listings: standing ad-supported free tier with timed sessions, no account/card, Premium removes ads and time limit",
+      "sources": [
+        "https://allionapp.com/sifaro-privacy",
+        "https://allionapp.com/sifaro-terms",
+        "https://play.google.com/store/apps/details?id=com.sifarovpn.app",
+        "https://apps.apple.com/us/app/sifaro-vpn/id6797138228",
+        "https://www.producthunt.com/products/sifaro-vpn"
+      ]
+    },
+    {
+      "id": "pinkproxies-vpn",
+      "name": "PinkProxies VPN",
+      "official_url": "https://pinkproxies.com/vpn",
+      "status": "active",
+      "free_tier": {
+        "data_cap": "2 hours/day free (shared between Android app and Chrome extension, resets midnight IST; no GB cap stated for free time; paid bandwidth plans remove time limit)",
+        "devices": "not stated (free time shared across app + extension on one account)",
+        "countries": "free locations on shared residential IPs, pick a country or fastest (count not published; paid plans add more countries)",
+        "signup": "free PinkProxies account required, no plan needed",
+        "card_required": false
+      },
+      "residential_ip": {
+        "has": true,
+        "note": "Free locations run on shared residential IPs (official page, checked 2026-12-30); IP can change between connections; paid plans add mobile/premium residential and steady IP"
+      },
+      "ip_type": "residential (shared)",
+      "protocols": [
+        "TLS tunnel to relay; TCP only (no UDP — voice/video calls and games not supported)"
+      ],
+      "logging": "Free VPN keeps limited records (website names, times, data used) for 30 days for abuse prevention per official page (paid plans not logged this way); no independent audit claimed/found",
+      "platforms": [
+        "Android",
+        "Chrome extension (also Edge/Brave)"
+      ],
+      "last_verified": "2026-12-30",
+      "change_log": "2026-12-30: added — surfaced in residential-IP search 2026-12-30, verified on official VPN page: standing free tier 2 hours/day on shared residential IPs, free account, no card; page first published 2026-10-24, previously missed",
+      "sources": [
+        "https://pinkproxies.com/vpn"
       ]
     }
   ],

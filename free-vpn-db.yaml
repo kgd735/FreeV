@@ -1768,6 +1768,49 @@ entries:
     change_log: "2026-12-30: added — surfaced in residential-IP search 2026-12-30, verified on official VPN page: standing free tier 2 hours/day on shared residential IPs, free account, no card; page first published 2026-10-24, previously missed"
     sources: ["https://pinkproxies.com/vpn"]
 
+
+  - id: vela-vpn
+    name: Vela VPN
+    official_url: https://velavpn.com/terms
+    status: active
+    free_tier:
+      data_cap: "5 GB/month, resetting on signup-day anniversary; free speed up to 25 Mbps (official blog, Dec 2026)"
+      devices: "not stated for free (Premium up to 5, Family up to 10)"
+      countries: "shared Auto-Connect server only; premium server locations require paid plan (count not published)"
+      signup: "account required (email code/password or Google Sign-In)"
+      card_required: false
+    residential_ip:
+      has: false
+      note: "No residential/home-broadband IP claimed on official terms/privacy (checked 2026-12-31); shared server exits, presumed datacenter"
+    ip_type: "datacenter (presumed; residential not claimed)"
+    protocols: ["WireGuard"]
+    logging: "Privacy policy (updated 2026-12-30): no browsing/DNS/traffic-content logging, real IP not stored; keeps account email, device identifier + assigned server + last-connected time, technical logs (account ID, device ID fragment, plan, app version, requested server) deleted within 30 days, monthly data total, approximate country/network provider; Firebase Analytics + Sentry; operator Swift Tech (Lebanon); no independent audit claimed/found"
+    platforms: ["Android (Google Play)"]
+    last_verified: "2026-12-31"
+    change_log: "2026-12-31: added — surfaced via official terms/privacy update effective 2026-12-30; verified on official terms/privacy: standing free tier 5 GB/month on shared Auto-Connect server, account required, no card; Premium $7.99/mo or $59.99/yr unlocks all locations/full speed"
+    sources: ["https://velavpn.com/terms", "https://velavpn.com/privacy", "https://velavpn.com/blog/vela-built-in-speed-test-explained-2026"]
+
+  - id: meduzavpn
+    name: MeduzaVPN
+    official_url: https://www.meduzavpn.com/
+    status: active
+    free_tier:
+      data_cap: "no GB cap stated; free speed limit 10 Mbps (provider-supplied details via iplocation review, updated 2026-10-29); FREE plan can be activated without payment per official FAQ (checked 2026-12-31)"
+      devices: "1 active connection (per provider-supplied details, 2026-10-29)"
+      countries: "not published for free tier (service overall 30+ locations / 60+ locations on paid plans)"
+      signup: "account required (email, Sign in with Apple or Google)"
+      card_required: false
+    residential_ip:
+      has: false
+      note: "Official FAQ: exit IP is a data-centre server IP, not a home router/residential connection (checked 2026-12-31)"
+    ip_type: "datacenter"
+    protocols: ["MeduzaVPN ULTRA (default)", "MeduzaVPN (WireGuard core)", "WireGuard", "VLESS/Xray", "Hysteria 2", "OpenVPN", "IKEv2/IPsec", "SOCKS5 (protocol availability on FREE tier not stated)"]
+    logging: "Privacy policy (effective 2026-11-18): does not log VPN traffic contents or websites visited through tunnel; collects IP address, device identifier/name/OS, mobile network info, account/contact data; Yandex Metrica website analytics, Firebase Analytics in Android app; operator IPFB LLC (United States); no independent audit claimed/found"
+    platforms: ["Windows", "macOS", "Linux", "Android", "iOS/iPadOS", "Android TV/Google TV", "Apple TV"]
+    last_verified: "2026-12-31"
+    change_log: "2026-12-31: added — surfaced via official 1.2.99 release 2026-12-30 mentioning FREE tier, previously missed; verified on official site/FAQ (FREE plan activation without payment, datacenter IP) and provider-supplied free limits (10 Mbps, 1 connection, 2026-10-29); paid Personal from $5.99/mo, Shared from $1.99/mo"
+    sources: ["https://www.meduzavpn.com/", "https://meduzacore.com/news/release-1-2-99", "https://www.iplocation.net/blog/meduzavpn-review-2026-dedicated-personal-vpn-servers-and-shared-plans", "https://tavronet.com/privacy-policy"]
+
 # removed: 墓碑记录 — 经每周复核确认无效后从 entries 删除的条目（勿直接丢弃）。
 # 每日检索入库前必须先比对本列表：仅当新信息的可信证据日期晚于 removed_date
 # 且证明服务恢复有效时，才允许重新加入 entries。
@@ -1815,3 +1858,9 @@ discontinued:
     change: "Free tier removed in March 2024; Premium only (3-day trial)"
     date: "2024-03"
     source: "https://support.clearvpn.com/hc/en-us/articles/360010638200-Why-can-t-I-access-my-free-version-of-ClearVPN"
+  - id: netcloak-vpn
+    name: NetCloak VPN
+    status: discontinued
+    change: "Free ad-supported Android VPN (no paid tier, no accounts) closing: last day 2027-01-07, stops working 2027-01-08 per official closing notice (found 2026-12-31; never in entries)"
+    date: "2027-01-08"
+    source: "https://netcloak.app/vpn/"

@@ -2805,8 +2805,8 @@
         "any WireGuard client (QR code / .conf download)",
         "routers (OpenWrt setup guide)"
       ],
-      "last_verified": "2026-12-28",
-      "change_log": "2026-12-22: added — standing free core service verified on official site and terms (terms updated 2026-12-19): $0/month, 100 GB per tunnel monthly, up to 5 free tunnels, 3-month terms with free renewal, all locations, no card; optional paid add-ons (firewall US$1-2, extra traffic, auto-renewal); surfaced via 2026-12-21 blog roundup of free IPv6 tunnel platforms 2026-12-28: 官网公告美国、法国节点预计 2026-12-30 上线（现台北/彰化在线）；流量口径订正为每 30 天 100 GB（自创建日起算、不用不结转）",
+      "last_verified": "2027-01-01",
+      "change_log": "2027-01-01: 彰化 CHW-01 独享固定 IPv4 改期，预计 2027-01-05 上线（原暂定 2027-01-01）；台北仍暂定 2027-02-01；固定 IPv4 US$5/30 天、须官方 App WSS 连接，目前可加购仅美国 KS-01 与法国 PAR-01（官网核实） 2026-12-22: added — standing free core service verified on official site and terms (terms updated 2026-12-19): $0/month, 100 GB per tunnel monthly, up to 5 free tunnels, 3-month terms with free renewal, all locations, no card; optional paid add-ons (firewall US$1-2, extra traffic, auto-renewal); surfaced via 2026-12-21 blog roundup of free IPv6 tunnel platforms 2026-12-28: 官网公告美国、法国节点预计 2026-12-30 上线（现台北/彰化在线）；流量口径订正为每 30 天 100 GB（自创建日起算、不用不结转）",
       "sources": [
         "https://getip.online",
         "https://getip.online/terms",

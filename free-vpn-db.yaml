@@ -1811,6 +1811,27 @@ entries:
     change_log: "2026-12-31: added — surfaced via official 1.2.99 release 2026-12-30 mentioning FREE tier, previously missed; verified on official site/FAQ (FREE plan activation without payment, datacenter IP) and provider-supplied free limits (10 Mbps, 1 connection, 2026-10-29); paid Personal from $5.99/mo, Shared from $1.99/mo"
     sources: ["https://www.meduzavpn.com/", "https://meduzacore.com/news/release-1-2-99", "https://www.iplocation.net/blog/meduzavpn-review-2026-dedicated-personal-vpn-servers-and-shared-plans", "https://tavronet.com/privacy-policy"]
 
+  - id: enzonic-vpn
+    name: Enzonic VPN
+    official_url: https://vpn.enzonic.com/
+    status: active
+    free_tier:
+      data_cap: "100 GB/month; 50 Mbit/s per device; service pauses when quota is used up until next period (official site/terms, checked 2027-01-01)"
+      devices: "1 device on free plan"
+      countries: "2 regions (Europe and North America; all regions included on free plan, country-level locations not published)"
+      signup: "Enzonic account required (verified email for free accounts; one free account per network per day, daily cap on new free accounts, parked after 30 days without use)"
+      card_required: false
+    residential_ip:
+      has: false
+      note: "Servers on hardware the operator runs itself with its own addresses; transparency page states no peer-to-peer/residential-proxy/bandwidth-sharing software runs on servers (checked 2027-01-01)"
+    ip_type: "datacenter (own servers)"
+    protocols: ["WireGuard (official apps)", "VLESS Reality / Hysteria2 / Trojan (same account via Enzonic Proxy subscription for Hiddify/sing-box/Clash/v2rayN etc.)"]
+    logging: "Explicitly NOT no-logs: connection records (time, account, destination address/domain and port) kept 14 days on the carrying server for abuse reports/legal requests; device connection addresses kept 7 days; daily data totals kept while account exists; no page content/full URLs/DNS lookups in connection records, no ads/data sales; server software closed source, no external audit (official transparency page, self-audited 2026-12-14); operator Enzonic LLC (Kentucky, USA)"
+    platforms: ["Android", "Windows", "macOS (command line; app coming)", "Linux (command line)", "iOS (coming soon)", "proxy clients (Hiddify/sing-box/Clash/v2rayN/Shadowrocket etc.)"]
+    last_verified: "2027-01-01"
+    change_log: "2027-01-01: added — surfaced via 科技共享 blog post 2026-12-31, verified on official site/proxy site/terms/transparency (checked 2027-01-01): standing free tier 100 GB/month, 50 Mbit/s, 1 device, Europe + North America, account with verified email, no card; BitTorrent/email ports/IRC blocked on all plans; paid Lite $1.99/mo, Plus $3.99/mo, Pro $6.99/mo"
+    sources: ["https://vpn.enzonic.com/", "https://proxy.enzonic.com/", "https://vpn.enzonic.com/legal/terms", "https://kjgx668.blogspot.com/2026/12/100gbenzonic-vpn-3-free-vpn-enzonic.html"]
+
 # removed: 墓碑记录 — 经每周复核确认无效后从 entries 删除的条目（勿直接丢弃）。
 # 每日检索入库前必须先比对本列表：仅当新信息的可信证据日期晚于 removed_date
 # 且证明服务恢复有效时，才允许重新加入 entries。
